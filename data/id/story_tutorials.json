@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tut_gig_welcome",
+    "sender": "Admin GigFlow [Tutorial]",
+    "message": "Met datang sob! Bantai tombol keyboard bebas buat ngoding di IDE.\n\nKalo [color=#ffb86c]Tenaga[/color] atau [color=#ff79c6]Waras[/color] lu tipis, jari bakal sering typo #ERR—dan makin banyak bug, bayaran lu makin disunat klien!",
+    "accept_label": "Siap Bang, gas ngoding!",
+    "decline_label": "Skip aja, langsung cek WA Emak",
+    "time_cost": 0,
+    "on_closed_step": 2
+  },
+  {
+    "id": "tut_relationship_welcome",
+    "sender": "Emak & Bestie [Tutorial]",
+    "message": "Nak, jangan lupa makan beneran (jangan Indomie mulu!), nyuci baju, turu, sama kabarin ayang!\n\nTiap aktivitas ngabisin waktu atau duit—tapi kalo hubungan baik, hidup di perantauan gak kerasa berat banget.",
+    "accept_label": "Siap Mak, aman kok! (+5 Emak)",
+    "decline_label": "Santai Mak, aku bisa atur sendiri (-5 Emak)",
+    "accept_mom": 5,
+    "decline_mom": -5,
+    "time_cost": 30,
+    "on_closed_step": 3
+  }
+]

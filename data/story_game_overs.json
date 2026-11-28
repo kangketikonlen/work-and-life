@@ -1,0 +1,287 @@
+[
+  {
+    "id": "GAMEOVER_HUNGER",
+    "badge": "GAME OVER - ER",
+    "scene_path": "res://scenes/endings/gameover_hunger.tscn",
+    "title": "GAME OVER - DREAM PUT ON HOLD",
+    "subtitle": "Hunger hit 0 - Rushed to the ER",
+    "accent": "#ffb478",
+    "chibi_mood": "starving",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Collapsing at Desk",
+        "color": "#ffb478",
+        "lines": [
+          "Just... one more function... then I'll eat...",
+          "Wait... why is the floor rushing up at me...?"
+        ]
+      },
+      {
+        "speaker": "Doctor",
+        "mood": "Emergency Room",
+        "color": "#7cd8ff",
+        "lines": [
+          "Ma'am, we stabilized them with an IV drip. Severe dehydration, low blood sugar, and days of skipped meals.",
+          "If your neighbor hadn't called the ambulance when she did, this could have been far worse."
+        ]
+      },
+      {
+        "speaker": "Mom",
+        "mood": "ER Hallway - Worried",
+        "color": "#ff85b8",
+        "lines": [
+          "Oh thank goodness... Look how pale they are, Doctor. They barely even weigh anything anymore.",
+          "That's it. I'm packing up their apartment tomorrow. No more living alone, no more freelance nonsense."
+        ]
+      },
+      {
+        "speaker": "Doctor",
+        "mood": "Emergency Room",
+        "color": "#7cd8ff",
+        "lines": [
+          "They definitely need strict rest and regular meals under supervision for a long while."
+        ]
+      },
+      {
+        "speaker": "Mom",
+        "mood": "Firm Decision",
+        "color": "#ff85b8",
+        "lines": [
+          "From now on, I'm handling their schedule, their meals, and their next job. Their little coding dream ends here."
+        ]
+      }
+    ],
+    "story": "Rushed to the ER after collapsing from starvation at your desk, you wake up to the sterile beep of an IV drip and Mom sitting beside your bed—eyes red, jaw set.\n\nAfter hearing the doctor's warning, Mom makes the decision for you. She cancels your lease, packs your laptop away, and moves you back under her roof. Every meal, every hour, every choice is now scheduled by her.\n\nYou survived—but your freelance dream is over.",
+    "tip": "Tip: Order meals before Hunger drops too low—GoTek Sub cuts every meal down to $20."
+  },
+  {
+    "id": "GAMEOVER_ENERGY",
+    "badge": "TRAGIC GAME OVER",
+    "scene_path": "res://scenes/endings/gameover_energy.tscn",
+    "title": "GAME OVER - FLATLINE",
+    "subtitle": "Energy hit 0 - Fatal Heart Attack",
+    "accent": "#ff5555",
+    "chibi_mood": "dizzy",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "System Failure",
+        "color": "#c59bff",
+        "lines": [
+          "My chest feels tight... can't catch my breath...",
+          "No, not now... I still have to finish this gig..."
+        ]
+      },
+      {
+        "speaker": "Doctor",
+        "mood": "ER - Code Blue",
+        "color": "#7cd8ff",
+        "lines": [
+          "Charging paddles—clear! ...Nothing. Still flatline.",
+          "Time of death... 03:14 AM."
+        ]
+      },
+      {
+        "speaker": "Mom",
+        "mood": "ER - Shattered",
+        "color": "#ff85b8",
+        "lines": [
+          "Doctor, please—tell me they're just exhausted! Tell me they just need sleep like last time!"
+        ]
+      },
+      {
+        "speaker": "Doctor",
+        "mood": "ER - Somber",
+        "color": "#7cd8ff",
+        "lines": [
+          "I'm so sorry, ma'am. Extreme sleep deprivation and stress triggered a sudden cardiac arrest.",
+          "Their heart simply gave out before we could bring them back."
+        ]
+      },
+      {
+        "speaker": "Mom",
+        "mood": "ER - Heartbroken",
+        "color": "#ff85b8",
+        "lines": [
+          "No... they promised they'd rest after Sunday... why didn't you just go to sleep...?"
+        ]
+      }
+    ],
+    "story": "Sirens wail through the night as paramedics rush you into the ER—but your body has nothing left to give.\n\nSevere exhaustion and nonstop stress trigger a sudden, fatal heart attack. Outside the curtain, the doctor lowers his head as Mom breaks down in tears.\n\nThe laptop back in your apartment is still glowing, waiting for a keystroke that will never come.",
+    "tip": "Tip: Never let Energy hit 0 while mashing code or searching gigs—click Sleep before pushing past your limit."
+  },
+  {
+    "id": "GAMEOVER_SANITY",
+    "badge": "GAME OVER - BURNOUT",
+    "scene_path": "res://scenes/endings/gameover_sanity.tscn",
+    "title": "GAME OVER - BACK TO HOMETOWN",
+    "subtitle": "Sanity hit 0 - Gave Up Everything",
+    "accent": "#c59bff",
+    "chibi_mood": "burnout",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Total Burnout",
+        "color": "#ff5555",
+        "lines": [
+          "I can't look at another line of code. I can't hear another notification ping.",
+          "What am I even chasing in this city? Every single day feels like drowning."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Closing the Laptop",
+        "color": "#c59bff",
+        "lines": [
+          "I'm done. Delete the repos. Cancel the lease. Buy a one-way train ticket home."
+        ]
+      },
+      {
+        "speaker": "Mom",
+        "mood": "Phone Call",
+        "color": "#ff85b8",
+        "lines": [
+          "Sweetheart? You're really coming back to our hometown for good? What about your clients and your studio plans?"
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Exhausted Relief",
+        "color": "#c59bff",
+        "lines": [
+          "I'm leaving it all behind, Mom. I just want quiet mornings where nobody pings me ever again."
+        ]
+      }
+    ],
+    "story": "You shut the laptop lid and never open it again.\n\nDone with endless deadlines, scope creep, and sleepless nights, you give up everything you tried to build in the city and board the morning train back to your hometown for good.\n\nLife moves slower out here. Peaceful, maybe—but the dream you packed in your suitcase stays unopened forever.",
+    "tip": "Tip: Protect your Sanity by texting your partner, doing laundry, subscribing to Netplik, and avoiding too many Darknet gigs."
+  },
+  {
+    "id": "GAMEOVER_PARTNER",
+    "badge": "BITTERSWEET GAME OVER",
+    "scene_path": "res://scenes/endings/gameover_partner.tscn",
+    "title": "GAME OVER - SUCCESSFUL, FOREVER ALONE",
+    "subtitle": "Partner Bond hit 0 - Breakup",
+    "accent": "#ff79c6",
+    "chibi_mood": "distant",
+    "vn_scene": [
+      {
+        "speaker": "Girlfriend",
+        "mood": "Quiet Goodbye",
+        "color": "#ff79c6",
+        "lines": [
+          "We need to talk... and please don't type while I'm saying this.",
+          "All week I waited for one real message. One evening where I mattered more than an invoice."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Panicking",
+        "color": "#c59bff",
+        "lines": [
+          "Wait—I was just trying to make rent and build a future for us! Give me one more week!"
+        ]
+      },
+      {
+        "speaker": "Girlfriend",
+        "mood": "Heartbroken",
+        "color": "#ff79c6",
+        "lines": [
+          "It's always 'one more week.' You're going to make it big one day, I know you will.",
+          "I just can't keep sitting beside an empty chair waiting for you. Goodbye."
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "mood": "Years Later",
+        "color": "#b8a4d6",
+        "lines": [
+          "She was right. You poured every remaining ounce of yourself into work—and became wildly successful.",
+          "Penthouse view, overflowing bank account... and nobody left to text when the screen finally goes dark."
+        ]
+      }
+    ],
+    "story": "She sets her spare key gently on your desk and walks out the door without looking back.\n\nWith nothing left to distract you, you throw your entire soul into coding. Years later, your name is famous in tech, your bank balance has more zeroes than you can count, and rent is a distant memory.\n\nYou won the career game—and spend every quiet night forever alone.",
+    "tip": "Tip: Take time to Text Partner in the Life Dock and show up when they invite you out."
+  },
+  {
+    "id": "GAMEOVER_CLIENT",
+    "badge": "GAME OVER - BLACKLISTED",
+    "scene_path": "res://scenes/endings/gameover_client.tscn",
+    "title": "GAME OVER - NO MONEY, NO RENT, NO DREAM",
+    "subtitle": "Client Trust hit 0 - Blacklisted",
+    "accent": "#ffb86c",
+    "chibi_mood": "rough",
+    "vn_scene": [
+      {
+        "speaker": "GigFlow Lead Client",
+        "mood": "Contract Terminated",
+        "color": "#ffb86c",
+        "lines": [
+          "We're pulling the plug. Too many broken builds, missed trust, and shady rumors.",
+          "GigFlow just suspended your profile permanently. Don't expect any payout."
+        ]
+      },
+      {
+        "speaker": "Landlord",
+        "mood": "Eviction Notice",
+        "color": "#ff5555",
+        "lines": [
+          "No income, no rent, no excuses. Clear out your desk and hand over the keys by tonight."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Rock Bottom",
+        "color": "#c59bff",
+        "lines": [
+          "My bank account's empty, my clients are gone, and I don't even have a desk left to code on...",
+          "I have to let go of every dream I had and take whatever shift keeps a roof over my head."
+        ]
+      }
+    ],
+    "story": "Blacklisted by clients, locked out of GigFlow, and served an eviction notice in the same afternoon.\n\nWith no money, no rent, and no life left to fall back on, you sell your setup just to scrape together bus fare and couch-surf while taking dead-end shifts.\n\nEvery dream you carried into freelancing is forced to end right here.",
+    "tip": "Tip: Fix #ERR bugs with Delete/Backspace before deploying, avoid late buggy builds, and watch the trust penalty on Darknet gigs."
+  },
+  {
+    "id": "GAMEOVER_MOM",
+    "badge": "HOLLOW GAME OVER",
+    "scene_path": "res://scenes/endings/gameover_mom.tscn",
+    "title": "GAME OVER - EVERYTHING BUT HAPPINESS",
+    "subtitle": "Mom Bond hit 0 - Estranged",
+    "accent": "#ff85b8",
+    "chibi_mood": "guilty",
+    "vn_scene": [
+      {
+        "speaker": "Mom",
+        "mood": "Final Call",
+        "color": "#ff85b8",
+        "lines": [
+          "I stopped waiting for your calls, honey. We got through everything on our own.",
+          "Go chase whatever success you're building out there. You don't have to worry about us anymore."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Silent Regret",
+        "color": "#c59bff",
+        "lines": [
+          "Mom, wait—I can still make it up to you and Sis—",
+          "...The line went dead."
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "mood": "Years Later",
+        "color": "#b8a4d6",
+        "lines": [
+          "In time, you built a thriving career, bought a nice house, and started a warm family of your own.",
+          "From the outside, you have everything. Yet every holiday, that silent phone line leaves an ache nothing can fill."
+        ]
+      }
+    ],
+    "story": "After too many ignored calls and broken promises, the bond with home quietly snaps for good.\n\nYears pass. You achieve real success, earn more than enough, and even build a family of your own. On paper, your life looks complete.\n\nYet deep down, the guilt of losing Mom never fades—and no matter how much you achieve, you are never truly happy.",
+    "tip": "Tip: Stay kind to Mom and prioritize sending the $200 for your sister's medicine before Day 4 ends."
+  }
+]

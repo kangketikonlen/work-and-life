@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tut_gig_welcome",
+    "sender": "GigFlow Staff [Tutorial]",
+    "message": "Welcome! Mash keys on your keyboard to code in the IDE.\n\nLow [color=#ffb86c]Energy[/color] or [color=#ff79c6]Sanity[/color] increases #ERR typos\u2014and high bug counts cut into your payout.",
+    "accept_label": "Got it, let's code!",
+    "decline_label": "Skip straight to Mom's text",
+    "time_cost": 0,
+    "on_closed_step": 2
+  },
+  {
+    "id": "tut_relationship_welcome",
+    "sender": "Mom & Friends [Tutorial]",
+    "message": "Don't forget to eat, do laundry, sleep, and check in with your partner or friends!\n\nEvery action spends time or cash\u2014and strong bonds help you survive tight spots.",
+    "accept_label": "Will do, thanks Mom (+5 Mom Bond)",
+    "decline_label": "I'll manage on my own (-5 Mom Bond)",
+    "accept_mom": 5,
+    "decline_mom": -5,
+    "time_cost": 30,
+    "on_closed_step": 3
+  }
+]

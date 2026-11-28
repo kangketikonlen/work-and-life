@@ -1,0 +1,557 @@
+[gd_scene format=3 uid="uid://bidgff2xro8ks"]
+
+[ext_resource type="PackedScene" uid="uid://d2m6t2qi6p746" path="res://scenes/ide_window.tscn" id="1_fxm0n"]
+[ext_resource type="Script" uid="uid://cq2ul4l8udaov" path="res://scripts/desktop_main.gd" id="1_mgjne"]
+[ext_resource type="PackedScene" uid="uid://b4lcpwtcfw7a0" path="res://scenes/chat_popup.tscn" id="2_mgjne"]
+[ext_resource type="PackedScene" uid="uid://u5ixw83a822l" path="res://scenes/message_window.tscn" id="3_5c1be"]
+[ext_resource type="Script" uid="uid://dbuikyd3q2k4s" path="res://scripts/story_director.gd" id="4_3fke8"]
+[ext_resource type="PackedScene" path="res://scenes/vn_dialogue_box.tscn" id="5_vnbox"]
+[ext_resource type="Script" path="res://scripts/anime_backdrop.gd" id="6_bg"]
+[ext_resource type="Script" path="res://scripts/monitor_shutdown_fx.gd" id="7_fx"]
+[ext_resource type="PackedScene" path="res://scenes/cheat_console.tscn" id="8_cheat"]
+
+[node name="DesktopMain" type="Control" unique_id=1141913576]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mgjne")
+
+[node name="Wallpaper" type="ColorRect" parent="." unique_id=1101809563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.137, 0.09, 0.227, 1)
+
+[node name="AnimeBackdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_bg")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=846460208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TopHUD" type="PanelContainer" parent="MainLayout" unique_id=1047226486]
+layout_mode = 2
+
+[node name="HUDRow" type="HBoxContainer" parent="MainLayout/TopHUD" unique_id=419151402]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ClockLabel" type="Label" parent="MainLayout/TopHUD/HUDRow" unique_id=1362362222]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="CashLabel" type="Label" parent="MainLayout/TopHUD/HUDRow" unique_id=956061193]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="HudSpacerL" type="Control" parent="MainLayout/TopHUD/HUDRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatsGroup" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EnergyBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/StatsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/StatsGroup/EnergyBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/StatsGroup/EnergyBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "100"
+
+[node name="HungerBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/StatsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/StatsGroup/HungerBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/StatsGroup/HungerBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "100"
+
+[node name="HygieneBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/StatsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/StatsGroup/HygieneBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/StatsGroup/HygieneBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "100"
+
+[node name="SanityBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/StatsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/StatsGroup/SanityBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/StatsGroup/SanityBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "100"
+
+[node name="HudDivider" type="VSeparator" parent="MainLayout/TopHUD/HUDRow"]
+layout_mode = 2
+
+[node name="BondsGroup" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PartnerBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/BondsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/BondsGroup/PartnerBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/BondsGroup/PartnerBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "60"
+
+[node name="ClientBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/BondsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/BondsGroup/ClientBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/BondsGroup/ClientBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "60"
+
+[node name="MomBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/BondsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/BondsGroup/MomBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/BondsGroup/MomBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "70"
+
+[node name="HudSpacerR" type="Control" parent="MainLayout/TopHUD/HUDRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LangBtn" type="Button" parent="MainLayout/TopHUD/HUDRow"]
+custom_minimum_size = Vector2(44, 30)
+layout_mode = 2
+tooltip_text = "Switch Language (ID / EN)"
+text = "ID"
+
+[node name="MuteBtn" type="Button" parent="MainLayout/TopHUD/HUDRow"]
+custom_minimum_size = Vector2(36, 30)
+layout_mode = 2
+tooltip_text = "Toggle Sound"
+
+[node name="WorkspaceSplit" type="HBoxContainer" parent="MainLayout" unique_id=1766616713]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="LeftColumn" type="VBoxContainer" parent="MainLayout/WorkspaceSplit"]
+custom_minimum_size = Vector2(265, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MessageWindow" parent="MainLayout/WorkspaceSplit/LeftColumn" unique_id=1487470584 instance=ExtResource("3_5c1be")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopPanel" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LeftColumn"]
+layout_mode = 2
+
+[node name="ShopVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="ShopTitle" type="Label" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel/ShopVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "SHOP & SUBS"
+horizontal_alignment = 1
+
+[node name="CpuRamBtn" type="Button" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel/ShopVBox"]
+layout_mode = 2
+text = "CPU & RAM Lv.1 ($120)"
+
+[node name="NetplikBtn" type="Button" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel/ShopVBox"]
+layout_mode = 2
+text = "Netplik Sub ($85, +1 San/t)"
+
+[node name="GotekBtn" type="Button" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel/ShopVBox"]
+layout_mode = 2
+text = "GoTek Sub ($60, -$5 Meal)"
+
+[node name="AiSubBtn" type="Button" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel/ShopVBox"]
+layout_mode = 2
+text = "AI Sub ($150, Auto-Code)"
+
+[node name="IDEWindow" parent="MainLayout/WorkspaceSplit" unique_id=446704888 instance=ExtResource("1_fxm0n")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LifeDock" type="PanelContainer" parent="MainLayout/WorkspaceSplit" unique_id=1026041794]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+
+[node name="DockVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock" unique_id=881326509]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DockTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox" unique_id=763926934]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "LIFE & CHORES"
+horizontal_alignment = 1
+
+[node name="EatBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox" unique_id=65504661]
+layout_mode = 2
+text = "Eat Meal (-$25, +40 Hng)"
+
+[node name="CoffeeBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+layout_mode = 2
+text = "Drink Coffee (-$10, +25 Nrg)"
+
+[node name="LaundryBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox" unique_id=1476609353]
+layout_mode = 2
+text = "Do Laundry (-$20, +45 Hyg)"
+
+[node name="PartnerBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox" unique_id=1554569140]
+layout_mode = 2
+text = "Text Partner (+12 Bond, +14 San)"
+
+[node name="SleepBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox" unique_id=1914666645]
+layout_mode = 2
+text = "Sleep Until 08:00 (End Day)"
+
+[node name="GigBoardSep" type="HSeparator" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+visible = false
+layout_mode = 2
+
+[node name="GigBoardTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "GIG BOARD"
+horizontal_alignment = 1
+
+[node name="FindGigBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+visible = false
+layout_mode = 2
+text = "Search New Gig (30m)"
+
+[node name="DarkGigBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+visible = false
+layout_mode = 2
+text = "Darknet Gig (20m)"
+
+[node name="QuestScroll" type="ScrollContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="QuestList" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SideQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="QuestMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="QuestVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="QuestTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "SIDE QUEST (Due: Day 4)"
+
+[node name="QuestDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Send $200 to Mom for sister's medicine"
+autowrap_mode = 3
+
+[node name="SendMomBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
+layout_mode = 2
+text = "Send $200 to Mom"
+
+[node name="PartnerQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="CatMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="CatVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CatTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "CAT ER QUEST (Due: Day 4)"
+
+[node name="CatDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Send $2000 for Partner's cat cancer surgery"
+autowrap_mode = 3
+
+[node name="SendCatBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
+layout_mode = 2
+text = "Send $2000 (Cat ER)"
+
+[node name="VipQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="VipMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="VipVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard/VipMargin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="VipTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard/VipMargin/VipVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "VIP BOUNTY (Due: Day 6)"
+
+[node name="VipDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard/VipMargin/VipVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Ship 2 clean (0-bug) gigs for +$500 (0/2)"
+autowrap_mode = 3
+
+[node name="LandlordQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="LandlordMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="LandlordVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LandlordTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "RENT DEAL (Due: Day 7)"
+
+[node name="LandlordDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fix shop (90m) or pay $150 -> -$200 rent"
+autowrap_mode = 3
+
+[node name="FixShopBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
+layout_mode = 2
+text = "Fix Shop (-20 Nrg, 90m)"
+
+[node name="PayLandlordBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
+layout_mode = 2
+text = "Pay Arrears (-$150, 10m)"
+
+[node name="BottomBar" type="HBoxContainer" parent="MainLayout" unique_id=418007766]
+layout_mode = 2
+
+[node name="HintLabel" type="Label" parent="MainLayout/BottomBar" unique_id=1531756703]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mash keys to code • Balance cash, needs & relationships before Day 7"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="VNDialogueBox" parent="." instance=ExtResource("5_vnbox")]
+layout_mode = 1
+
+[node name="ChatPopup" parent="." unique_id=1702598623 instance=ExtResource("2_mgjne")]
+layout_mode = 1
+
+[node name="DayLedger" type="PanelContainer" parent="." unique_id=907921594]
+custom_minimum_size = Vector2(520, 360)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -180.0
+offset_right = 260.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LedgerMargin" type="MarginContainer" parent="DayLedger" unique_id=1587048697]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="LedgerVBox" type="VBoxContainer" parent="DayLedger/LedgerMargin" unique_id=370429498]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LedgerTitle" type="Label" parent="DayLedger/LedgerMargin/LedgerVBox" unique_id=1305451897]
+layout_mode = 2
+
+[node name="LedgerBody" type="RichTextLabel" parent="DayLedger/LedgerMargin/LedgerVBox" unique_id=1220130273]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="NextDayBtn" type="Button" parent="DayLedger/LedgerMargin/LedgerVBox" unique_id=1503344170]
+layout_mode = 2
+
+[node name="IntroOverlay" type="PanelContainer" parent="." unique_id=910055093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterMargin" type="MarginContainer" parent="IntroOverlay" unique_id=1757655052]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 80
+
+[node name="VBox" type="VBoxContainer" parent="IntroOverlay/CenterMargin" unique_id=1476667972]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="IntroText" type="RichTextLabel" parent="IntroOverlay/CenterMargin/VBox" unique_id=112104720]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/bold_font_size = 22
+theme_override_font_sizes/bold_italics_font_size = 22
+theme_override_font_sizes/italics_font_size = 22
+theme_override_font_sizes/mono_font_size = 22
+bbcode_enabled = true
+
+[node name="ContinueBtn" type="Button" parent="IntroOverlay/CenterMargin/VBox" unique_id=1809953056]
+layout_mode = 2
+text = "Continue ->"
+
+[node name="StoryDirector" type="Node" parent="." unique_id=438761039]
+script = ExtResource("4_3fke8")
+
+[node name="MonitorShutdownFX" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_fx")
+
+[node name="CheatConsole" parent="." instance=ExtResource("8_cheat")]
+layout_mode = 1

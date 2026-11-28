@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dy5m56tpk6c7p"]
+
+[ext_resource type="Script" uid="uid://cuithquqwr01a" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Script" path="res://scripts/anime_backdrop.gd" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/chibi_avatar.gd" id="3_chibi"]
+
+[node name="MainMenu" type="Control" unique_id=673294814]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1118356405]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.137, 0.09, 0.227, 1)
+
+[node name="AnimeBackdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_bg")
+
+[node name="TitleCard" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(480, 395)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -197.5
+offset_right = 240.0
+offset_bottom = 197.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="TitleCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="CenterBox" type="VBoxContainer" parent="TitleCard/Margin" unique_id=57398790]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ChibiCenter" type="CenterContainer" parent="TitleCard/Margin/CenterBox"]
+layout_mode = 2
+
+[node name="ChibiAvatar" type="Control" parent="TitleCard/Margin/CenterBox/ChibiCenter"]
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+script = ExtResource("3_chibi")
+
+[node name="TitleLabel" type="Label" parent="TitleCard/Margin/CenterBox" unique_id=1554210683]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "DEADLINE & RENT"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="TitleCard/Margin/CenterBox" unique_id=1906782190]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "7 Days to Survive the Freelance Grind"
+horizontal_alignment = 1
+
+[node name="StartBtn" type="Button" parent="TitleCard/Margin/CenterBox" unique_id=1357989919]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Start New Week"
+
+[node name="LangBtn" type="Button" parent="TitleCard/Margin/CenterBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Bahasa: Indonesia (Ganti ke EN)"
+
+[node name="QuitBtn" type="Button" parent="TitleCard/Margin/CenterBox" unique_id=828853131]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Quit"

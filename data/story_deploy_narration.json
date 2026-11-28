@@ -1,0 +1,18 @@
+[
+  {
+    "id": "narration_revise",
+    "text": "\n\n[color=#ffb86c]// MC: \"Hit Delete/Backspace on the red #ERRs, then re-deploy.\"[/color]"
+  },
+  {
+    "id": "narration_coworker",
+    "text": "\n\n[color=#8be9fd]// MC: \"Handed the hotfix to a co-worker. Cost me a cut, but the build's clean.\"[/color]\n[color=#50fa7b]>>> Shipped via co-worker! Net cash added: +$%d[/color]"
+  },
+  {
+    "id": "narration_clean",
+    "text": "\n\n[color=#50fa7b]// MC: \"Zero bugs. Clean deploy. Maybe I actually know what I'm doing.\"[/color]"
+  },
+  {
+    "id": "narration_buggy",
+    "text": "\n\n[color=#ff5555]// MC: \"Shipped with %d bugs... hope prod doesn't catch fire tonight.\"[/color]"
+  }
+]

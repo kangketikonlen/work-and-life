@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://d2m6t2qi6p746"]
+
+[ext_resource type="Script" uid="uid://b70vss261s2un" path="res://scripts/ide_window.gd" id="1_u1pab"]
+
+[node name="IDEWindow" type="Control" unique_id=446704888]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u1pab")
+
+[node name="MainPanel" type="PanelContainer" parent="." unique_id=190890296]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="MainPanel" unique_id=1823652278]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="MainPanel/Margin" unique_id=367687797]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="MainPanel/Margin/VBox" unique_id=1074781976]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WindowDots" type="TextureRect" parent="MainPanel/Margin/VBox/TopBar"]
+custom_minimum_size = Vector2(46, 16)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 3
+
+[node name="TitleBar" type="Label" parent="MainPanel/Margin/VBox/TopBar" unique_id=79829618]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Freelance Gig #01"
+
+[node name="StatusLabel" type="Label" parent="MainPanel/Margin/VBox/TopBar" unique_id=1710783289]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ViewBanner" type="PanelContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="BannerRow" type="HBoxContainer" parent="MainPanel/Margin/VBox/ViewBanner"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FileTabLabel" type="Label" parent="MainPanel/Margin/VBox/ViewBanner/BannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "invoice_server.go"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ModeBadgeLabel" type="Label" parent="MainPanel/Margin/VBox/ViewBanner/BannerRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "[GO BACKEND]"
+horizontal_alignment = 2
+
+[node name="CodeScroll" type="ScrollContainer" parent="MainPanel/Margin/VBox" unique_id=1348401537]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CodeOutput" type="RichTextLabel" parent="MainPanel/Margin/VBox/CodeScroll" unique_id=205538615]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+scroll_following = true
+
+[node name="BottomBar" type="HBoxContainer" parent="MainPanel/Margin/VBox" unique_id=1185925577]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GigProgress" type="ProgressBar" parent="MainPanel/Margin/VBox/BottomBar" unique_id=816984072]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubmitBtn" type="Button" parent="MainPanel/Margin/VBox/BottomBar" unique_id=1472460490]
+layout_mode = 2
+disabled = true
+text = "Deploy Build"
+
+[node name="KeySFX" type="AudioStreamPlayer" parent="MainPanel/Margin/VBox" unique_id=1347425828]

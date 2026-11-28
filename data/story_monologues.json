@@ -1,0 +1,558 @@
+[
+  {
+    "id": "eat",
+    "speaker": "MC",
+    "mood": "Meal Break",
+    "color": "#50fa7b",
+    "variants": [
+      [
+        "Warm rice and fried eggs. Not Michelin star, not even close...",
+        "Still, instant mood buff. Alright—back to the keyboard."
+      ],
+      [
+        "Ordered a quick meal. My wallet definitely felt that -$25.",
+        "Can't debug HTTP handlers on an empty stomach, though."
+      ],
+      [
+        "Ate right over the desk like a true freelancer.",
+        "Note to self: shake the crumbs out of this keyboard later."
+      ],
+      [
+        "Finally real food instead of just iced coffee.",
+        "I can literally feel my remaining brain cells reconnecting."
+      ]
+    ]
+  },
+  {
+    "id": "laundry",
+    "speaker": "MC",
+    "mood": "Chores",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Conquered the laundry mountain on my chair.",
+        "Wild how clean clothes can make you feel like a functioning adult again."
+      ],
+      [
+        "Fresh hoodie, tidy corner, clearer head.",
+        "Cost me an hour, sure—but honestly worth it."
+      ],
+      [
+        "Soap and spin cycle done.",
+        "Smelling like an actual human being does wonders for sanity."
+      ],
+      [
+        "Folded everything before it could evolve back into a chair-drobe.",
+        "Small victories. Now back to the grind."
+      ]
+    ]
+  },
+  {
+    "id": "text_partner",
+    "speaker": "MC",
+    "mood": "Quick Check-In",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "Sent a proper check-in instead of my usual 'busy rn'.",
+        "Seeing their reply makes the monitor glare hurt a little less."
+      ],
+      [
+        "Twenty minutes of actual conversation, zero work talk.",
+        "Okay... yeah. I really needed that."
+      ],
+      [
+        "A couple dumb memes and a heart emoji later—",
+        "Alright, battery recharged. I can survive another sprint."
+      ],
+      [
+        "Reminded them I still exist outside my code editor.",
+        "Best break I've taken all day."
+      ]
+    ]
+  },
+  {
+    "id": "sleep",
+    "speaker": "MC",
+    "mood": "Calling It a Night",
+    "color": "#bd93f9",
+    "variants": [
+      [
+        "Closing the laptop lid.",
+        "Tomorrow's bugs are officially tomorrow's problem."
+      ],
+      [
+        "Lights out. Eyes are burning from staring at monospace all day.",
+        "Hopefully I don't dream in HTTP status codes tonight."
+      ],
+      [
+        "Calling it before I start seeing red #ERRs on the bedroom ceiling.",
+        "Let's see how the numbers look in the morning."
+      ],
+      [
+        "Brain officially offline.",
+        "Wake me up at 08:00."
+      ]
+    ]
+  },
+  {
+    "id": "pass_out",
+    "speaker": "MC",
+    "mood": "Midnight Exhaustion",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Midnight already...?",
+        "My forehead basically just hit the spacebar. Time to crash."
+      ],
+      [
+        "Lost track of the clock and blacked out right at the desk.",
+        "Rough way to end the day..."
+      ],
+      [
+        "Passed out mid-scroll.",
+        "Guess the day just ended itself."
+      ]
+    ]
+  },
+  {
+    "id": "deploy_start",
+    "speaker": "MC",
+    "mood": "Deploying Build",
+    "color": "#f1fa8c",
+    "variants": [
+      [
+        "Pushing the build to staging...",
+        "Please don't catch fire. Please don't catch fire."
+      ],
+      [
+        "Hit Deploy.",
+        "Now we wait for the client's QA ping and hold our breath."
+      ],
+      [
+        "Commit shipped.",
+        "Fingers crossed no sneaky #ERRs slipped past me."
+      ],
+      [
+        "Build uploaded.",
+        "Time to see if my caffeine-fueled code survives review."
+      ]
+    ]
+  },
+  {
+    "id": "tut_start_work",
+    "speaker": "MC",
+    "mood": "Day 1 — First Gig",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Alright, Day 1. No boss hovering over my shoulder—just me, this keyboard, and rent due Sunday.",
+        "First things first: let's finish coding Gig #01 in the IDE and hit Deploy."
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_laundry",
+    "speaker": "MC",
+    "mood": "Day 1 — Laundry Time",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Phew, first gig is officially out the door! Feels good to get some cash coming in.",
+        "Wait... my chair is buried under a mountain of clothes. I really want to do laundry before this room gets out of hand."
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_eat",
+    "speaker": "MC",
+    "mood": "Day 1 — Time to Eat",
+    "color": "#50fa7b",
+    "variants": [
+      [
+        "Okay, fresh clothes done. That actually cleared my head a bit.",
+        "...Annnd there goes my stomach growling. I haven't eaten anything proper yet—let's grab a meal."
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_text",
+    "speaker": "MC",
+    "mood": "Day 1 — Check In",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "Much better. Real food hits different when you've been staring at code all day.",
+        "Before it gets too late, I should text my partner so they know I'm still alive."
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_sleep",
+    "speaker": "MC",
+    "mood": "Day 1 — Call It a Night",
+    "color": "#bd93f9",
+    "variants": [
+      [
+        "Work shipped, laundry done, stomach full, and we got to catch up a little.",
+        "Whoa, look at the clock—it's midnight already. Time to hit Sleep so I'm sharp for tomorrow."
+      ]
+    ]
+  },
+  {
+    "id": "mom_quest_start",
+    "speaker": "MC",
+    "mood": "Side Quest - Sister's Meds",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Sis is sick... Mom never asks for money unless it's really serious.",
+        "Rent is already $800, and now I need $200 for her medicine by the end of Day 4. I can send it from the Life Dock once I'm ready."
+      ]
+    ]
+  },
+  {
+    "id": "mom_quest_complete",
+    "speaker": "MC",
+    "mood": "Side Quest Complete",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Transfer of $200 sent! My bank balance definitely felt that hit...",
+        "Still, hearing Mom relieved that Sis can get her meds? Worth every cent."
+      ]
+    ]
+  },
+  {
+    "id": "mom_quest_failed",
+    "speaker": "MC",
+    "mood": "Side Quest Missed",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Day 4 is over and I never managed to send the $200 for Sis...",
+        "Mom says she handled it and not to worry, which somehow makes it sting even more."
+      ]
+    ]
+  },
+  {
+    "id": "partner_cat_quest_start",
+    "speaker": "MC",
+    "mood": "Emergency - $2000 Needed",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "Two thousand dollars by tomorrow night... her cat has cancer and needs emergency surgery.",
+        "Normal gigs alone might not cut it before Day 4 ends... I'll have to hustle hard—or even look at the Darknet."
+      ]
+    ]
+  },
+  {
+    "id": "partner_cat_quest_complete",
+    "speaker": "MC",
+    "mood": "Surgery Covered!",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Transfer sent—$2,000 straight to the vet ER. My balance took a brutal hit, but she's crying tears of relief.",
+        "Her cat is heading into surgery right now. Worth every single late-night line of code."
+      ]
+    ]
+  },
+  {
+    "id": "partner_cat_quest_failed",
+    "speaker": "MC",
+    "mood": "Side Quest Missed",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Day 4 ended and I couldn't scrape together the $2,000 for her cat's surgery...",
+        "She stopped texting after the vet called her in. My chest feels like lead."
+      ]
+    ]
+  },
+  {
+    "id": "vip_bounty_start",
+    "speaker": "MC",
+    "mood": "VIP Comeback Shot!",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "A +$500 VIP bonus for shipping 2 clean, zero-bug normal builds by Day 6!",
+        "No sloppy typos allowed—just clean code and a huge comeback for my wallet."
+      ]
+    ]
+  },
+  {
+    "id": "vip_bounty_complete",
+    "speaker": "MC",
+    "mood": "VIP Bonus Cleared!",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Two spotless zero-bug builds in a row! That +$500 VIP bonus just landed straight in my account.",
+        "Feels good to actually win one on pure skill."
+      ]
+    ]
+  },
+  {
+    "id": "vip_bounty_failed",
+    "speaker": "MC",
+    "mood": "VIP Bounty Missed",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Day 6 ended and I didn't hit 2 clean builds for the VIP bounty...",
+        "There goes $500 and a chunk of client goodwill. Gotta lock in for Sunday."
+      ]
+    ]
+  },
+  {
+    "id": "landlord_quest_start",
+    "speaker": "MC",
+    "mood": "Rent Discount Deal",
+    "color": "#ffe082",
+    "variants": [
+      [
+        "Wait—$200 off Sunday's rent ($800 down to $600)?!",
+        "I can either spend 90 minutes fixing her daughter's online shop, or pay $150 utility arrears to still save $50 net. Huge lifeline."
+      ]
+    ]
+  },
+  {
+    "id": "landlord_quest_complete",
+    "speaker": "MC",
+    "mood": "Rent Cut to $600!",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Deal done! Sunday's rent just dropped by $200—only $600 needed now!",
+        "I can finally breathe a little easier heading into Sunday midnight."
+      ]
+    ]
+  },
+  {
+    "id": "search_gig_standard",
+    "speaker": "MC",
+    "mood": "New Gig Accepted",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "Standard contract locked in! Clean scope, decent pay.",
+        "Switching tabs and warming up the fingers—let's ship another one."
+      ],
+      [
+        "Found a steady gig on GigFlow without melting my brain.",
+        "Alright, fresh repo cloned. Time to code."
+      ]
+    ]
+  },
+  {
+    "id": "search_gig_rush",
+    "speaker": "MC",
+    "mood": "Rush Gig Accepted",
+    "color": "#ffb478",
+    "variants": [
+      [
+        "Rush contract for $480! Extra scope, sure, and my sanity is already sweating...",
+        "Still, cash is cash. Let's power through this build."
+      ],
+      [
+        "Took the high-pay rush gig. Bigger codebase, tighter nerves.",
+        "Rent and bills won't pay themselves—let's mash!"
+      ]
+    ]
+  },
+  {
+    "id": "search_gig_dark",
+    "speaker": "MC",
+    "mood": "Darknet Contract",
+    "color": "#ff4d6d",
+    "variants": [
+      [
+        "VPN on. Terminal dark. $750 for one shady underground script...",
+        "Mom would lecture me for a week if she knew—but rent is Sunday. Let's get this over with."
+      ],
+      [
+        "Took a darknet gig. Auto-bots and glitch code aren't exactly portfolio material.",
+        "Keep your head down, write it clean, and wipe the logs after."
+      ]
+    ]
+  },
+  {
+    "id": "deploy_dark_clean",
+    "speaker": "MC",
+    "mood": "Darknet Drop Complete",
+    "color": "#ff4d6d",
+    "variants": [
+      [
+        "Anonymous transfer confirmed. My wallet's heavier... and my conscience is definitely louder.",
+        "Closing the encrypted shell before I overthink this."
+      ]
+    ]
+  },
+  {
+    "id": "deploy_dark_buggy",
+    "speaker": "MC",
+    "mood": "Sloppy Darknet Drop",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Left bugs in a darknet build... that client sounded genuinely scary.",
+        "Let's close this terminal and pretend I was never online."
+      ]
+    ]
+  },
+  {
+    "id": "shop_cpu_ram",
+    "speaker": "MC",
+    "mood": "PC Upgrade",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "Fresh CPU & RAM installed! Fans barely even whisper now.",
+        "Both my typing and AI auto-coding fly across the screen now!"
+      ]
+    ]
+  },
+  {
+    "id": "shop_netplik",
+    "speaker": "MC",
+    "mood": "Netplik Chill",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Subscribed to Netplik! Got cozy anime running on the second monitor.",
+        "Worth the daily fee—my sanity recharges just listening to the OP in the background."
+      ]
+    ]
+  },
+  {
+    "id": "shop_gotek",
+    "speaker": "MC",
+    "mood": "GoTek Plus",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "GoTek subscription unlocked! Free delivery vouchers all week long.",
+        "Every meal order is $5 cheaper now—my stomach and wallet both approve."
+      ]
+    ]
+  },
+  {
+    "id": "shop_ai_sub",
+    "speaker": "MC",
+    "mood": "AI Copilot",
+    "color": "#c59bff",
+    "variants": [
+      [
+        "AI Subscription active! Watch this little bot autocomplete boilerplate for me.",
+        "It'll keep coding automatically every tick—just gotta double-check for sneaky bugs."
+      ]
+    ]
+  },
+  {
+    "id": "low_energy",
+    "speaker": "MC",
+    "mood": "Low Energy - Sleepy",
+    "color": "#bd93f9",
+    "variants": [
+      [
+        "My eyelids feel like they're weighted with lead...",
+        "If I don't eat or sleep soon, my fingers are going to spam nothing but #ERR typos."
+      ]
+    ]
+  },
+  {
+    "id": "low_hunger",
+    "speaker": "MC",
+    "mood": "Low Hunger - Starving",
+    "color": "#ffb478",
+    "variants": [
+      [
+        "Okay, my stomach just growled louder than my PC fans.",
+        "I can't survive on iced coffee alone—better order a meal before my sanity drops."
+      ]
+    ]
+  },
+  {
+    "id": "low_hygiene",
+    "speaker": "MC",
+    "mood": "Low Hygiene - Messy",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "Ugh... this room is starting to feel like a dungeon and my hoodie has seen better days.",
+        "Doing a quick round of laundry would really clear my head."
+      ]
+    ]
+  },
+  {
+    "id": "low_sanity",
+    "speaker": "MC",
+    "mood": "Low Sanity - Burnout",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Every line of code is blurring together... my brain feels completely fried.",
+        "I'm dangerously close to burning out. I need to text someone, watch Netplik, or rest."
+      ]
+    ]
+  },
+  {
+    "id": "low_partner",
+    "speaker": "MC",
+    "mood": "Low Partner Bond - Distant",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "I glanced at our chat and realized it's mostly unread texts and 'sorry, busy'...",
+        "Rent is stressful, sure, but I don't want us drifting apart. I should text them soon."
+      ]
+    ]
+  },
+  {
+    "id": "low_client",
+    "speaker": "MC",
+    "mood": "Low Client Trust - Thin Ice",
+    "color": "#ffb86c",
+    "variants": [
+      [
+        "My clients' messages have been getting way colder lately... my reputation is slipping.",
+        "I need to deliver a clean, zero-bug build soon if I want to stay in good standing."
+      ]
+    ]
+  },
+  {
+    "id": "low_mom",
+    "speaker": "MC",
+    "mood": "Low Mom Bond - Guilty",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "It's been weirdly quiet from home... I feel awful for letting Mom down.",
+        "I'm grinding so hard out here, I shouldn't forget about family."
+      ]
+    ]
+  },
+  {
+    "id": "drink_coffee",
+    "speaker": "MC",
+    "mood": "Coffee Boost",
+    "color": "#ffd996",
+    "variants": [
+      [
+        "Fresh iced coffee straight to the bloodstream.",
+        "Eyes wide open—let's squeeze a few more sprints out of today!"
+      ],
+      [
+        "One strong brew later and my drowsiness vanished.",
+        "Not real food, sure, but my energy bar is definitely back online."
+      ],
+      [
+        "Sipping espresso at the keyboard like a true night-owl dev.",
+        "Caffeine buff active. Time to code!"
+      ]
+    ]
+  }
+]

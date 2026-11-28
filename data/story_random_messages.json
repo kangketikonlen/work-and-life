@@ -1,0 +1,62 @@
+[
+  {
+    "id": "msg_raka_coffee",
+    "sender": "Raka (Best Friend)",
+    "message": "Bro are you actually drinking water today or just iced coffee again?"
+  },
+  {
+    "id": "msg_client_standup",
+    "sender": "Hendra (KilatPay)",
+    "message": "Morning! Stakeholders loved your Day 1 build. Keep the momentum rolling today!"
+  },
+  {
+    "id": "msg_partner_cute",
+    "sender": "Partner",
+    "message": "Good luck with today's gig! Don't forget to stretch your wrists every hour."
+  },
+  {
+    "id": "msg_dev_group",
+    "sender": "Freelance Discord",
+    "message": "Someone just deployed straight to prod on a Tuesday without tests. Pray for them."
+  },
+  {
+    "id": "msg_landlord_ping",
+    "sender": "Landlord",
+    "message": "Friendly reminder: $800 rent is due Sunday midnight. Have a productive week!"
+  },
+  {
+    "id": "msg_mom_check",
+    "sender": "Mom",
+    "message": "Just checking in, son! Your sister is resting right now, hope your work is going smoothly."
+  },
+  {
+    "id": "msg_sinta_thanks",
+    "sender": "Sinta (Senja Merch)",
+    "message": "Hey! Saw your GigFlow profile—saving your contact for our next storefront sprint!"
+  },
+  {
+    "id": "msg_dimas_meme",
+    "sender": "Dimas (DataNusa)",
+    "message": "Fun fact: our analytics pipeline survived Black Friday thanks to 3 cups of espresso."
+  },
+  {
+    "id": "msg_reza_indie",
+    "sender": "Reza (Indie Game Lab)",
+    "message": "If you ever want to trade backend code for game jam pizza, hit me up!"
+  },
+  {
+    "id": "msg_raka_layoff",
+    "sender": "Raka (Best Friend)",
+    "message": "Heard your old company's 'AI pivot' broke their own homepage lol. You dodged a bullet man."
+  },
+  {
+    "id": "msg_dev_meme",
+    "sender": "Freelance Discord",
+    "message": "Client: 'Small 5-minute change.' Narrator: It was a full database rewrite."
+  },
+  {
+    "id": "msg_partner_night",
+    "sender": "Partner",
+    "message": "Don't stay up past midnight again okay? Eat something warm!"
+  }
+]

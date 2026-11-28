@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vn_dialogue_box.gd" id="1_vnbox"]
+[ext_resource type="Script" path="res://scripts/chibi_avatar.gd" id="2_chibi"]
+
+[node name="VNDialogueBox" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vnbox")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.08, 0.04, 0.16, 0.48)
+
+[node name="BoxAnchor" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -220.0
+offset_right = -36.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="BoxAnchor"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HeaderRow" type="HBoxContainer" parent="BoxAnchor/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="NameplatePanel" type="PanelContainer" parent="BoxAnchor/VBox/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameplateMargin" type="MarginContainer" parent="BoxAnchor/VBox/HeaderRow/NameplatePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="NameplateRow" type="HBoxContainer" parent="BoxAnchor/VBox/HeaderRow/NameplatePanel/NameplateMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="NameplateIcon" type="TextureRect" parent="BoxAnchor/VBox/HeaderRow/NameplatePanel/NameplateMargin/NameplateRow"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="SpeakerLabel" type="Label" parent="BoxAnchor/VBox/HeaderRow/NameplatePanel/NameplateMargin/NameplateRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "MC"
+
+[node name="MoodLabel" type="Label" parent="BoxAnchor/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.95, 0.85, 0.98, 0.95)
+theme_override_font_sizes/font_size = 14
+text = ""
+
+[node name="DialoguePanel" type="PanelContainer" parent="BoxAnchor/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 0
+
+[node name="DialogueMargin" type="MarginContainer" parent="BoxAnchor/VBox/DialoguePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 12
+
+[node name="DialogueRow" type="HBoxContainer" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="AvatarCenter" type="CenterContainer" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ChibiAvatar" type="Control" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow/AvatarCenter"]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+script = ExtResource("2_chibi")
+
+[node name="ContentVBox" type="VBoxContainer" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="DialogueText" type="RichTextLabel" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow/ContentVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+bbcode_enabled = true
+scroll_active = false
+
+[node name="FooterRow" type="HBoxContainer" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow/ContentVBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BeatCounter" type="Label" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow/ContentVBox/FooterRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.65, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "1 / 1"
+
+[node name="Spacer" type="Control" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow/ContentVBox/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ContinueIcon" type="TextureRect" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow/ContentVBox/FooterRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="ContinueHint" type="Label" parent="BoxAnchor/VBox/DialoguePanel/DialogueMargin/DialogueRow/ContentVBox/FooterRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Next / Space >>"

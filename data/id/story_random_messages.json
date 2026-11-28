@@ -1,0 +1,62 @@
+[
+  {
+    "id": "msg_raka_coffee",
+    "sender": "Raka (Sobat Kentel)",
+    "message": "Bro lu hari ini udah minum air putih belum, apa lambung isinya es kopi gula aren doang?"
+  },
+  {
+    "id": "msg_client_standup",
+    "sender": "Pak Hendra (PT KilatPay)",
+    "message": "Pagi mas! Direksi suka sama hasil kemarin. Gas terus ya hari ini, jangan lupa sarapan!"
+  },
+  {
+    "id": "msg_partner_cute",
+    "sender": "Ayang",
+    "message": "Semangat kerja hari ini ya! Jangan lupa renggangin tangan tiap sejam biar gak encok."
+  },
+  {
+    "id": "msg_dev_group",
+    "sender": "Grup WA Anak IT",
+    "message": "Barusan ada yang nekat deploy ke prod hari Selasa tanpa testing. Mari kita doakan bersama."
+  },
+  {
+    "id": "msg_landlord_ping",
+    "sender": "Ibu Kos",
+    "message": "Halo mas, ngingetin halus ya: uang kosan $800 ditunggu paling lambat Minggu tengah malem. Semangat cari cuan!"
+  },
+  {
+    "id": "msg_mom_check",
+    "sender": "Emak",
+    "message": "Lagi apa nak? Adek lagi istirahat di kamar, jangan lupa makan nasi ya jangan mie instan terus."
+  },
+  {
+    "id": "msg_sinta_thanks",
+    "sender": "Kak Sinta (KopiSenja)",
+    "message": "Halo mas! Profil GigFlow-mu mantap, aku save kontaknya buat proyek toko online berikutnya ya!"
+  },
+  {
+    "id": "msg_dimas_meme",
+    "sender": "Mas Dimas (DataNusa)",
+    "message": "Info penting: server analytics kita kemarin selamat pas tanggal kembar berkat doa dan 3 gelas kopi."
+  },
+  {
+    "id": "msg_reza_indie",
+    "sender": "Bang Reza (Nusantara Indie)",
+    "message": "Kapan-kapan kalau suntuk ngoding korporat, mampir game jam bareng yuk bro, ada martabak gratis!"
+  },
+  {
+    "id": "msg_raka_layoff",
+    "sender": "Raka (Sobat Kentel)",
+    "message": "Wkwk denger-denger kantor lama lu yang 'pivot ke AI' webnya down 4 jam hari ini. Karma instan bro!"
+  },
+  {
+    "id": "msg_dev_meme",
+    "sender": "Grup WA Anak IT",
+    "message": "Klien: 'Revisi kecil 5 menit doang mas.' Narator: Ternyata rombak database dari nol."
+  },
+  {
+    "id": "msg_partner_night",
+    "sender": "Ayang",
+    "message": "Jangan begadang lewat tengah malem terus ya sayang, nanti masuk angin!"
+  }
+]

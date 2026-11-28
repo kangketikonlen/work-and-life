@@ -1,0 +1,18 @@
+[
+  {
+    "id": "narration_revise",
+    "text": "\n\n[color=#ffb86c]// MC: \"Pencet Delete/Backspace buat ngilangin #ERR merah, abis itu push ulang.\"[/color]"
+  },
+  {
+    "id": "narration_coworker",
+    "text": "\n\n[color=#8be9fd]// MC: \"Oper ke temen tongkrongan. Kepotong dikit sih, yang penting kelar.\"[/color]\n[color=#50fa7b]>>> Dioper ke temen! Cuan bersih masuk: +$%d[/color]"
+  },
+  {
+    "id": "narration_clean",
+    "text": "\n\n[color=#50fa7b]// MC: \"Nol bug. Deploy mulus! Ternyata gw berbakat juga jadi sepuh IT.\"[/color]"
+  },
+  {
+    "id": "narration_buggy",
+    "text": "\n\n[color=#ff5555]// MC: \"Ke-push bawa %d bug... yaudahlah, yang penting jalan di laptop gue.\"[/color]"
+  }
+]

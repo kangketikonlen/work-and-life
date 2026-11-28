@@ -1,0 +1,62 @@
+[
+  {
+    "id": "open_layoff_hr",
+    "chapter": "PROLOGUE • 1/3 — FRIDAY EVENING AT THE OFFICE",
+    "artwork": "res://assets/opening/opening_layoff.png",
+    "accent": "#FF85B8",
+    "speaker": "HR Manager",
+    "mood": "Corporate Restructuring",
+    "lines": [
+      "\"We're really sorry, truly. The company is undergoing 'strategic efficiency' and pivoting to AI, so your entire team is being let go effective today.\"",
+      "\"Here's your final paycheck. Best of luck out there—remember, we'll always be a family!\""
+    ]
+  },
+  {
+    "id": "open_layoff_mc",
+    "chapter": "PROLOGUE • 1/3 — THE CARDBOARD BOX",
+    "artwork": "res://assets/opening/opening_layoff.png",
+    "accent": "#9BB1FF",
+    "speaker": "MC",
+    "mood": "Laid Off",
+    "lines": [
+      "A 'family' that locks your badge ten minutes before a rainstorm. Last month it was unpaid overtime; today it's a pink slip.",
+      "I walk out of the glass lobby holding a cardboard box with my mechanical keyboard, a cheap company mug, and one tiny desk cactus."
+    ]
+  },
+  {
+    "id": "open_room_night",
+    "chapter": "PROLOGUE • 2/3 — SUNDAY NIGHT IN THE ROOM",
+    "artwork": "res://assets/opening/opening_room.png",
+    "accent": "#C59BFF",
+    "speaker": "Narrator",
+    "mood": "Quiet & Worried",
+    "lines": [
+      "Sunday night. Rain taps against the tiny apartment window while laundry piles up on the chair and instant noodle cups line the desk.",
+      "The banking app glows in the dark with one unforgiving number: $250 left to survive on."
+    ]
+  },
+  {
+    "id": "open_room_landlord",
+    "chapter": "PROLOGUE • 2/3 — RENT REMINDER",
+    "artwork": "res://assets/opening/opening_room.png",
+    "accent": "#FF6B8A",
+    "speaker": "Landlord",
+    "mood": "Final Notice",
+    "lines": [
+      "\"Friendly reminder: $800 rent is due by Sunday midnight sharp. No extensions this month.\""
+    ]
+  },
+  {
+    "id": "open_desk_morning",
+    "chapter": "PROLOGUE • 3/3 — MONDAY, 08:30 AM",
+    "artwork": "res://assets/opening/opening_desk.png",
+    "accent": "#66E6B8",
+    "speaker": "MC",
+    "mood": "Survival Mode",
+    "lines": [
+      "Deep breath. No steady paycheck, no corporate safety net, no boss breathing down my neck—just my keyboard, hot coffee, and freelance gigs.",
+      "Seven days to scrape together $800, keep myself fed and sane, and hold onto the people who still believe in me.",
+      "I am not going down like this. Time to boot up the IDE and stay alive."
+    ]
+  }
+]

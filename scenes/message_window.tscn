@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://u5ixw83a822l"]
+
+[ext_resource type="Script" uid="uid://5qf41rgpvv4p" path="res://scripts/message_window.gd" id="1_3w603"]
+
+[node name="MessageWindow" type="PanelContainer" unique_id=1487470584]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_vertical = 3
+script = ExtResource("1_3w603")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1530982800]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=120317896]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderIcon" type="TextureRect" parent="Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 3
+
+[node name="HeaderLabel" type="Label" parent="Margin/VBox/HeaderRow" unique_id=1207266210]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "MESSAGES"
+
+[node name="ChatScroll" type="ScrollContainer" parent="Margin/VBox" unique_id=123120237]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ChatHistory" type="RichTextLabel" parent="Margin/VBox/ChatScroll" unique_id=1085905731]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+scroll_following = true
+
+[node name="ReplyBox" type="VBoxContainer" parent="Margin/VBox" unique_id=166185156]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OptionABtn" type="Button" parent="Margin/VBox/ReplyBox" unique_id=233690050]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="OptionBBtn" type="Button" parent="Margin/VBox/ReplyBox" unique_id=1361244303]
+layout_mode = 2
+autowrap_mode = 3

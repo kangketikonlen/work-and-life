@@ -1,0 +1,209 @@
+[
+  {
+    "id": "ENDING_BALANCED_PRO",
+    "badge": "TRUE ENDING",
+    "title": "ENDING - BALANCED PRO",
+    "subtitle": "Rent Paid, Bonds Intact, Mind Clear",
+    "accent": "#66e6b8",
+    "chibi_mood": "happy",
+    "scene_path": "res://scenes/endings/ending_balanced_pro.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Sunday Morning",
+        "color": "#66e6b8",
+        "lines": [
+          "Rent transferred on time, zero fires in prod, and I actually slept eight full hours.",
+          "Stepping onto the balcony with warm coffee—wait, is this what work-life balance feels like?"
+        ]
+      },
+      {
+        "speaker": "Girlfriend",
+        "mood": "Smiling",
+        "color": "#ff79c6",
+        "lines": [
+          "You actually pulled it off! You survived Week 1 without turning into a caffeine zombie.",
+          "Come on, breakfast is on me today. You earned it."
+        ]
+      },
+      {
+        "speaker": "Client - Hendra",
+        "mood": "Text Message",
+        "color": "#7cd8ff",
+        "lines": [
+          "Stellar week! All the clients you worked with are raving—we want to book you for a monthly retainer starting Monday."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Bright Future",
+        "color": "#66e6b8",
+        "lines": [
+          "Rent covered, people I love smiling, and my head still intact. Bring on Week 2."
+        ]
+      }
+    ],
+    "text": "Rent paid, relationships intact, and your brain isn't fried. Cleanest freelance run possible.\n\nWith top clients offering a steady retainer and the people you care about right beside you, Week 1 wasn't just survival—it was the start of a real career.",
+    "tip": "You achieved the best balanced freelance ending!"
+  },
+  {
+    "id": "ENDING_BURNOUT_HUSTLER",
+    "badge": "GRIND ENDING",
+    "title": "ENDING - BURNOUT HUSTLER",
+    "subtitle": "Rent Covered, Sanity Shattered",
+    "accent": "#ffb478",
+    "chibi_mood": "burnout",
+    "scene_path": "res://scenes/endings/ending_burnout_hustler.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "3 AM Haze",
+        "color": "#ffb478",
+        "lines": [
+          "Rent... sent. Invoices... paid. Bank balance... green.",
+          "Why am I still hearing Slack notification chimes when the PC is turned off...?"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "mood": "The Cost of Grinding",
+        "color": "#b8a4d6",
+        "lines": [
+          "Surrounded by a fortress of empty iced-coffee cups, you kept the roof over your head through sheer stubbornness.",
+          "Your wallet survived Week 1—now you just have to figure out where your soul went."
+        ]
+      }
+    ],
+    "text": "Rent covered and invoices shipped—but your sanity crashed. Worth the grind?\n\nYou proved you can survive on pure willpower and caffeine, though your hands are shaking and the thought of opening the IDE on Monday makes your stomach flip.",
+    "tip": "Tip: Balance work with Netplik, laundry, or Partner texts to keep Sanity above 20."
+  },
+  {
+    "id": "ENDING_BROKE_ROMANTIC",
+    "badge": "BITTERSWEET ENDING",
+    "title": "ENDING - BROKE ROMANTIC",
+    "subtitle": "Short on Rent, Rich in Love",
+    "accent": "#ff79c6",
+    "chibi_mood": "check",
+    "scene_path": "res://scenes/endings/ending_broke_romantic.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Rainy Night Stall",
+        "color": "#ff79c6",
+        "lines": [
+          "Well... the landlord wasn't thrilled about me being short on rent. Looks like I'm moving boxes tomorrow."
+        ]
+      },
+      {
+        "speaker": "Girlfriend",
+        "mood": "Warm Smile",
+        "color": "#ff85b8",
+        "lines": [
+          "Hey—you showed up for me all week when you could've locked yourself in your room.",
+          "Split this bowl of ramen with me tonight. You can crash at my place while we figure out Week 2 together."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Grateful",
+        "color": "#ff79c6",
+        "lines": [
+          "Empty wallet, zero regrets. Maybe being broke isn't so scary when you're not alone."
+        ]
+      }
+    ],
+    "text": "You showed up for people over cash. Rent came up short—time to regroup.\n\nYour bank account took a beating, yet the warmth of someone who genuinely has your back makes starting over feel a whole lot lighter.",
+    "tip": "Tip: Try picking up a second gig via Search New Gig to clear $800 rent while keeping your bond strong."
+  },
+  {
+    "id": "ENDING_CHAOTIC_SURVIVOR",
+    "badge": "NORMAL ENDING",
+    "title": "ENDING - CHAOTIC SURVIVOR",
+    "subtitle": "Messy, Tired, Still Standing",
+    "accent": "#7cd8ff",
+    "chibi_mood": "sparkle",
+    "scene_path": "res://scenes/endings/ending_chaotic_survivor.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Sunday Afternoon",
+        "color": "#7cd8ff",
+        "lines": [
+          "Laundry chair? Still questionable. Sleep schedule? Completely mythical. Rent? PAID!",
+          "Somehow, duct tape and late-night hotfixes carried me across the finish line."
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "mood": "Week 1 Cleared",
+        "color": "#b8a4d6",
+        "lines": [
+          "It wasn't pretty, and it definitely wasn't textbook—but you're still in the game for Week 2."
+        ]
+      }
+    ],
+    "text": "Messy, tired, barely scraping by—still standing for Week 2.\n\nYou made rent and lived to tell the tale. With a bit sharper time management and stronger bonds, you could go from surviving to thriving.",
+    "tip": "Tip: Reach Client >= 70, Partner >= 70, and Sanity >= 50 with rent paid for the Balanced Pro ending!"
+  },
+  {
+    "id": "ENDING_CYBER_OUTLAW",
+    "badge": "SECRET ENDING",
+    "title": "ENDING - CYBER OUTLAW",
+    "subtitle": "Paid in Anonymous Crypto",
+    "accent": "#ff4d6d",
+    "chibi_mood": "dark",
+    "scene_path": "res://scenes/endings/ending_cyber_outlaw.tscn",
+    "vn_scene": [
+      {
+        "speaker": "Anon Broker",
+        "mood": "Encrypted Relay",
+        "color": "#ff4d6d",
+        "lines": [
+          "[Anon Broker]: Impressive week, ghost. Two clean underground drops and zero trace.",
+          "Forget $450 invoice apps. Stick with ShadowBoard and you'll never worry about rent again."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Neon Rain",
+        "color": "#ff4d6d",
+        "lines": [
+          "My crypto wallet's overflowing and rent is paid three times over...",
+          "Though every time a red-and-blue light flashes outside my window, my heart skips a beat."
+        ]
+      }
+    ],
+    "text": "Rent's paid in anonymous crypto and your pockets are heavy—though you jump every time a siren passes outside. Welcome to the underground.\n\nYou left legitimate freelancing in the rearview mirror and stepped fully into the shadows of ShadowBoard.",
+    "tip": "Secret Ending unlocked! Complete at least 2 Darknet Gigs and pay rent."
+  },
+  {
+    "id": "ENDING_EVICTED",
+    "badge": "BAD ENDING",
+    "title": "ENDING - EVICTED",
+    "subtitle": "Sunday Midnight Came Too Fast",
+    "accent": "#ff5555",
+    "chibi_mood": "rough",
+    "scene_path": "res://scenes/endings/ending_evicted.tscn",
+    "vn_scene": [
+      {
+        "speaker": "Landlord",
+        "mood": "Monday Morning",
+        "color": "#ff5555",
+        "lines": [
+          "Sunday midnight passed and the $800 still isn't in my account. I need the keys back today."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "On the Sidewalk",
+        "color": "#c59bff",
+        "lines": [
+          "Packed my whole desk into one suitcase and a cardboard box...",
+          "I misjudged the week. Next time, I'm shipping faster and watching every dollar."
+        ]
+      }
+    ],
+    "text": "Rent went unpaid and the week unraveled. Tighten up scope and time management next run.\n\nSitting on your suitcase under twilight clouds, you review every missed gig and wasted hour—determined to bounce back smarter.",
+    "tip": "Tip: Use Search New Gig after finishing a build and upgrade CPU & RAM to earn $800 before Day 7 ends."
+  }
+]

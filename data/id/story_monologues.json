@@ -1,0 +1,554 @@
+[
+  {
+    "id": "eat",
+    "speaker": "MC",
+    "mood": "Makan Warteg",
+    "color": "#50fa7b",
+    "variants": [
+      [
+        "Nasi anget, orek tempe, sama telur dadar krispi. Bukan bintang lima sih...",
+        "Tapi langsung auto nge-charge mood! Gaskeun balik ke keyboard."
+      ],
+      [
+        "Pesen makan lewat hape. Dompet emang agak nangis sih...",
+        "Tapi ya kali mau debug error sambil nahan maag."
+      ],
+      [
+        "Makan di depan monitor kayak anak kost sejati.",
+        "Catatan pribadi: nanti jangan lupa goyangin remah kerupuk dari keyboard."
+      ],
+      [
+        "Akhirnya perut ketemu nasi beneran, gak cuma Indomie rebus doang.",
+        "Sel-sel otak langsung nyambung lagi nih."
+      ]
+    ]
+  },
+  {
+    "id": "laundry",
+    "speaker": "MC",
+    "mood": "Nyuci Baju",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Akhirnya gunung baju kotor di kursi gaming berhasil ditaklukkan.",
+        "Ajaib banget ya, abis nyuci langsung berasa jadi manusia beradab lagi."
+      ],
+      [
+        "Hoodie wangi pewangi sachet, kamar agak rapi, kepala ikut adem.",
+        "Kepotong sejam sih, tapi asli worth it banget."
+      ],
+      [
+        "Bilas, peres, jemur kelar! Wangi Molto bikin kewarasan balik lagi.",
+        "Semoga gak tiba-tiba hujan pas lagi ditinggal ngoding."
+      ],
+      [
+        "Baju udah dilipet rapi sebelum berubah lagi jadi sarang kucing.",
+        "Kemenangan kecil anak kost. Balik ngoding!"
+      ]
+    ]
+  },
+  {
+    "id": "text_partner",
+    "speaker": "MC",
+    "mood": "Bucin Bentar",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "Akhirnya ngechat ayang beneran, bukan cuma bales 'bentar lagi sibuk'.",
+        "Liat balesannya bikin silau monitor gak terlalu nyakitin mata."
+      ],
+      [
+        "Dua puluh menit ngobrol ngalor-ngidul tanpa bahas codingan sama sekali.",
+        "Anjir... asli, gw butuh banget istirahat kayak gini."
+      ],
+      [
+        "Kirim dua stiker kucing kocak sama emot lope—",
+        "Sip, baterai hati penuh lagi! Kuat deh lanjut ngebut proyek."
+      ],
+      [
+        "Ngingetin ayang kalo gw masih hidup dan gak diculik VS Code.",
+        "Istirahat paling mantep hari ini."
+      ]
+    ]
+  },
+  {
+    "id": "sleep",
+    "speaker": "MC",
+    "mood": "Waktunya Turu",
+    "color": "#bd93f9",
+    "variants": [
+      [
+        "Tutup laptop, matiin lampu.",
+        "Bug besok urusan gw versi besok pagi aja dah."
+      ],
+      [
+        "Mata udah sepet banget liatin kurung kurawal seharian.",
+        "Semoga malem ini gak mimpi dikejar error 500."
+      ],
+      [
+        "Mending turu sebelum plafon kamar mulai keliatan ada tulisan #ERR merah.",
+        "Liat besok pagi deh nasib dompet gimana."
+      ],
+      [
+        "Otak resmi shutdown. Bangunin jam 08:00 ya."
+      ]
+    ]
+  },
+  {
+    "id": "pass_out",
+    "speaker": "MC",
+    "mood": "Tumbang Tengah Malem",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Lah udah jam 12 malem aja...?",
+        "Jidat gw udah nempel di tombol spasi. Langsung pingsan di kasur dah."
+      ],
+      [
+        "Keasikan ngoding sampe ketiduran depan layar.",
+        "Bangun-bangun leher pasti encok nih..."
+      ],
+      [
+        "Ketiduran pas lagi scroll error. Yaudah hari ini kelar sendiri."
+      ]
+    ]
+  },
+  {
+    "id": "deploy_start",
+    "speaker": "MC",
+    "mood": "Push ke Prod",
+    "color": "#f1fa8c",
+    "variants": [
+      [
+        "Push kodingan ke server... bismillahirohmanirohim...",
+        "Plis jangan meleduk, plis jangan error pas dibuka klien!"
+      ],
+      [
+        "Klik Deploy! Sekarang tinggal doa nunggu chat balasan dari klien.",
+        "Deg-degan ngalahin nunggu pengumuman SNBT anjir."
+      ],
+      [
+        "Commit udah meluncur. Semoga gak ada #ERR nyempil.",
+        "Yang penting tadi di laptop gue jalan kok!"
+      ],
+      [
+        "Build ke-upload! Saatnya liat kodingan tenaga es kopi ini kuat apa nggak."
+      ]
+    ]
+  },
+  {
+    "id": "tut_start_work",
+    "speaker": "MC",
+    "mood": "Hari 1 - Proyek Pertama",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Oke, Hari Pertama jadi anak IT freelance. Token listrik masih aman, tapi kosan ditagih hari Minggu.",
+        "Pertama-tama: sikat dulu Proyek #01 di IDE tengah, ketik bebas sampe 100% trus klik Push ke Prod!"
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_laundry",
+    "speaker": "MC",
+    "mood": "Hari 1 - Bau Baju Kotor",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Wihh mantep, proyek pertama kelar dan cuan udah masuk!",
+        "Eh bentar... kok kamar bau asem ya? Oh iya, baju kotor di kursi udah setinggi Gunung Semeru. Nyuci dulu ah!"
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_eat",
+    "speaker": "MC",
+    "mood": "Hari 1 - Cacing Demo",
+    "color": "#50fa7b",
+    "variants": [
+      [
+        "Nah gitu dong, baju wangi kepala langsung adem.",
+        "...KRUYUK! Anjir cacing di perut udah demo minta makan. Beli makan warteg dulu yuk sebelum asam lambung naik."
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_text",
+    "speaker": "MC",
+    "mood": "Hari 1 - Inget Ayang",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "Alhamdulillah kenyang! Makan nasi emang obat paling mujarab.",
+        "Eh iya, dari pagi belum ngabarin ayang nih. Chat bentar dulu deh sebelum dicap tukang ghosting!"
+      ]
+    ]
+  },
+  {
+    "id": "tut_want_sleep",
+    "speaker": "MC",
+    "mood": "Hari 1 - Waktunya Turu",
+    "color": "#bd93f9",
+    "variants": [
+      [
+        "Kerjaan kelar, cucian beres, perut kenyang, ayang juga gak ngambek.",
+        "Waduh liat jam—udah tengah malem (00:00) aja! Gas klik Turu biar besok pagi seger."
+      ]
+    ]
+  },
+  {
+    "id": "mom_quest_start",
+    "speaker": "MC",
+    "mood": "Misi Emak - Obat Adek",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Adek sakit... Emak gak bakal pernah minta duit kalo gak kepepet banget.",
+        "Kosan aja $800, sekarang harus nyisihin $200 buat obat adek sebelum Hari 4 kelar. Nanti bisa langsung transfer dari panel kanan."
+      ]
+    ]
+  },
+  {
+    "id": "mom_quest_complete",
+    "speaker": "MC",
+    "mood": "Misi Emak Kelar!",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Transfer $200 meluncur! Saldo emang langsung kerasa enteng banget sih...",
+        "Tapi denger suara Emak lega adek bisa nebus obat? Gak ada tandingannya deh."
+      ]
+    ]
+  },
+  {
+    "id": "mom_quest_failed",
+    "speaker": "MC",
+    "mood": "Misi Emak Kelewat",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Hari 4 udah lewat dan gw gak sempet kirim $200 buat obat adek...",
+        "Emak bilang gak apa-apa udah diurus, malah bikin makin nyesek anjir."
+      ]
+    ]
+  },
+  {
+    "id": "partner_cat_quest_start",
+    "speaker": "MC",
+    "mood": "Darurat - Butuh $2000!",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "Dua ribu dolar sebelum besok malem... kucing kesayangan Ayang kena kanker dan harus operasi darurat.",
+        "Proyek normal doang kayaknya gak nutup sebelum Hari 4 kelar... Mau gak mau harus ngebut habis-habisan—atau lirik Proyek Gelap."
+      ]
+    ]
+  },
+  {
+    "id": "partner_cat_quest_complete",
+    "speaker": "MC",
+    "mood": "Operasi Aman!",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Transfer $2.000 sukses ke klinik hewan! Saldo langsung kering kerontang, tapi Ayang nangis lega di telepon.",
+        "Kucingnya udah masuk ruang operasi sekarang. Semua begadang minggu ini langsung terbayar lunas."
+      ]
+    ]
+  },
+  {
+    "id": "partner_cat_quest_failed",
+    "speaker": "MC",
+    "mood": "Misi Kucing Kelewat",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Hari 4 udah habis dan duit $2.000 buat operasi kucingnya tetep gak kekumpul...",
+        "Ayang cuma bales singkat sambil nangis sebelum matiin HP. Dada rasanya berat banget."
+      ]
+    ]
+  },
+  {
+    "id": "vip_bounty_start",
+    "speaker": "MC",
+    "mood": "Kesempatan Comeback!",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "Bonus VIP +$500 cuma dengan kirim 2 proyek normal mulus 0 bug sebelum Hari 6 kelar!",
+        "Gak boleh ada typo merah nyempil—saatnya comeback pake skill ngoding murni."
+      ]
+    ]
+  },
+  {
+    "id": "vip_bounty_complete",
+    "speaker": "MC",
+    "mood": "Bonus VIP Cair!",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Dua proyek 0 bug berturut-turut! Bonus VIP +$500 langsung masuk rekening!",
+        "Gila, akhirnya bisa menang gara-gara kodingan rapi bukan cuma hoki."
+      ]
+    ]
+  },
+  {
+    "id": "vip_bounty_failed",
+    "speaker": "MC",
+    "mood": "Bonus VIP Hangus",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Hari 6 udah kelar tapi gak sempet setor 2 build mulus buat bonus VIP...",
+        "Melayang deh $500 plus reputasi klien ikut kepotong. Harus fokus habis-habisan buat hari Minggu."
+      ]
+    ]
+  },
+  {
+    "id": "landlord_quest_start",
+    "speaker": "MC",
+    "mood": "Diskon Kosan!",
+    "color": "#ffe082",
+    "variants": [
+      [
+        "Seriusan?! Uang kosan hari Minggu didiskon $200 jadi cuma $600?!",
+        "Bisa pilih bantuin benerin olshop anak Ibu Kos 90 menit gratis, atau talangin air $150 biar tetep untung $50. Penyelamat hidup banget ini!"
+      ]
+    ]
+  },
+  {
+    "id": "landlord_quest_complete",
+    "speaker": "MC",
+    "mood": "Kosan Turun Jadi $600!",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Beres! Ibu Kos langsung potong tagihan kosan $200—hari Minggu cukup setor $600 doang!",
+        "Napas langsung agak lega menjelang hari penentuan."
+      ]
+    ]
+  },
+  {
+    "id": "search_gig_standard",
+    "speaker": "MC",
+    "mood": "Dapet Proyek Baru",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "Dapet proyek santai! Kodingan masuk akal, bayaran lumayan buat nambah uang kosan.",
+        "Ganti tab dulu, lemesin jari—gas ngoding lagi!"
+      ],
+      [
+        "Lumayan dapet orderan aman di GigFlow tanpa bikin kepala ngebul.",
+        "Repo udah di-clone. Sikat!"
+      ]
+    ]
+  },
+  {
+    "id": "search_gig_rush",
+    "speaker": "MC",
+    "mood": "Proyek Kejar Tayang!",
+    "color": "#ffb478",
+    "variants": [
+      [
+        "Proyek kejar tayang $480! Kodingannya lebih panjang dan kepala udah cenat-cenut...",
+        "Tapi demi bayar kosan dan gak makan promag, gaskeun!"
+      ],
+      [
+        "Ambil job buru-buru bayaran gede. Resiko waras tipis, yang penting dompet tebel!"
+      ]
+    ]
+  },
+  {
+    "id": "search_gig_dark",
+    "speaker": "MC",
+    "mood": "Kontrak Gelap",
+    "color": "#ff4d6d",
+    "variants": [
+      [
+        "VPN nyala. Layar gelap. $750 buat satu script ilegal begini...",
+        "Kalo Emak tau bisa diceramahin 7 hari 7 malem—tapi kepepet banget. Cepet kelarin trus hapus jejak!"
+      ],
+      [
+        "Ambil proyek bawah tanah. Bot war tiket sama script jahil jelas gak bisa masuk LinkedIn.",
+        "Yang penting rapi, cair, trus pura-pura gak pernah kejadian."
+      ]
+    ]
+  },
+  {
+    "id": "deploy_dark_clean",
+    "speaker": "MC",
+    "mood": "Drop Gelap Mulus",
+    "color": "#ff4d6d",
+    "variants": [
+      [
+        "Transfer kripto masuk! Dompet tebel... tapi kok tiap denger suara motor lewat depan kosan jadi parno ya.",
+        "Tutup terminal sekarang juga deh."
+      ]
+    ]
+  },
+  {
+    "id": "deploy_dark_buggy",
+    "speaker": "MC",
+    "mood": "Drop Gelap Bocor",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Waduh ada bug di proyek gelap... klien anonimnya serem bener bahasanya.",
+        "Tutup VPN, matiin tab, pura-pura lupa ingatan!"
+      ]
+    ]
+  },
+  {
+    "id": "shop_cpu_ram",
+    "speaker": "MC",
+    "mood": "Upgrade PC",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "CPU & RAM baru kepasang! Kipas PC gak bunyi kayak pesawat mau take-off lagi.",
+        "Ngetik makin ngebut, AI joki juga ikut makin kenceng!"
+      ]
+    ]
+  },
+  {
+    "id": "shop_netplik",
+    "speaker": "MC",
+    "mood": "Langganan Netplik",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Resmi langganan Netplik! Setel anime sub Indo di monitor sebelah.",
+        "Kewarasan auto naik dikit-dikit sambil dengerin lagu opening-nya."
+      ]
+    ]
+  },
+  {
+    "id": "shop_gotek",
+    "speaker": "MC",
+    "mood": "GoTek Plus",
+    "color": "#66e6b8",
+    "variants": [
+      [
+        "Voucher GoTek aktif! Tiap pesen makan langsung dapet potongan $5.",
+        "Kaum promo garis keras pasti bangga liat ini."
+      ]
+    ]
+  },
+  {
+    "id": "shop_ai_sub",
+    "speaker": "MC",
+    "mood": "AI Joki Aktif",
+    "color": "#c59bff",
+    "variants": [
+      [
+        "Langganan AI aktif! Liat nih bot pinter auto ngetikin boilerplate buat gw.",
+        "Tinggal pantau aja biar gak ngarang bug aneh-aneh."
+      ]
+    ]
+  },
+  {
+    "id": "low_energy",
+    "speaker": "MC",
+    "mood": "Low Energy - Ngantuk Berat",
+    "color": "#bd93f9",
+    "variants": [
+      [
+        "Kelopak mata udah berat banget kayak digantungin batu bata...",
+        "Kalo gak ngopi atau turu bentar lagi, jari bakal typo #ERR semua nih."
+      ]
+    ]
+  },
+  {
+    "id": "low_hunger",
+    "speaker": "MC",
+    "mood": "Low Hunger - Kelaparan",
+    "color": "#ffb478",
+    "variants": [
+      [
+        "Suara perut keroncongan udah ngalahin suara kipas laptop anjir.",
+        "Gak bisa hidup cuma pake angin sama kopi—makan warteg dulu sebelum pingsan!"
+      ]
+    ]
+  },
+  {
+    "id": "low_hygiene",
+    "speaker": "MC",
+    "mood": "Low Hygiene - Bau Asem",
+    "color": "#7cd8ff",
+    "variants": [
+      [
+        "Hadehh... kamar udah kayak gua kelelawar, hoodie juga udah bau kecut banget.",
+        "Nyuci baju bentar kayaknya bakal bikin otak jauh lebih adem."
+      ]
+    ]
+  },
+  {
+    "id": "low_sanity",
+    "speaker": "MC",
+    "mood": "Low Sanity - Hampir Gila",
+    "color": "#ff5555",
+    "variants": [
+      [
+        "Semua baris kodingan udah muter-muter di mata... kepala mau meledak rasanya.",
+        "Dikit lagi burnout nih. Butuh chat ayang, nonton Netplik, atau turu deh!"
+      ]
+    ]
+  },
+  {
+    "id": "low_partner",
+    "speaker": "MC",
+    "mood": "Low Partner - Ayang Ngambek",
+    "color": "#ff79c6",
+    "variants": [
+      [
+        "Buka WA liat chat ayang isinya cuma 'Y' sama 'Terserah'...",
+        "Gawat nih, bisa-bisa beneran putus kalo gak segera dichat beneran!"
+      ]
+    ]
+  },
+  {
+    "id": "low_client",
+    "speaker": "MC",
+    "mood": "Low Client - Di Ujung Tanduk",
+    "color": "#ffb86c",
+    "variants": [
+      [
+        "Balesan klien makin singkat dan dingin banget... kepercayaan klien lagi anjlok nih.",
+        "Harus cepet deploy yang mulus 0 bug kalo gak mau di-blacklist!"
+      ]
+    ]
+  },
+  {
+    "id": "low_mom",
+    "speaker": "MC",
+    "mood": "Low Mom - Merasa Berdosa",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Grup WA keluarga sepi banget, Emak juga udah jarang ngabarin... jadi ngerasa anak durhaka.",
+        "Sibuk ngejar cuan boleh, tapi jangan sampe lupa sama rumah."
+      ]
+    ]
+  },
+  {
+    "id": "drink_coffee",
+    "speaker": "MC",
+    "mood": "Ngopi Dulu Bos",
+    "color": "#ffd996",
+    "variants": [
+      [
+        "Sruput es kopi susu gula aren dingin! Kafein langsung nendang ke otak.",
+        "Mata langsung melek 100%—gaskeun lembur lagi!"
+      ],
+      [
+        "Satu gelas kopi item pekat, rasa ngantuk langsung minggat.",
+        "Emang bukan nasi sih, tapi tenaga langsung balik full nih."
+      ],
+      [
+        "Ngopi depan keyboard berasa jadi hacker di film-film.",
+        "Buff kafein nyala. Bantai kodingan!"
+      ]
+    ]
+  }
+]

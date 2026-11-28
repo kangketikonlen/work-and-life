@@ -1,0 +1,62 @@
+[
+  {
+    "id": "open_layoff_hr",
+    "chapter": "PROLOG • 1/3 — JUMAT SORE DI KANTOR",
+    "artwork": "res://assets/opening/opening_layoff.png",
+    "accent": "#FF85B8",
+    "speaker": "HRD Kantor",
+    "mood": "Efisiensi Strategis",
+    "lines": [
+      "\"Maaf banget ya... perusahaan lagi efisiensi strategis dan mau pivot full ke AI. Jadi divisi kamu terpaksa kita lepas hari ini.\"",
+      "\"Ini pesangon seadanya ya. Semangat terus di luar sana, ingat kita semua tetap keluarga kok!\""
+    ]
+  },
+  {
+    "id": "open_layoff_mc",
+    "chapter": "PROLOG • 1/3 — KARDUS PERPISAHAN",
+    "artwork": "res://assets/opening/opening_layoff.png",
+    "accent": "#9BB1FF",
+    "speaker": "MC",
+    "mood": "Kena PHK",
+    "lines": [
+      "Keluarga pala lu peyang. Kemarin lembur gak dibayar demi 'tumbuh bersama', hari ini langsung diusir pas hujan deres.",
+      "Keluar lobi cuma bawa kardus isi keyboard mekanikal cicilan, mug gratis kantor, kaktus layu, sama surat PHK."
+    ]
+  },
+  {
+    "id": "open_room_night",
+    "chapter": "PROLOG • 2/3 — MINGGU MALAM DI KOSAN",
+    "artwork": "res://assets/opening/opening_room.png",
+    "accent": "#C59BFF",
+    "speaker": "Narator",
+    "mood": "Kamar Kosan 3x3",
+    "lines": [
+      "Minggu malam. Hujan masih rintik-rintik di kaca kamar kosan, sementara token listrik di tembok udah mulai bunyi 'tit-tit-tit'.",
+      "Layar m-banking cuma nunjukin satu angka yang bikin keringet dingin: saldo tinggal $250."
+    ]
+  },
+  {
+    "id": "open_room_landlord",
+    "chapter": "PROLOG • 2/3 — CHAT IBU KOS",
+    "artwork": "res://assets/opening/opening_room.png",
+    "accent": "#FF6B8A",
+    "speaker": "Ibu Kos",
+    "mood": "Tagihan Kosan",
+    "lines": [
+      "\"Mas, sekadar mengingatkan ya, uang kosan $800 paling telat Minggu tengah malam depan. Ibu udah sabar banget loh bulan kemarin.\""
+    ]
+  },
+  {
+    "id": "open_desk_morning",
+    "chapter": "PROLOG • 3/3 — SENIN, 08:30 WIB",
+    "artwork": "res://assets/opening/opening_desk.png",
+    "accent": "#66E6B8",
+    "speaker": "MC",
+    "mood": "Mode Bertahan Hidup",
+    "lines": [
+      "Oke... tarik napas. Gak ada gaji tetap, gak ada bos galak, gak ada HRD sok manis. Cuma gw, PC kentang, dan kopi sachet.",
+      "Gw punya 7 hari buat kumpulin $800 dari proyek freelance, jaga perut biar gak maag, jaga kewarasan, dan jangan sampe Ayang sama Emak kecewa.",
+      "Gak boleh tumbang sekarang. Bismillah... buka IDE, gas cari cuan!"
+    ]
+  }
+]

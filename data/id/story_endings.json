@@ -1,0 +1,209 @@
+[
+  {
+    "id": "ENDING_BALANCED_PRO",
+    "badge": "TRUE ENDING",
+    "title": "ENDING - SEPUH WORK-LIFE BALANCE",
+    "subtitle": "Kosan Lunas, Ayang Seneng, Otak Tetep Waras",
+    "accent": "#66e6b8",
+    "chibi_mood": "happy",
+    "scene_path": "res://scenes/endings/ending_balanced_pro.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Minggu Pagi Cerah",
+        "color": "#66e6b8",
+        "lines": [
+          "Uang kosan lunas tepat waktu, server prod adem ayem, tidur juga cukup 8 jam.",
+          "Nongkrong di balkon sambil ngopi—oh gini ya rasanya hidup sehat tanpa begadang?"
+        ]
+      },
+      {
+        "speaker": "Ayang",
+        "mood": "Senyum Lebar",
+        "color": "#ff79c6",
+        "lines": [
+          "Keren banget sih kamu! Beneran lolos Minggu pertama tanpa berubah jadi zombie kafein.",
+          "Yuk sarapan bubur ayam diaduk, hari ini aku yang traktir!"
+        ]
+      },
+      {
+        "speaker": "Pak Hendra (Klien)",
+        "mood": "WA Masuk",
+        "color": "#7cd8ff",
+        "lines": [
+          "Gokil mas kerjanya! Klien-klien pada puas banget—kita mau tawarin kontrak bulanan mulai Senin besok!"
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Masa Depan Cerah",
+        "color": "#66e6b8",
+        "lines": [
+          "Kosan aman, orang tersayang bahagia, kepala masih waras. Sini Minggu ke-2, gw siap!"
+        ]
+      }
+    ],
+    "text": "Kosan lunas, hubungan aman semua, otak juga gak korslet. Ini dia puncak karier anak IT freelance!\n\nDengan tawaran kontrak bulanan dari klien-klien langganan dan orang-orang terdekat yang selalu dukung lu, Minggu pertama ini bukan cuma soal bertahan—tapi awal masa depan cerah.",
+    "tip": "Keren! Lu dapetin True Ending paling seimbang!"
+  },
+  {
+    "id": "ENDING_BURNOUT_HUSTLER",
+    "badge": "GRIND ENDING",
+    "title": "ENDING - KULI KODING TUMBANG",
+    "subtitle": "Kosan Kebayar, Tapi Jiwa Melayang",
+    "accent": "#ffb478",
+    "chibi_mood": "burnout",
+    "scene_path": "res://scenes/endings/ending_burnout_hustler.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Bengong Jam 3 Pagi",
+        "color": "#ffb478",
+        "lines": [
+          "Kosan... lunas. Invoice... cair. Saldo... ijo.",
+          "Tapi kok telinga gw masih denger suara notif WA padahal hape udah mati ya...?"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "mood": "Harga Kerja Rodi",
+        "color": "#b8a4d6",
+        "lines": [
+          "Dikelilingi benteng gelas es kopi kosong, lu berhasil bayar kosan bermodal nekat doang.",
+          "Dompet lu selamat dari Ibu Kos—sekarang tinggal cari di mana nyawa lu ketinggalan."
+        ]
+      }
+    ],
+    "text": "Kosan kebayar dan proyek kelar—tapi kewarasan lu udah nyentuh lantai. Worth it gak tuh kerja rodi?\n\nLu buktiin bisa bertahan pake kafein murni, walau tangan udah gemeteran tiap liat logo VS Code.",
+    "tip": "Tips: Sempetin nonton Netplik, nyuci, atau chat Ayang biar Waras gak di bawah 20."
+  },
+  {
+    "id": "ENDING_BROKE_ROMANTIC",
+    "badge": "ENDING BUCIN",
+    "title": "ENDING - BOKÉK TAPI BUCIN",
+    "subtitle": "Duit Kosan Kurang, Tapi Cinta Full",
+    "accent": "#ff79c6",
+    "chibi_mood": "check",
+    "scene_path": "res://scenes/endings/ending_broke_romantic.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Warung Pinggir Jalan",
+        "color": "#ff79c6",
+        "lines": [
+          "Yah... Ibu Kos mukanya udah asem gara-gara duit kosan kurang. Kayaknya besok harus angkut koper nih."
+        ]
+      },
+      {
+        "speaker": "Ayang",
+        "mood": "Senyum Hangat",
+        "color": "#ff85b8",
+        "lines": [
+          "Hei—minggu ini kamu selalu ada buat aku, gak pernah ninggalin demi layar doang.",
+          "Udah makan dulu mie tek-tek-nya mumpung anget. Sementara ngungsi aja dulu di tempatku sambil nyusun strategi bareng."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Terharu",
+        "color": "#ff79c6",
+        "lines": [
+          "Dompet emang tipis banget, tapi hati penuh. Ternyata bokék gak serem-serem amat kalo gak sendirian."
+        ]
+      }
+    ],
+    "text": "Lu lebih milih hadir buat orang tersayang dibanding kejar duit doang. Uang kosan kurang—saatnya atur ulang strategi.\n\nDompet emang tipis, tapi punya pasangan yang beneran nerima lu bikin mulai dari nol terasa jauh lebih ringan.",
+    "tip": "Tips: Coba klik 'Cari Proyek Baru' abis deploy biar dapet $800 sambil tetep jaga hubungan."
+  },
+  {
+    "id": "ENDING_CHAOTIC_SURVIVOR",
+    "badge": "NORMAL ENDING",
+    "title": "ENDING - SURVIVOR ANAK KOST",
+    "subtitle": "Berantakan, Capek, Yang Penting Lolos!",
+    "accent": "#7cd8ff",
+    "chibi_mood": "sparkle",
+    "scene_path": "res://scenes/endings/ending_chaotic_survivor.tscn",
+    "vn_scene": [
+      {
+        "speaker": "MC",
+        "mood": "Minggu Siang",
+        "color": "#7cd8ff",
+        "lines": [
+          "Cucian? Masih misteri. Jam tidur? Udah gak jelas WIB apa WITA. Uang kosan? LUNAS BOSS!",
+          "Entah gimana caranya, modal nekat sama hotfix tengah malem berhasil nyelametin minggu ini."
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "mood": "Minggu 1 Lolos",
+        "color": "#b8a4d6",
+        "lines": [
+          "Gak rapi-rapi amat, jauh dari kata estetik—tapi lu resmi lanjut ke Minggu ke-2!"
+        ]
+      }
+    ],
+    "text": "Berantakan, capek, pas-pasan—tapi masih berdiri tegak menyambut Minggu ke-2!\n\nKosan udah aman. Minggu depan tinggal rapiin jam kerja sama jaga hubungan biar bisa naik kelas jadi Sepuh Work-Life Balance.",
+    "tip": "Tips: Capai Klien >= 70, Ayang >= 70, dan Waras >= 50 sambil bayar kosan buat True Ending!"
+  },
+  {
+    "id": "ENDING_CYBER_OUTLAW",
+    "badge": "SECRET ENDING",
+    "title": "ENDING - HACKER BAWAH TANAH",
+    "subtitle": "Kosan Lunas Pake Kripto Anonim",
+    "accent": "#ff4d6d",
+    "chibi_mood": "dark",
+    "scene_path": "res://scenes/endings/ending_cyber_outlaw.tscn",
+    "vn_scene": [
+      {
+        "speaker": "Broker Anonim",
+        "mood": "Jalur Terenkripsi",
+        "color": "#ff4d6d",
+        "lines": [
+          "[ShadowBoard]: Gokil kerjaan lu minggu ini, hantu. Dua drop gelap mulus tanpa jejak.",
+          "Ngapain capek-capek bikin web invoice $450? Stay di sini, lu gak bakal pusing mikirin kosan lagi."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Hujan Neon",
+        "color": "#ff4d6d",
+        "lines": [
+          "Dompet kripto luber, uang kosan kebayar tiga kali lipat...",
+          "Cuma ya gitu, tiap ada tukang bakso lewat bawa HT depan kosan langsung deg-degan takut intel."
+        ]
+      }
+    ],
+    "text": "Kosan lunas pake kripto anonim dan kantong lu tebel banget—walaupun lu selalu jantungan tiap denger suara sirine lewat depan kosan. Selamat datang di dunia bawah tanah.",
+    "tip": "Secret Ending terbuka! Selesaikan minimal 2 Proyek Gelap dan lunasin kosan."
+  },
+  {
+    "id": "ENDING_EVICTED",
+    "badge": "BAD ENDING",
+    "title": "ENDING - DIUSIR IBU KOS",
+    "subtitle": "Minggu Tengah Malem Dateng Kecepetan",
+    "accent": "#ff5555",
+    "chibi_mood": "rough",
+    "scene_path": "res://scenes/endings/ending_evicted.tscn",
+    "vn_scene": [
+      {
+        "speaker": "Ibu Kos",
+        "mood": "Senin Pagi Galak",
+        "color": "#ff5555",
+        "lines": [
+          "Udah lewat Minggu tengah malem nak, $800 belum masuk rekening Ibu. Hari ini tolong kosongin kamar ya."
+        ]
+      },
+      {
+        "speaker": "MC",
+        "mood": "Nongkrong di Trotoar",
+        "color": "#c59bff",
+        "lines": [
+          "Semua isi kamar masuk satu koper sama kardus Indomie...",
+          "Salah hitung strategi nih. Besok kalo ngulang, harus lebih gercep ambil proyek!"
+        ]
+      }
+    ],
+    "text": "Uang kosan gagal kebayar dan minggu ini berantakan. Saatnya evaluasi manajemen waktu dan strategi cuan buat percobaan berikutnya!",
+    "tip": "Tips: Klik 'Cari Proyek Baru' setelah deploy dan upgrade CPU & RAM biar tembus $800 sebelum Hari 7."
+  }
+]

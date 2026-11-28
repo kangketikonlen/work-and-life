@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/opening_scene.gd" id="1_open"]
+[ext_resource type="Script" path="res://scripts/anime_backdrop.gd" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/vn_dialogue_box.tscn" id="3_vn"]
+
+[node name="OpeningScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_open")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.05, 0.15, 1)
+
+[node name="ArtworkA" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtworkB" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AnimeBackdrop" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.45)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bg")
+
+[node name="Vignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.02, 0.11, 0.22)
+
+[node name="VNDialogueBox" parent="." instance=ExtResource("3_vn")]
+layout_mode = 1
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = 54.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ChapterPanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ChapterMargin" type="MarginContainer" parent="TopBar/ChapterPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="ChapterLabel" type="Label" parent="TopBar/ChapterPanel/ChapterMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "PROLOGUE • 1/3"
+
+[node name="Spacer" type="Control" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="LangBtn" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(46, 34)
+layout_mode = 2
+tooltip_text = "Switch Language (ID / EN)"
+text = "ID"
+
+[node name="MuteBtn" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(38, 34)
+layout_mode = 2
+tooltip_text = "Toggle Sound"
+
+[node name="SkipBtn" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(148, 34)
+layout_mode = 2
+text = "Skip Prologue >>"
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.1, 0)
