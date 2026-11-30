@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvayts048oew2"
-path="res://.godot/imported/gameover_energy.jpg-825c3cd369f6517d56d292dc9dd15c25.ctex"
+uid="uid://dg0b6u750cje8"
+path="res://.godot/imported/gameover_hunger.jpg-253bf427d87d71f2eab57acf8d95b060.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/endings/gameover_energy.jpg"
-dest_files=["res://.godot/imported/gameover_energy.jpg-825c3cd369f6517d56d292dc9dd15c25.ctex"]
+source_file="res://assets/gameovers/gameover_hunger.jpg"
+dest_files=["res://.godot/imported/gameover_hunger.jpg-253bf427d87d71f2eab57acf8d95b060.ctex"]
 
 [params]
 

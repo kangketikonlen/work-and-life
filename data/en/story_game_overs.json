@@ -2,7 +2,7 @@
   {
     "id": "GAMEOVER_HUNGER",
     "badge": "GAME OVER - ER",
-    "scene_path": "res://scenes/endings/gameover_hunger.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_hunger.tscn",
     "title": "GAME OVER - DREAM PUT ON HOLD",
     "subtitle": "Hunger hit 0 - Rushed to the ER",
     "accent": "#ffb478",
@@ -58,7 +58,7 @@
   {
     "id": "GAMEOVER_ENERGY",
     "badge": "TRAGIC GAME OVER",
-    "scene_path": "res://scenes/endings/gameover_energy.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_energy.tscn",
     "title": "GAME OVER - FLATLINE",
     "subtitle": "Energy hit 0 - Fatal Heart Attack",
     "accent": "#ff5555",
@@ -114,7 +114,7 @@
   {
     "id": "GAMEOVER_SANITY",
     "badge": "GAME OVER - BURNOUT",
-    "scene_path": "res://scenes/endings/gameover_sanity.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_sanity.tscn",
     "title": "GAME OVER - BACK TO HOMETOWN",
     "subtitle": "Sanity hit 0 - Gave Up Everything",
     "accent": "#c59bff",
@@ -160,7 +160,7 @@
   {
     "id": "GAMEOVER_PARTNER",
     "badge": "BITTERSWEET GAME OVER",
-    "scene_path": "res://scenes/endings/gameover_partner.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_partner.tscn",
     "title": "GAME OVER - SUCCESSFUL, FOREVER ALONE",
     "subtitle": "Partner Bond hit 0 - Breakup",
     "accent": "#ff79c6",
@@ -208,7 +208,7 @@
   {
     "id": "GAMEOVER_CLIENT",
     "badge": "GAME OVER - BLACKLISTED",
-    "scene_path": "res://scenes/endings/gameover_client.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_client.tscn",
     "title": "GAME OVER - NO MONEY, NO RENT, NO DREAM",
     "subtitle": "Client Trust hit 0 - Blacklisted",
     "accent": "#ffb86c",
@@ -247,7 +247,7 @@
   {
     "id": "GAMEOVER_MOM",
     "badge": "HOLLOW GAME OVER",
-    "scene_path": "res://scenes/endings/gameover_mom.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_mom.tscn",
     "title": "GAME OVER - EVERYTHING BUT HAPPINESS",
     "subtitle": "Mom Bond hit 0 - Estranged",
     "accent": "#ff85b8",

@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/chibi_avatar.gd" id="3_chibi"]
 [ext_resource type="PackedScene" path="res://scenes/vn_dialogue_box.tscn" id="4_vn"]
 
-[node name="GameOverHunger" type="Control"]
+[node name="GameOverMom" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,10 +13,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_end")
-ending_id = "GAMEOVER_HUNGER"
+ending_id = "GAMEOVER_MOM"
 story_category = "story_game_overs"
-artwork_path = "res://assets/endings/gameover_hunger.jpg"
-default_accent = Color(1, 0.706, 0.471, 1)
+artwork_path = "res://assets/gameovers/gameover_mom.jpg"
+default_accent = Color(1, 0.522, 0.722, 1)
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -121,7 +121,7 @@ text = "ENDING"
 [node name="TitleLabel" type="Label" parent="EpilogueCard/Margin/VBox/HeaderRow/TitleVBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "GAMEOVER_HUNGER"
+text = "GAMEOVER_MOM"
 autowrap_mode = 3
 
 [node name="SubtitleLabel" type="Label" parent="EpilogueCard/Margin/VBox/HeaderRow/TitleVBox"]

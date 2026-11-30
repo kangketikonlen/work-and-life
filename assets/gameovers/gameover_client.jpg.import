@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjaib7ux7qgh0"
-path="res://.godot/imported/gameover_mom.jpg-a74168348c3645f6ca48a098b5cb828d.ctex"
+uid="uid://c0kstkf4slfvb"
+path="res://.godot/imported/gameover_client.jpg-87dabdbf2a81c0dcf1cc9e5afb6e69ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/endings/gameover_mom.jpg"
-dest_files=["res://.godot/imported/gameover_mom.jpg-a74168348c3645f6ca48a098b5cb828d.ctex"]
+source_file="res://assets/gameovers/gameover_client.jpg"
+dest_files=["res://.godot/imported/gameover_client.jpg-87dabdbf2a81c0dcf1cc9e5afb6e69ee.ctex"]
 
 [params]
 

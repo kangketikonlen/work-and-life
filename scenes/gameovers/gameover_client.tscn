@@ -15,7 +15,7 @@ grow_vertical = 2
 script = ExtResource("1_end")
 ending_id = "GAMEOVER_CLIENT"
 story_category = "story_game_overs"
-artwork_path = "res://assets/endings/gameover_client.jpg"
+artwork_path = "res://assets/gameovers/gameover_client.jpg"
 default_accent = Color(1, 0.722, 0.424, 1)
 
 [node name="Background" type="ColorRect" parent="."]

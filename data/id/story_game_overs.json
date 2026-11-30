@@ -2,7 +2,7 @@
   {
     "id": "GAMEOVER_HUNGER",
     "badge": "GAME OVER - MASUK UGD",
-    "scene_path": "res://scenes/endings/gameover_hunger.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_hunger.tscn",
     "title": "GAME OVER - MIMPI DITAHAN EMAK",
     "subtitle": "Level kenyang nyentuh 0 - Langsung Masuk UGD",
     "accent": "#ffb478",
@@ -58,7 +58,7 @@
   {
     "id": "GAMEOVER_ENERGY",
     "badge": "TRAGIC GAME OVER",
-    "scene_path": "res://scenes/endings/gameover_energy.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_energy.tscn",
     "title": "GAME OVER - GARIS LURUS",
     "subtitle": "Tenaga nyentuh 0 - Serangan Jantung",
     "accent": "#ff5555",
@@ -114,7 +114,7 @@
   {
     "id": "GAMEOVER_SANITY",
     "badge": "GAME OVER - BURNOUT",
-    "scene_path": "res://scenes/endings/gameover_sanity.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_sanity.tscn",
     "title": "GAME OVER - PULANG KAMPUNG SELAMANYA",
     "subtitle": "Motivasi nyentuh 0 - Nyerah Sama Semuanya",
     "accent": "#c59bff",
@@ -160,7 +160,7 @@
   {
     "id": "GAMEOVER_PARTNER",
     "badge": "GAME OVER - JOMBLO SEUMUR HIDUP",
-    "scene_path": "res://scenes/endings/gameover_partner.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_partner.tscn",
     "title": "GAME OVER - SUKSES, TAPI SENDIRIAN SELAMANYA",
     "subtitle": "Ayang nyentuh 0 - Diputusin",
     "accent": "#ff79c6",
@@ -208,7 +208,7 @@
   {
     "id": "GAMEOVER_CLIENT",
     "badge": "GAME OVER - KENA BLACKLIST",
-    "scene_path": "res://scenes/endings/gameover_client.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_client.tscn",
     "title": "GAME OVER - NO DUIT, NO KOSAN, NO MIMPI",
     "subtitle": "Klien nyentuh 0 - Akun Disuspend",
     "accent": "#ffb86c",
@@ -247,7 +247,7 @@
   {
     "id": "GAMEOVER_MOM",
     "badge": "GAME OVER - HAMPA",
-    "scene_path": "res://scenes/endings/gameover_mom.tscn",
+    "scene_path": "res://scenes/gameovers/gameover_mom.tscn",
     "title": "GAME OVER - SUKSES, TAPI GAK PERNAH BAHAGIA",
     "subtitle": "Emak nyentuh 0 - Putus Hubungan",
     "accent": "#ff85b8",
