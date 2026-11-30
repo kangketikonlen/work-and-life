@@ -34,6 +34,7 @@ const RHYTHM_BGM_VOLUME_DB := 2.5
 @onready var score_val_lbl: Label = $MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/ScoreVal
 @onready var combo_title_lbl: Label = $MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/ComboTitle
 @onready var combo_val_lbl: Label = $MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/ComboVal
+@onready var frenzy_badge_lbl: Label = $MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/FrenzyBadge
 @onready var acc_title_lbl: Label = $MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/AccTitle
 @onready var acc_val_lbl: Label = $MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/AccVal
 @onready var grade_preview_lbl: Label = $MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/GradePreview
@@ -102,10 +103,17 @@ func _process(_delta: float) -> void:
 	if pixel_backdrop != null and pixel_backdrop.visible:
 		if _phase == "rhythm":
 			pixel_backdrop.set_beat_state(highway.get_beat_pulse(), highway.get_drop_flash())
+			pixel_backdrop.set_frenzy_state(highway.is_frenzy_active(), highway.get_frenzy_tier(), highway.get_frenzy_flash())
 			pixel_backdrop.set_paused(_is_song_paused)
 		else:
 			pixel_backdrop.set_beat_state(0.0, 0.0)
+			pixel_backdrop.set_frenzy_state(false, 0, 0.0)
 			pixel_backdrop.set_paused(false)
+	if _phase == "rhythm" and highway != null and highway.is_frenzy_active():
+		var fcol: Color = highway.get_frenzy_color()
+		frenzy_badge_lbl.add_theme_color_override("font_color", fcol)
+		combo_val_lbl.add_theme_color_override("font_color", fcol)
+		accent_wash.color = Color(fcol.r, fcol.g, fcol.b, 0.07 + 0.05 * highway.get_beat_pulse())
 
 
 func _ready() -> void:
@@ -129,6 +137,7 @@ func _ready() -> void:
 	result_return_btn.pressed.connect(_on_result_return_pressed)
 
 	highway.judgment_triggered.connect(_on_judgment)
+	highway.frenzy_changed.connect(_on_frenzy_changed)
 	highway.song_progress_updated.connect(_on_song_progress)
 	highway.rhythm_finished.connect(_on_rhythm_finished)
 	GameState.vn_monologue_finished.connect(_on_vn_finished)
@@ -330,9 +339,7 @@ func _apply_stage_skin(cid: String) -> void:
 	title_label.add_theme_color_override("font_color", title_c)
 	clock_label.add_theme_color_override("font_color", sub_c)
 
-	left_panel.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(p_bg, p_border, 3, 6))
-	right_panel.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(p_bg, p_border_alt, 3, 6))
-	center_frame.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(f_bg, f_border, 3, 6))
+	_apply_rhythm_panel_borders(false)
 	pause_card.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(Color(p_bg.r, p_bg.g, p_bg.b, 0.96), p_border, 3, 8))
 	result_card.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(Color(p_bg.r, p_bg.g, p_bg.b, 0.94), p_border_alt, 3, 8))
 
@@ -634,6 +641,9 @@ func _populate_rhythm_stage_labels(reset_counters: bool = true) -> void:
 		grade_preview_lbl.add_theme_color_override("font_color", Color("#FFE066"))
 		song_progress.value = 0.0
 		song_time_lbl.text = "0:00 / 2:00"
+		_on_frenzy_changed(false, 0, 0)
+	else:
+		_refresh_frenzy_badge_text(highway.is_frenzy_active(), highway.get_frenzy_tier())
 
 
 func _on_vn_finished() -> void:
@@ -744,7 +754,7 @@ func _give_up_song() -> void:
 
 func _on_judgment(kind: String, combo: int, score: int, accuracy: float) -> void:
 	score_val_lbl.text = str(score)
-	combo_val_lbl.text = "%dx" % combo
+	combo_val_lbl.text = ("%dx (2X)" % combo) if highway.is_frenzy_active() else ("%dx" % combo)
 	acc_val_lbl.text = "%d%%" % int(round(accuracy * 100.0))
 
 	var grade_info := GameState.calculate_hangout_grade(accuracy)
@@ -763,6 +773,54 @@ func _on_judgment(kind: String, combo: int, score: int, accuracy: float) -> void
 	elif kind != "HOLD_TICK":
 		mc_avatar.set_mood("happy", AnimeUITheme.SKY)
 		conf_avatar.set_mood("sparkle", accent)
+
+
+func _refresh_frenzy_badge_text(active: bool, tier: int) -> void:
+	if frenzy_badge_lbl == null:
+		return
+	if not active or tier <= 0:
+		frenzy_badge_lbl.text = StoryData.tr_ui("hangout_frenzy_idle", "STREAK 100 -> 2X")
+	elif tier == 1:
+		frenzy_badge_lbl.text = StoryData.tr_ui("hangout_frenzy_active", "FRENZY 2X SCORE!")
+	else:
+		frenzy_badge_lbl.text = StoryData.tr_ui("hangout_frenzy_tier_badge", "FRENZY %d+ • 2X!") % (tier * 100)
+
+
+func _apply_rhythm_panel_borders(frenzy_active: bool) -> void:
+	if _active_skin.is_empty():
+		return
+	var p_bg: Color = _active_skin.get("panel_bg", Color("#22183B", 0.82))
+	var f_bg: Color = _active_skin.get("frame_bg", Color("#1A1230", 0.76))
+	var frenzy_border := Color("#FFE066")
+	var p_border: Color = frenzy_border if frenzy_active else _active_skin.get("panel_border", AnimeUITheme.SKY)
+	var p_border_alt: Color = frenzy_border if frenzy_active else _active_skin.get("panel_border_alt", AnimeUITheme.SAKURA)
+	var f_border: Color = frenzy_border if frenzy_active else _active_skin.get("frame_border", AnimeUITheme.LAVENDER)
+	left_panel.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(p_bg, p_border, 3, 6))
+	right_panel.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(p_bg, p_border_alt, 3, 6))
+	center_frame.add_theme_stylebox_override("panel", RhythmSkinConfig.make_pixel_panel_style(f_bg, f_border, 3, 6))
+
+
+func _on_frenzy_changed(active: bool, tier: int, _milestone_combo: int) -> void:
+	_refresh_frenzy_badge_text(active, tier)
+	var accent := Color(_active_story.get("accent", "#FF85B8"))
+	_apply_rhythm_panel_borders(active)
+	if active:
+		var fcol: Color = highway.get_frenzy_color()
+		score_val_lbl.add_theme_color_override("font_color", Color("#FFE066"))
+		combo_val_lbl.add_theme_color_override("font_color", fcol)
+		frenzy_badge_lbl.add_theme_color_override("font_color", fcol)
+		frenzy_badge_lbl.pivot_offset = frenzy_badge_lbl.size * 0.5
+		frenzy_badge_lbl.scale = Vector2(1.22, 1.22)
+		var tw := create_tween()
+		tw.tween_property(frenzy_badge_lbl, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		mc_avatar.set_mood("sparkle", Color("#FFE066"))
+		conf_avatar.set_mood("love", accent)
+	else:
+		score_val_lbl.remove_theme_color_override("font_color")
+		combo_val_lbl.remove_theme_color_override("font_color")
+		frenzy_badge_lbl.add_theme_color_override("font_color", AnimeUITheme.MUTED_TEXT)
+		frenzy_badge_lbl.scale = Vector2.ONE
+		accent_wash.color = Color(accent.r, accent.g, accent.b, 0.04)
 
 
 func _format_mmss(sec: float) -> String:

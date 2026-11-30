@@ -22,12 +22,12 @@
       {"rank": 4, "title": "Disko Masak Besar", "bpm": 124, "bars": 62, "bgm_id": "hangout_mom_r4", "difficulty_label": "RANK 4 • DEGUNG DISCO • 124 BPM"},
       {"rank": 5, "title": "Hangatnya Rumah (Encore)", "bpm": 130, "bars": 66, "bgm_id": "hangout_mom_r5", "difficulty_label": "MAX ENCORE • DEGUNG FUNK • 130 BPM"}
     ],
-    "first_encounter_oath": "Aku adalah dirimu, dirimu adalah aku... Ikatan Arcana The Empress telah terbangun. Sejauh apa pun merantau, doa Emak selalu jadi jangkar.",
+    "first_encounter_oath": "Ikatan hangat dengan Arkana Sang Maharani telah bersemi. Sejauh apa pun pergi, doa Ibunda akan terus mengiringi langkahmu.",
     "first_encounter_lines": [
       "Akhirnya lepas juga matamu dari layar laptop, Nak! Yuk video call masak bareng kayak di rumah dulu.",
       "Kalau kota rasanya terlalu berat, telepon Emak ya. Janji sama Emak jangan telat makan terus!"
     ],
-    "max_rank_oath": "Arcana The Empress bersinar di RANK MAX! Kehangatan keluarga melindungimu dari rasa lapar dan lelah.",
+    "max_rank_oath": "Arkana Sang Maharani bersinar di RANK MAX! Kehangatan keluarga melindungimu dari rasa lapar dan lelah.",
     "max_rank_lines": [
       "Liat kamu berjuang keras ngejar mimpi tapi tetep nyempetin waktu buat Emak... Emak bangga banget sama kamu, Nak.",
       "Mau kosan atau proyek lagi seret gimana pun, selalu ada sepiring nasi hangat nunggu kamu pulang. Sayang kamu selalu!"
@@ -66,19 +66,19 @@
       {"rank": 4, "title": "Serangan Balik Hyper Beam", "bpm": 144, "bars": 72, "bgm_id": "hangout_raka_r4", "difficulty_label": "RANK 4 • MECHA BOSS • 144 BPM"},
       {"rank": 5, "title": "GIGA-CHARIOT OVERDRIVE", "bpm": 152, "bars": 76, "bgm_id": "hangout_raka_r5", "difficulty_label": "MAX ENCORE • MECHA OVERDRIVE • 152 BPM"}
     ],
-    "first_encounter_oath": "Aku adalah dirimu, dirimu adalah aku... Arcana The Chariot telah bangkit! Solidaritas sejati mengubah panik tengah malam jadi gaspol!",
+    "first_encounter_oath": "Arkana Sang Kereta Perang telah bangkit! Solidaritas sejati mengubah rasa jadi api yang menggebu!",
     "first_encounter_lines": [
-      "Yooo!! Akhirnya bisa nyeret lu keluar dari gua kosan! Tinggalin keyboard dulu—kita sikat mesin arcade!",
-      "Bodo amat sama mantan bos lu. Lu sama gw lawan papan skor hari ini—gaspol bro!"
+      "Yooo!! Akhirnya bisa nyeret lu keluar dari dalem kosan! Tinggalin keyboard dulu, kita sikat mesin arcade!",
+      "Bodo amat sama mantan bos lu. Lu sama gw lawan papan skor hari ini, gaspol bro!"
     ],
-    "max_rank_oath": "Arcana The Chariot membara di RANK MAX! Persahabatan solid bikin mental lu kebal burnout.",
+    "max_rank_oath": "Arkana Sang Kereta Perang membara di RANK MAX! Persahabatan solid bikin mental lu kebal burnout.",
     "max_rank_lines": [
-      "GILA BRO, kita beneran jebol rekor mesinnya!! Anak-anak warkop sampe pada melongo!",
-      "Serius deh—liat lu berjuang dari nol minggu ini? Salut abis gw. Apa pun yang terjadi, gw selalu di belakang lu 100%."
+      "GILA BRO, kita beneran jebol skornya!! Anak-anak warkop sampe pada melongo!",
+      "Serius deh, liat lu berjuang dari nol minggu ini? Salut abis gw. Apa pun yang terjadi, gw selalu di belakang lu 100%."
     ],
     "intro_lines": [
       "Dua es kopi gula aren udah aman! Siap bantai lagu arcade ini gak bro?",
-      "Fokus ke jalurnya—yang kalah traktir gorengan ya!"
+      "Fokus ke jalurnya yang kalah traktir gorengan ya!"
     ],
     "result_high": "ANJAY!! Full combo vibes banget gila! Jari anak IT emang bukan kaleng-kaleng bro!",
     "result_mid": "Haha mantap lah! Meleset dikit-dikit wajar, yang penting nongkrongnya asik parah.",
@@ -110,12 +110,12 @@
       {"rank": 4, "title": "Dua Cangkir Cokelat", "bpm": 92, "bars": 46, "bgm_id": "hangout_girlfriend_r4", "difficulty_label": "RANK 4 • LO-FI JAZZ • 92 BPM"},
       {"rank": 5, "title": "Sakura Selamanya (Encore)", "bpm": 96, "bars": 48, "bgm_id": "hangout_girlfriend_r5", "difficulty_label": "MAX ENCORE • LO-FI ROMANTIS • 96 BPM"}
     ],
-    "first_encounter_oath": "Aku adalah dirimu, dirimu adalah aku... Arcana The Lovers telah menyala. Di bawah langit senja, dua hati berdetak seirama.",
+    "first_encounter_oath": "Arkana Sang Kekasih telah menyala. Di bawah langit senja, dua hati berdetak seirama.",
     "first_encounter_lines": [
       "Makasih banget udah mau ninggalin monitor sebentar buat ketemu aku malem ini...",
       "Pegang tanganku terus ikutin irama reff lagu ini ya? Sebentar aja, cuma kita berdua."
     ],
-    "max_rank_oath": "Arcana The Lovers mekar di RANK MAX! Setiap pesan darinya kini jadi sumber semangat tak terhentikan.",
+    "max_rank_oath": "Arkana Sang Kekasih mekar di RANK MAX! Setiap pesan darinya kini jadi sumber semangat tak terhentikan.",
     "max_rank_lines": [
       "Duet tadi berasa adegan anime banget... jantungku masih deg-degan sampe sekarang.",
       "Meski uang kosan bikin pusing dan malam sering larut, aku yakin kita bisa lewatin bareng. Aku sayang banget sama kamu."
@@ -126,7 +126,7 @@
     ],
     "result_high": "Ya ampun kita kompak banget!! Ini beneran kencan paling manis minggu ini!",
     "result_mid": "Hehe agak fals dikit di tengah, tapi nyanyi bareng kamu tetep bikin aku senyum terus.",
-    "result_low": "Kamu dari tadi lirik HP melulu sih... Rasanya sedih kalau aku harus saingan sama IDE kamu.",
+    "result_low": "Kamu dari tadi lirik HP melulu sih... Rasanya sedih kalau aku harus saingan sama kerjaan kamu.",
     "chat_high": "Masih senandungin lagu duet kita tadi di jalan pulang! Kamu beneran pacar paling manis sih.",
     "chat_mid": "Makasih ya udah nyempetin waktu hari ini, sayang! Jangan begadang kemalaman ngodingnya.",
     "chat_low": "Tadi kerasa agak jauh banget... Aku cuma pengen kamu beneran hadir pas lagi bareng aku."
@@ -154,12 +154,12 @@
       {"rank": 4, "title": "Op. 4: Konserto Tenggat (Presto)", "bpm": 130, "bars": 66, "bgm_id": "hangout_client_r4", "difficulty_label": "RANK 4 • BAROK PRESTO • 130 BPM"},
       {"rank": 5, "title": "Op. 5: Simfoni Mahakarya", "bpm": 138, "bars": 70, "bgm_id": "hangout_client_r5", "difficulty_label": "MAX ENCORE • SIMFONI • 138 BPM"}
     ],
-    "first_encounter_oath": "Aku adalah dirimu, dirimu adalah aku... Arcana The Hierophant telah terjalin. Profesionalisme dan relasi membuka jalan menuju rezeki besar.",
+    "first_encounter_oath": "Arkana Sang Penasihat telah terjalin. Penguasaan dan kepercayaan membuka pintu peluang yang lebih besar.",
     "first_encounter_lines": [
       "Wah, mantap bisa nyempetin ngopi bareng! Programmer bagus bikin kode; yang hebat bangun kepercayaan.",
       "Yuk kita sinkronin strategi roadmap—kalau temponya cocok, saya kenalin ke proyek-proyek kelas atas."
     ],
-    "max_rank_oath": "Arcana The Hierophant mencapai RANK MAX! Reputasimu kini bernilai tarif premium di seluruh jaringan klien.",
+    "max_rank_oath": "Arkana Sang Penasihat mencapai RANK MAX! Reputasimu kini bernilai tarif premium di seluruh jaringan klien.",
     "max_rank_lines": [
       "Luar biasa. Jarang saya ketemu developer freelance yang teknisnya rapi sekaligus pembawaannya tenang.",
       "Mulai sekarang kamu masuk daftar VIP saya—bayaran semua proyek normal langsung saya naikkan 20%."
@@ -199,22 +199,22 @@
       {"rank": 4, "title": "Trap Penghancur Firewall", "bpm": 144, "bars": 72, "bgm_id": "hangout_hacker_r4", "difficulty_label": "RANK 4 • 7 DROP • 144 BPM", "drop_beats": [16, 56, 96, 136, 176, 216, 256]},
       {"rank": 5, "title": "ROOT ACCESS: FINAL DROP", "bpm": 152, "bars": 76, "bgm_id": "hangout_hacker_r5", "difficulty_label": "MAX BOSS • 8 DROP • 152 BPM", "drop_beats": [16, 52, 88, 124, 160, 196, 232, 268]}
     ],
-    "first_encounter_oath": "Aku adalah dirimu, dirimu adalah aku... Arcana terlarang The Devil telah terbuka. Di balik bayangan neon, pemberontak menulis ulang aturan kota.",
+    "first_encounter_oath": "Arkana Sang Penguasa Kegelapan telah terbuka. Di balik bayangan, pemberontak menulis ulang aturan dunia.",
     "first_encounter_lines": [
-      "Dua Proyek Gelap beres tanpa ketahuan? Wih... darah dingin juga lu, dev.",
+      "Dua Proyek Rahasia beres tanpa ketahuan? Wih... darah dingin juga lu, dev.",
       "Selamat datang di beat lab rooftop gw. Lepas topeng anak baik—coba tahan 808 drop gw kalau sanggup!"
     ],
-    "max_rank_oath": "Arcana The Devil meledak di RANK MAX! Lu dan NekoPhantom kini jadi legenda tak tersentuh di ShadowBoard.",
+    "max_rank_oath": "Arkana Sang Penguasa Kegelapan meledak di RANK MAX! Lu dan NekoPhantom kini jadi legenda tak tersentuh di ShadowBoard.",
     "max_rank_lines": [
-      "GOKIL PARAH!! Semua bass drop lu sikat habis tanpa kedip—lu resmi jadi raja bawah tanah ShadowBoard!",
+      "GOKIL PARAH!! Semua bass drop lu sikat habis tanpa kedip, lu resmi jadi penguasa bawah tanah ShadowBoard!",
       "Mulai sekarang kontrak gelap premium langsung gw lempar ke lu (+30% cuan) plus jejak lu gw bersihin separuh. Gas terus, partner!"
     ],
     "intro_lines": [
       "Headset aman? Subwoofer udah nyala? Awas ya—beat hip-hop ini punya EMPAT drop sadis!",
       "Pas suara riser berhenti, jangan kedip... hajar bareng dentuman 808-nya!"
     ],
-    "result_high": "ANJIR API BANGET!! Setiap bass drop lu libas mulus kayak dewa siber! Salut berat bro!",
-    "result_mid": "Lumayan banget lah, dev. Hampir semua drop kena—besok kita naikin lagi volume sub-bass-nya.",
+    "result_high": "ANJAY GURINJAY!! Setiap bass drop lu libas mulus kayak dewa siber! Salut berat bro!",
+    "result_mid": "Lumayan banget lah, dev. Hampir semua drop kena besok kita naikin lagi volume sub-bass-nya.",
     "result_low": "Waduh, kena bass drop langsung nge-lag firewall lu! Latihan lagi biar jari gak kaku pas drop!",
     "chat_high": "Sesi beat rooftop tadi GILA BANGET!! Rekaman kita udah gw enkripsi—lu resmi jadi legenda bawah tanah.",
     "chat_mid": "Lumayan seru nongkrong di rooftop tadi malem. Jaga VPN tetep nyala ya buat proyek berikutnya.",

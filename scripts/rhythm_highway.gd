@@ -7,6 +7,7 @@ extends Control
 const RhythmSkinConfig := preload("res://scripts/rhythm_skin_config.gd")
 
 signal judgment_triggered(kind: String, combo: int, score: int, accuracy: float)
+signal frenzy_changed(active: bool, tier: int, milestone_combo: int)
 signal song_progress_updated(progress: float, elapsed_s: float, total_s: float)
 signal rhythm_finished(summary: Dictionary)
 
@@ -26,6 +27,8 @@ const GOOD_WINDOW := 0.168
 const EARLY_MISS_WINDOW := 0.245
 const HOLD_RELEASE_GRACE := 0.185
 const HIT_LINE_RATIO := 0.84
+const FRENZY_STEP := 100
+const FRENZY_SCORE_MULT := 2
 
 var _audio_player: AudioStreamPlayer = null
 var _confidant_id: String = "raka"
@@ -73,6 +76,17 @@ var _drop_flash: float = 0.0
 var _triggered_drops: Dictionary = {}
 var _font: Font = null
 
+# Frenzy Mode state (activates at 100-note streak, triggers milestone FX at 100, 200, 300, ... & doubles score)
+var _frenzy_active: bool = false
+var _frenzy_tier: int = 0
+var _max_frenzy_tier: int = 0
+var _frenzy_flash: float = 0.0
+var _frenzy_banner_text: String = ""
+var _frenzy_banner_sub: String = ""
+var _frenzy_banner_age: float = 9.0
+var _frenzy_anim_time: float = 0.0
+var _frenzy_sparks: Array[Dictionary] = []
+
 # Active Pixel-Art Skin state
 var _skin: Dictionary = {}
 var _lane_colors: Array[Color] = [
@@ -89,7 +103,22 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_font = ThemeDB.fallback_font
+	_init_frenzy_sparks()
 	apply_skin(RhythmSkinConfig.get_skin(_confidant_id))
+
+
+func _init_frenzy_sparks() -> void:
+	_frenzy_sparks.clear()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4091
+	for i in range(18):
+		_frenzy_sparks.append({
+			"y": rng.randf(),
+			"speed": rng.randf_range(0.32, 0.72),
+			"side": i % 2,
+			"offset": rng.randf_range(3.0, 14.0),
+			"phase": rng.randf_range(0.0, TAU),
+		})
 
 
 func apply_skin(skin: Dictionary) -> void:
@@ -115,6 +144,28 @@ func get_note_sheet() -> Texture2D:
 
 func get_drop_flash() -> float:
 	return _drop_flash
+
+
+func is_frenzy_active() -> bool:
+	return _frenzy_active
+
+
+func get_frenzy_tier() -> int:
+	return _frenzy_tier
+
+
+func get_frenzy_flash() -> float:
+	return _frenzy_flash
+
+
+func get_frenzy_color() -> Color:
+	if _frenzy_tier >= 3:
+		return Color.from_hsv(fmod(_frenzy_anim_time * 0.65, 1.0), 0.78, 1.0)
+	if _frenzy_tier == 2:
+		var pulse := 0.5 + 0.5 * sin(_frenzy_anim_time * 7.5)
+		return Color("#FFE066").lerp(Color("#FF6EC7"), pulse)
+	var pulse := 0.5 + 0.5 * sin(_frenzy_anim_time * 6.0)
+	return Color("#FFE066").lerp(Color("#FF9E44"), pulse)
 
 
 func start_song(
@@ -165,6 +216,14 @@ func start_song(
 	_drop_flash = 0.0
 	_triggered_drops.clear()
 	_hit_bursts.clear()
+	_frenzy_active = false
+	_frenzy_tier = 0
+	_max_frenzy_tier = 0
+	_frenzy_flash = 0.0
+	_frenzy_banner_text = ""
+	_frenzy_banner_sub = ""
+	_frenzy_banner_age = 9.0
+	_frenzy_anim_time = 0.0
 	_mouse_lane = -1
 	for i in range(LANE_COUNT):
 		_lane_flash[i] = 0.0
@@ -178,6 +237,7 @@ func start_song(
 		last_note_end = maxf(last_note_end, float(n["end_time"]))
 	_song_duration = maxf(track_end, last_note_end + 1.5)
 	_is_running = true
+	frenzy_changed.emit(false, 0, 0)
 	queue_redraw()
 
 
@@ -218,6 +278,10 @@ func is_paused() -> bool:
 func stop_song() -> void:
 	_is_running = false
 	_is_paused = false
+	_frenzy_active = false
+	_frenzy_tier = 0
+	_frenzy_flash = 0.0
+	_frenzy_banner_age = 9.0
 	for i in range(LANE_COUNT):
 		_active_holds[i] = -1
 		_lane_held[i] = false
@@ -259,6 +323,12 @@ func _process(delta: float) -> void:
 	var beat_sec := 60.0 / _bpm
 	var beat_frac := fmod(maxf(0.0, _song_time) / beat_sec, 1.0)
 	_beat_pulse = pow(1.0 - beat_frac, 3.0)
+	_frenzy_anim_time += delta
+	_frenzy_flash = maxf(0.0, _frenzy_flash - delta * 1.15)
+	_frenzy_banner_age += delta
+	if _frenzy_active:
+		for sp in _frenzy_sparks:
+			sp["y"] = fmod(float(sp["y"]) - float(sp["speed"]) * delta + 1.0, 1.0)
 
 	# Trigger dramatic 808 bass-drop shockwave visuals on configured drop beats
 	_drop_flash = maxf(0.0, _drop_flash - delta * 2.1)
@@ -284,10 +354,11 @@ func _process(delta: float) -> void:
 		n["hold_tick_acc"] = float(n["hold_tick_acc"]) + delta
 		while float(n["hold_tick_acc"]) >= hold_tick_interval:
 			n["hold_tick_acc"] = float(n["hold_tick_acc"]) - hold_tick_interval
-			_score += 25
 			_combo += 1
 			_max_combo = maxi(_max_combo, _combo)
-			_hit_bursts.append({"lane": lane, "age": 0.0, "color": _lane_colors[lane], "strong": false})
+			_update_frenzy_state()
+			_add_score(25)
+			_hit_bursts.append({"lane": lane, "age": 0.0, "color": _lane_colors[lane], "strong": _frenzy_active, "frenzy": _frenzy_active})
 			judgment_triggered.emit("HOLD_TICK", _combo, _score, get_current_accuracy())
 
 		# Auto-complete hold cleanly when song reaches its tail
@@ -334,6 +405,7 @@ func _process(delta: float) -> void:
 			"hold_perfect": _hold_perfect_count,
 			"hold_break": _hold_break_count,
 			"max_combo": _max_combo,
+			"max_frenzy_tier": _max_frenzy_tier,
 			"total_notes": _total_notes,
 			"total_holds": _total_holds
 		})
@@ -452,21 +524,56 @@ func _trigger_lane_release(lane: int) -> void:
 		_register_hold_finish(false, lane)
 
 
+func _add_score(base_points: int) -> int:
+	var mult := FRENZY_SCORE_MULT if _frenzy_active else 1
+	var gained := base_points * mult
+	_score += gained
+	return gained
+
+
+func _update_frenzy_state() -> void:
+	var new_tier := _combo / FRENZY_STEP
+	if new_tier > _frenzy_tier:
+		var milestone := new_tier * FRENZY_STEP
+		_frenzy_tier = new_tier
+		_frenzy_active = true
+		_max_frenzy_tier = maxi(_max_frenzy_tier, new_tier)
+		_frenzy_flash = 1.0
+		_frenzy_banner_age = 0.0
+		if new_tier == 1:
+			_frenzy_banner_text = StoryData.tr_ui("hangout_frenzy_banner_start", "FRENZY MODE! 2X SCORE")
+		else:
+			_frenzy_banner_text = StoryData.tr_ui("hangout_frenzy_banner_tier", "%d STREAK! FRENZY 2X!") % milestone
+		_frenzy_banner_sub = StoryData.tr_ui("hangout_frenzy_sub", "DOUBLE POINTS ACTIVE")
+		var burst_col := get_frenzy_color()
+		for lane in range(LANE_COUNT):
+			_hit_bursts.append({"lane": lane, "age": 0.0, "color": burst_col, "strong": true, "frenzy": true})
+		SoundManager.play_sfx("deploy_success", -7.0, 1.0 + minf(0.35, float(new_tier - 1) * 0.08))
+		frenzy_changed.emit(true, _frenzy_tier, milestone)
+	elif new_tier == 0 and _frenzy_active:
+		_frenzy_active = false
+		_frenzy_tier = 0
+		_frenzy_flash = 0.0
+		frenzy_changed.emit(false, 0, 0)
+
+
 func _register_hold_finish(success: bool, lane: int) -> void:
 	if success:
 		_hold_perfect_count += 1
 		_combo += 1
 		_max_combo = maxi(_max_combo, _combo)
-		_score += 80 + mini(40, _combo)
+		_update_frenzy_state()
+		_add_score(80 + mini(40, _combo))
 		_popup_text = "HOLD PERFECT!"
 		_popup_color = _skin.get("judg_perfect", Color("#FFE066"))
-		_hit_bursts.append({"lane": lane, "age": 0.0, "color": _popup_color, "strong": true})
+		_hit_bursts.append({"lane": lane, "age": 0.0, "color": _popup_color, "strong": true, "frenzy": _frenzy_active})
 		SoundManager.play_sfx("bug_fix", -11.0, LANE_PITCHES[lane] * 1.08)
 		_popup_age = 0.0
 		judgment_triggered.emit("HOLD_PERFECT", _combo, _score, get_current_accuracy())
 	else:
 		_hold_break_count += 1
 		_combo = 0
+		_update_frenzy_state()
 		_popup_text = "HOLD BREAK"
 		_popup_color = _skin.get("judg_miss", Color("#FF5C77"))
 		SoundManager.play_sfx("key_err", -11.0, 0.88)
@@ -480,23 +587,26 @@ func _register_judgment(kind: String, lane: int) -> void:
 			_perfect_count += 1
 			_combo += 1
 			_max_combo = maxi(_max_combo, _combo)
-			_score += 100 + mini(50, _combo * 2)
+			_update_frenzy_state()
+			_add_score(100 + mini(50, _combo * 2))
 			_popup_text = "PERFECT!"
 			_popup_color = _skin.get("judg_perfect", Color("#FFE066"))
-			_hit_bursts.append({"lane": lane, "age": 0.0, "color": _popup_color, "strong": true})
+			_hit_bursts.append({"lane": lane, "age": 0.0, "color": _popup_color, "strong": true, "frenzy": _frenzy_active})
 			SoundManager.play_sfx("bug_fix", -12.0, LANE_PITCHES[lane])
 		"GOOD":
 			_good_count += 1
 			_combo += 1
 			_max_combo = maxi(_max_combo, _combo)
-			_score += 60 + mini(25, _combo)
+			_update_frenzy_state()
+			_add_score(60 + mini(25, _combo))
 			_popup_text = "GOOD!"
 			_popup_color = _skin.get("judg_good", Color("#7CD8FF"))
-			_hit_bursts.append({"lane": lane, "age": 0.0, "color": _lane_colors[lane], "strong": false})
+			_hit_bursts.append({"lane": lane, "age": 0.0, "color": _lane_colors[lane], "strong": _frenzy_active, "frenzy": _frenzy_active})
 			SoundManager.play_sfx("key_click", -11.0, LANE_PITCHES[lane])
 		"MISS":
 			_miss_count += 1
 			_combo = 0
+			_update_frenzy_state()
 			_popup_text = "MISS"
 			_popup_color = _skin.get("judg_miss", Color("#FF5C77"))
 			SoundManager.play_sfx("key_err", -11.0, 0.92)
@@ -522,6 +632,13 @@ func _draw() -> void:
 
 	# Translucent skinned highway backing (lets animated pixel-art world shine behind lanes!)
 	draw_rect(Rect2(0, 0, w, h), hw_bg, true)
+	var frenzy_col := get_frenzy_color() if _frenzy_active else Color("#FFE066")
+	if _frenzy_active:
+		var aura_a := 0.10 + 0.08 * _beat_pulse
+		draw_rect(Rect2(0, 0, 14.0, h), Color(frenzy_col.r, frenzy_col.g, frenzy_col.b, aura_a), true)
+		draw_rect(Rect2(w - 14.0, 0, 14.0, h), Color(frenzy_col.r, frenzy_col.g, frenzy_col.b, aura_a), true)
+	if _frenzy_flash > 0.01:
+		draw_rect(Rect2(0, 0, w, h), Color(frenzy_col.r, frenzy_col.g, frenzy_col.b, 0.24 * _frenzy_flash), true)
 	if _drop_flash > 0.01:
 		draw_rect(Rect2(0, 0, w, h), Color("#FF4D6D", 0.24 * _drop_flash), true)
 
@@ -556,20 +673,34 @@ func _draw() -> void:
 		var lx: float = floorf(i * lane_w)
 		draw_rect(Rect2(lx - 1.0, 0, 2.0, h), div_col, true)
 
-	# Outer BPM-pulsing pixel rails + corner brackets
-	var rail_col := _accent_color.lerp(Color.WHITE, 0.38 * _beat_pulse)
-	var rail_w := 4.0 if _beat_pulse < 0.45 else 6.0
+	# Outer BPM-pulsing pixel rails + corner brackets (Frenzy Mode supercharges rails!)
+	var rail_base := frenzy_col if _frenzy_active else _accent_color
+	var rail_col := rail_base.lerp(Color.WHITE, 0.38 * _beat_pulse)
+	var rail_w := (6.0 if _beat_pulse < 0.45 else 8.0) if _frenzy_active else (4.0 if _beat_pulse < 0.45 else 6.0)
 	draw_rect(Rect2(0, 0, rail_w, h), rail_col, true)
 	draw_rect(Rect2(w - rail_w, 0, rail_w, h), rail_col, true)
 	# Crisp pixel corner ticks
-	draw_rect(Rect2(0, 0, 14.0, 4.0), rail_col, true)
-	draw_rect(Rect2(w - 14.0, 0, 14.0, 4.0), rail_col, true)
-	draw_rect(Rect2(0, h - 4.0, 14.0, 4.0), rail_col, true)
-	draw_rect(Rect2(w - 14.0, h - 4.0, 14.0, 4.0), rail_col, true)
+	var tick_len := 20.0 if _frenzy_active else 14.0
+	draw_rect(Rect2(0, 0, tick_len, 4.0), rail_col, true)
+	draw_rect(Rect2(w - tick_len, 0, tick_len, 4.0), rail_col, true)
+	draw_rect(Rect2(0, h - 4.0, tick_len, 4.0), rail_col, true)
+	draw_rect(Rect2(w - tick_len, h - 4.0, tick_len, 4.0), rail_col, true)
+
+	# Rising pixel rail sparks while Frenzy Mode is active
+	if _frenzy_active:
+		var p := 4.0
+		for sp in _frenzy_sparks:
+			var sy: float = floorf((float(sp["y"]) * h) / p) * p
+			var sx_off: float = floorf((float(sp["offset"]) + sin(_frenzy_anim_time * 5.0 + float(sp["phase"])) * 3.0) / p) * p
+			var sx: float = sx_off if int(sp["side"]) == 0 else (w - sx_off - p)
+			var scol := frenzy_col if int(sp["side"]) == 0 else Color("#FFF5FA")
+			scol.a = 0.72 + 0.25 * _beat_pulse
+			draw_rect(Rect2(sx, sy, p, p * 2.0), scol, true)
 
 	# Judgment line glow & pixel-art lane receptors
-	draw_rect(Rect2(0, hit_y - 14, w, 28), Color(_accent_color.r, _accent_color.g, _accent_color.b, 0.14 + 0.12 * _beat_pulse), true)
-	draw_rect(Rect2(0, floorf(hit_y) - 1.0, w, 3.0), hit_col, true)
+	var hit_glow_col := frenzy_col if _frenzy_active else _accent_color
+	draw_rect(Rect2(0, hit_y - 14, w, 28), Color(hit_glow_col.r, hit_glow_col.g, hit_glow_col.b, (0.22 if _frenzy_active else 0.14) + 0.12 * _beat_pulse), true)
+	draw_rect(Rect2(0, floorf(hit_y) - 1.0, w, 3.0), frenzy_col.lightened(0.35) if _frenzy_active else hit_col, true)
 
 	for i in range(LANE_COUNT):
 		var cx := (i + 0.5) * lane_w
@@ -695,6 +826,13 @@ func _draw() -> void:
 	for burst in _hit_bursts:
 		_draw_themed_hit_burst(burst, lane_w, hit_y)
 
+	# Frenzy Mode milestone shockwave sweep (at 100, 200, 300, ...)
+	if _frenzy_flash > 0.03:
+		var sweep_prog := 1.0 - _frenzy_flash
+		var wave_y := hit_y - sweep_prog * (hit_y + 24.0)
+		draw_rect(Rect2(0, wave_y - 6.0, w, 12.0), Color(frenzy_col.r, frenzy_col.g, frenzy_col.b, 0.58 * _frenzy_flash), true)
+		draw_rect(Rect2(0, wave_y - 2.0, w, 4.0), Color(1.0, 1.0, 1.0, 0.72 * _frenzy_flash), true)
+
 	# Dramatic 808 DROP! banner flash on Hacker Hip-Hop bass drops
 	if _font != null and _drop_flash > 0.05:
 		var drop_txt := ">>> 808 DROP! <<<"
@@ -703,6 +841,23 @@ func _draw() -> void:
 		draw_rect(Rect2(0, hit_y - 4.0 - (1.0 - _drop_flash) * 24.0, w, 8.0), Color("#FF4D6D", 0.55 * _drop_flash), true)
 		draw_string(_font, Vector2(w * 0.5 - dw * 0.5 + 2, dy + 2), drop_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0, 0, 0, _drop_flash * 0.7))
 		draw_string(_font, Vector2(w * 0.5 - dw * 0.5, dy), drop_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#FF4D6D", _drop_flash))
+
+	# Frenzy Mode milestone banner pill (100, 200, 300, ... streak)
+	if _font != null and _frenzy_banner_age < 1.65 and _frenzy_banner_text != "":
+		var ft := clampf(_frenzy_banner_age / 1.65, 0.0, 1.0)
+		var fa := 1.0 - pow(ft, 2.4)
+		var slide_y := 52.0 - minf(1.0, _frenzy_banner_age * 7.0) * 6.0
+		var fw := _font.get_string_size(_frenzy_banner_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+		var fsub_w := _font.get_string_size(_frenzy_banner_sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var box_w := maxf(fw, fsub_w) + 34.0
+		var fpill := Rect2(w * 0.5 - box_w * 0.5, slide_y, box_w, 46.0)
+		var fcol := get_frenzy_color()
+		draw_rect(fpill, Color(0.09, 0.04, 0.16, 0.90 * fa), true)
+		draw_rect(fpill, Color(fcol.r, fcol.g, fcol.b, 0.96 * fa), false, 3.0)
+		draw_rect(fpill.grow(-3.0), Color(1.0, 1.0, 1.0, 0.40 * fa), false, 1.0)
+		draw_string(_font, Vector2(w * 0.5 - fw * 0.5 + 1.0, slide_y + 22.0), _frenzy_banner_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0, 0, 0, 0.75 * fa))
+		draw_string(_font, Vector2(w * 0.5 - fw * 0.5, slide_y + 21.0), _frenzy_banner_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(fcol.r, fcol.g, fcol.b, fa))
+		draw_string(_font, Vector2(w * 0.5 - fsub_w * 0.5, slide_y + 38.0), _frenzy_banner_sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.96, 0.88, fa))
 
 	# Floating judgment text & combo inside highway
 	if _font != null and _popup_age < 0.72 and _popup_text != "":
@@ -716,9 +871,9 @@ func _draw() -> void:
 		draw_string(_font, Vector2(w * 0.5 - pw * 0.5, py), _popup_text, HORIZONTAL_ALIGNMENT_LEFT, -1, psize, col)
 
 		if _combo >= 2:
-			var combo_txt := "%dx COMBO" % _combo
+			var combo_txt := ("%dx COMBO • 2X!" % _combo) if _frenzy_active else ("%dx COMBO" % _combo)
 			var cw := _font.get_string_size(combo_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-			var ccol := Color("#FFF5FA", col.a)
+			var ccol := Color(frenzy_col.r, frenzy_col.g, frenzy_col.b, col.a) if _frenzy_active else Color("#FFF5FA", col.a)
 			draw_string(_font, Vector2(w * 0.5 - cw * 0.5 + 1, py + 25.0), combo_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0, 0, 0, col.a * 0.7))
 			draw_string(_font, Vector2(w * 0.5 - cw * 0.5, py + 24.0), combo_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, ccol)
 
@@ -806,6 +961,18 @@ func _draw_themed_hit_burst(burst: Dictionary, lane_w: float, hit_y: float) -> v
 		_:
 			var radius := lerpf(16.0, 56.0 if strong else 42.0, t)
 			draw_arc(Vector2(cx, hit_y), radius, 0.0, TAU, 24, bcol, 3.5 * (1.0 - t * 0.5), true)
+
+	# Extra Frenzy Mode golden/prismatic 4-point pixel star burst
+	if bool(burst.get("frenzy", false)):
+		var fcol := get_frenzy_color()
+		fcol.a = alpha * 0.92
+		var fspread := lerpf(16.0, 68.0, t)
+		for k in range(4):
+			var ang := float(k) * (TAU / 4.0) + 0.78 + t * 1.2
+			var px: float = floorf((cx + cos(ang) * fspread) / p) * p
+			var py: float = floorf((hit_y + sin(ang) * fspread * 0.75) / p) * p
+			draw_rect(Rect2(px - p, py, p * 3.0, p), fcol, true)
+			draw_rect(Rect2(px, py - p, p, p * 3.0), Color(1.0, 0.98, 0.85, alpha), true)
 
 
 func _build_chart(

@@ -618,6 +618,20 @@
     ]
   },
   {
+    "id": "limit_text_partner",
+    "speaker": "Partner",
+    "mood": "Need Space",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Babe, we literally just texted for 20 minutes! Give me a bit to miss you first before you blow up my phone again!"
+      ],
+      [
+        "Hey clingy! I love you but I need to focus on my own stuff too. Text me again in a bit okay?"
+      ]
+    ]
+  },
+  {
     "id": "limit_dark_gig",
     "speaker": "Partner",
     "mood": "Too Sketchy Today",

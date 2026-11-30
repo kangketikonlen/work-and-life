@@ -8,33 +8,33 @@
     "hunger_cost": 18,
     "energy_cost": 3,
     "time_cost": 45,
-    "result_msg": "Berdiri di genangan air jagain antrean sepatu neon norak. Kaos kaki lepek, perut keroncongan—cair +$%d!"
+    "result_msg": "Berdiri di genangan air jagain antrean sepatu neon norak. Kaos kaki lepek, perut keroncongan. Cair +$%d!"
   },
   {
     "id": "odd_muddy_dogs",
-    "title": "Ajak Jalan 7 Anjing Hiperaktif di Becek",
-    "sender": "Tante Bella (Pet Sit)",
+    "title": "Ajak Jalan 7 Anjing Hiperaktif di lumpur",
+    "sender": "Tante Bella",
     "payout_mult": 1.00,
     "hygiene_cost": 28,
     "hunger_cost": 16,
     "energy_cost": 4,
     "time_cost": 50,
-    "result_msg": "Diseret 7 anjing pug basah-basahan keliling taman berlumpur. Bau anjing basah banget, tapi dapet +$%d!"
+    "result_msg": "Diseret 7 anjing pug basah - basahan keliling taman berlumpur. Bau anjing basah banget, tapi dapet +$%d!"
   },
   {
     "id": "odd_karaoke_cables",
-    "title": "Urai 400 Kabel Mic Karaoke Lengket",
+    "title": "Urai 400 Kabel Mic Karaoke Kusut",
     "sender": "Bos Anton KTV",
     "payout_mult": 1.05,
     "hygiene_cost": 25,
     "hunger_cost": 18,
     "energy_cost": 3,
     "time_cost": 50,
-    "result_msg": "Ngesot di bawah sofa karaoke bekas tumpahan soda sambil ngurai kabel kusut. Lengket pol, 0 XP, cair +$%d!"
+    "result_msg": "Ngesot di bawah sofa karaoke bekas tumpahan soda sambil ngurai kabel kusut. Lengket pol, cair +$%d!"
   },
   {
     "id": "odd_boba_mascot",
-    "title": "Jadi Badut Gelas Boba di Depan Mall",
+    "title": "Jadi Badut Maskot Boba di Depan Mall",
     "sender": "Promo BobaBoom",
     "payout_mult": 1.10,
     "hygiene_cost": 26,
@@ -45,7 +45,7 @@
   },
   {
     "id": "odd_warteg_dishes",
-    "title": "Cuci Gunung Piring Warteg Tengah Malam",
+    "title": "Cuci Segunung Piring Warteg Tengah Malam",
     "sender": "Warteg Mbak Yuni",
     "payout_mult": 1.15,
     "hygiene_cost": 24,
@@ -63,22 +63,22 @@
     "hunger_cost": 16,
     "energy_cost": 4,
     "time_cost": 55,
-    "result_msg": "Nyerok kotak pasir 30 kucing Persia yang natap penuh penghakiman. Butuh mandi 3x—dapat +$%d!"
+    "result_msg": "Nyerok kotak pasir 30 kucing Persia yang natap penuh penghakiman. Butuh mandi 3x tapi dapat +$%d!"
   },
   {
     "id": "odd_seblak_delivery",
-    "title": "Antar 12 Mangkok Seblak Nanjak Jalan Kaki",
+    "title": "Antar 12 Mangkok Seblak",
     "sender": "Seblak Merapi",
     "payout_mult": 1.25,
     "hygiene_cost": 20,
     "hunger_cost": 28,
     "energy_cost": 5,
     "time_cost": 60,
-    "result_msg": "Nyeimbangin 12 mangkok seblak level 5 nanjak jalan kaki. Bau kencur bikin perut menjerit—cair +$%d!"
+    "result_msg": "Nyeimbangin 12 mangkok seblak level 5 jalan kaki. Bau kencur bikin perut menjerit. Cair +$%d!"
   },
   {
     "id": "odd_wedding_cauldron",
-    "title": "Sikat Kuali Rendang Kondangan Raksasa",
+    "title": "Mandi Rendang Kondangan Raksasa",
     "sender": "Katering Pak Haji",
     "payout_mult": 1.35,
     "hygiene_cost": 30,

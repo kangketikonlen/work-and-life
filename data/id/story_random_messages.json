@@ -12,7 +12,7 @@
   {
     "id": "msg_partner_cute",
     "sender": "Ayang",
-    "message": "Semangat kerja hari ini ya! Jangan lupa renggangin tangan tiap sejam biar gak encok."
+    "message": "Semangat kerja hari ini ya! Jangan lupa renggangin badan tiap sejam biar gak encok."
   },
   {
     "id": "msg_dev_group",
@@ -22,7 +22,7 @@
   {
     "id": "msg_landlord_ping",
     "sender": "Ibu Kos",
-    "message": "Halo mas, ngingetin halus ya: uang kosan {$rent} ditunggu paling lambat Minggu tengah malem. Semangat cari cuan!"
+    "message": "Halo mas, ngingetin aja, uang kosan {$rent} ditunggu paling lambat Minggu tengah malem. Semangat ya!"
   },
   {
     "id": "msg_mom_check",
@@ -42,12 +42,12 @@
   {
     "id": "msg_reza_indie",
     "sender": "Bang Reza (Nusantara Indie)",
-    "message": "Kapan-kapan kalau suntuk ngoding korporat, mampir game jam bareng yuk bro, ada martabak gratis!"
+    "message": "Kapan - kapan kalau suntuk ngoding, nongkrong yuk bro, ada martabak gratis!"
   },
   {
     "id": "msg_raka_layoff",
     "sender": "Raka (Sobat Kentel)",
-    "message": "Wkwk denger-denger kantor lama lu yang 'pivot ke AI' webnya down 4 jam hari ini. Karma instan bro!"
+    "message": "Wkwk denger - denger kantor lama lu yang pivot ke AI webnya down 4 jam hari ini. Karma instan bro!"
   },
   {
     "id": "msg_dev_meme",

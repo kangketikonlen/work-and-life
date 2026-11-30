@@ -702,8 +702,13 @@ func _refresh_hud() -> void:
 	laundry_btn.disabled = not GameState.is_action_allowed("laundry") or (laundry_cd == 0 and GameState.cash < GameState.LAUNDRY_COST)
 	laundry_btn.modulate = Color(0.76, 0.72, 0.86, 0.92) if laundry_cd > 0 else Color.WHITE
 
-	AnimeUITheme.set_button_icon_text(partner_btn, StoryData.tr_ui("btn_partner", "Text Partner (+12 {icon:bond_partner}, +14 {icon:stat_sanity})"))
+	var partner_cd := 0 if GameState.is_day1_tutorial_active() else GameState.get_cooldown_remaining("text_partner")
+	var partner_txt := StoryData.tr_ui("btn_partner", "Text Partner (+12 {icon:bond_partner}, +14 {icon:stat_sanity})")
+	if partner_cd > 0:
+		partner_txt += " [%dm CD]" % partner_cd
+	AnimeUITheme.set_button_icon_text(partner_btn, partner_txt)
 	partner_btn.disabled = not GameState.is_action_allowed("text_partner")
+	partner_btn.modulate = Color(0.76, 0.72, 0.86, 0.92) if partner_cd > 0 else Color.WHITE
 	hangout_btn.text = StoryData.tr_ui("btn_hangout_done", "Hung Out Today (Done)") if GameState.hangout_used_today else StoryData.tr_ui("btn_hangout", "Hang Out (1/Day, 60m)")
 	hangout_btn.disabled = not GameState.can_hangout_today()
 	sleep_btn.text = StoryData.tr_ui("btn_sleep", "Sleep Until 08:00 (End Day)")

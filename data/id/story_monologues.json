@@ -18,8 +18,8 @@
         "Catatan pribadi: nanti jangan lupa goyangin remah kerupuk dari keyboard."
       ],
       [
-        "Akhirnya perut ketemu nasi beneran, gak cuma Indomie rebus doang.",
-        "Sel-sel otak langsung nyambung lagi nih."
+        "Akhirnya perut ketemu nasi beneran, gak cuma mie rebus doang.",
+        "Sel - sel otak langsung nyambung lagi nih."
       ]
     ]
   },
@@ -66,7 +66,7 @@
         "Sip, baterai hati penuh lagi! Kuat deh lanjut ngebut proyek."
       ],
       [
-        "Ngingetin ayang kalo gw masih hidup dan gak diculik VS Code.",
+        "Ngingetin ayang kalo gw masih hidup dan gak diculik setan ngoding.",
         "Istirahat paling mantep hari ini."
       ]
     ]
@@ -79,18 +79,18 @@
     "variants": [
       [
         "Tutup laptop, matiin lampu.",
-        "Bug besok urusan gw versi besok pagi aja dah."
+        "Bug besok adalah hadiah untuk gw versi besok pagi aja dah."
       ],
       [
         "Mata udah sepet banget liatin kurung kurawal seharian.",
-        "Semoga malem ini gak mimpi dikejar error 500."
+        "Semoga malem ini mimpinya ngga error 500."
       ],
       [
         "Mending turu sebelum plafon kamar mulai keliatan ada tulisan #ERR merah.",
         "Liat besok pagi deh nasib dompet gimana."
       ],
       [
-        "Otak resmi shutdown. Bangunin jam 08:00 ya."
+        "Otak perlu di-shutdown."
       ]
     ]
   },
@@ -102,14 +102,14 @@
     "variants": [
       [
         "Lah udah jam 12 malem aja...?",
-        "Jidat gw udah nempel di tombol spasi. Langsung pingsan di kasur dah."
+        "Jidat gw udah nempel di keyboard. Langsung pingsan di kasur dah."
       ],
       [
         "Keasikan ngoding sampe ketiduran depan layar.",
-        "Bangun-bangun leher pasti encok nih..."
+        "Bangun-bangun leher pasti pegel-pegel nih..."
       ],
       [
-        "Ketiduran pas lagi scroll error. Yaudah hari ini kelar sendiri."
+        "Ketiduran pas lagi scroll error."
       ]
     ]
   },
@@ -120,19 +120,19 @@
     "color": "#f1fa8c",
     "variants": [
       [
-        "Push kodingan ke server... bismillahirohmanirohim...",
+        "Upload kodingan ke server...",
         "Plis jangan meleduk, plis jangan error pas dibuka klien!"
       ],
       [
-        "Klik Deploy! Sekarang tinggal doa nunggu chat balasan dari klien.",
-        "Deg-degan ngalahin nunggu pengumuman SNBT anjir."
+        "Klik Upload! Sekarang tinggal doa nunggu chat balasan dari klien.",
+        "Usahanya udah MAX, hasilnya mah gimana ntar"
       ],
       [
-        "Commit udah meluncur. Semoga gak ada #ERR nyempil.",
-        "Yang penting tadi di laptop gue jalan kok!"
+        "Kerjaan udah di-upload. Semoga gak ada #ERR nyempil.",
+        "Yang penting tadi di laptop gue udah jalan kok!"
       ],
       [
-        "Build ke-upload! Saatnya liat kodingan tenaga es kopi ini kuat apa nggak."
+        "Build ke-upload! Saatnya liat kodingan hasil tenaga es kopi ini."
       ]
     ]
   },
@@ -144,7 +144,7 @@
     "variants": [
       [
         "Oke, Hari Pertama jadi anak IT freelance. Token listrik masih aman, tapi kosan ditagih hari Minggu.",
-        "Pertama-tama: sikat dulu Proyek #01 di IDE tengah, ketik bebas sampe 100% trus klik Push ke Prod!"
+        "Pertama-tama: sikat dulu Proyek #01 di IDE tengah, ketik bebas sampe 100% trus klik Upload ke Server!"
       ]
     ]
   },
@@ -167,8 +167,8 @@
     "color": "#50fa7b",
     "variants": [
       [
-        "Nah gitu dong, baju wangi kepala langsung adem.",
-        "...KRUYUK! Anjir cacing di perut udah demo minta makan. Beli makan warteg dulu yuk sebelum asam lambung naik."
+        "Kalo gini kan baju wangi jadi kepala langsung adem.",
+        "Anjir cacing di perut udah demo minta makan. Nyari makan dulu ah sebelum asam lambung naik."
       ]
     ]
   },
@@ -179,8 +179,8 @@
     "color": "#ff79c6",
     "variants": [
       [
-        "Alhamdulillah kenyang! Makan nasi emang obat paling mujarab.",
-        "Eh iya, dari pagi belum ngabarin ayang nih. Chat bentar dulu deh sebelum dicap tukang ghosting!"
+        "Dah kenyang nih! Makan nasi emang obat paling mujarab.",
+        "Oh iya, dari pagi belum ngabarin ayang nih. Chat bentar dulu deh sebelum dicap tukang ghosting!"
       ]
     ]
   },
@@ -192,7 +192,7 @@
     "variants": [
       [
         "Kerjaan kelar, cucian beres, perut kenyang, ayang juga gak ngambek.",
-        "Waduh liat jam—udah tengah malem (00:00) aja! Gas klik Turu biar besok pagi seger."
+        "Liat-liat jam ternyata udah tengah malem (00:00) aja! Gas turu biar besok pagi seger."
       ]
     ]
   },
@@ -215,8 +215,8 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Transfer {$mom_quest} meluncur! Saldo emang langsung kerasa enteng banget sih...",
-        "Tapi denger suara Emak lega adek bisa nebus obat? Gak ada tandingannya deh."
+        "Transfer {$mom_quest} meluncur!",
+        "Denger suara Emak lega adek bisa nebus obat rasanya gak ada tandingannya deh."
       ]
     ]
   },
@@ -239,8 +239,8 @@
     "color": "#ff79c6",
     "variants": [
       [
-        "Dua ribu dolar sebelum besok malem... kucing kesayangan Ayang kena kanker dan harus operasi darurat.",
-        "Proyek normal doang kayaknya gak nutup sebelum Hari 4 kelar... Mau gak mau harus ngebut habis-habisan—atau lirik Proyek Gelap."
+        "Perlu dikirim sebelum besok malem... kucing kesayangan Ayang kena kanker dan harus operasi darurat.",
+        "Proyek normal doang kayaknya gak nutup sebelum Hari 4 kelar... Mau gak mau harus lirik Proyek Rahasia atau Kerja Serabutan."
       ]
     ]
   },
@@ -251,8 +251,8 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Transfer {$cat_quest} sukses ke klinik hewan! Saldo langsung kering kerontang, tapi Ayang nangis lega di telepon.",
-        "Kucingnya udah masuk ruang operasi sekarang. Semua begadang minggu ini langsung terbayar lunas."
+        "Transfer {$cat_quest} ke klinik hewan sukses!",
+        "Kucingnya udah masuk ruang operasi sekarang. Semua usaha minggu ini ngga sia-sia."
       ]
     ]
   },
@@ -276,7 +276,7 @@
     "variants": [
       [
         "Bonus VIP +{$vip_bounty} cuma dengan kirim 2 proyek normal mulus 0 bug sebelum Hari 6 kelar!",
-        "Gak boleh ada typo merah nyempil—saatnya comeback pake skill ngoding murni."
+        "Gak boleh ada typo merah nyempil, saatnya comeback pake skill ngoding murni."
       ]
     ]
   },
@@ -340,7 +340,7 @@
       ],
       [
         "Lumayan dapet orderan aman di GigFlow tanpa bikin kepala ngebul.",
-        "Repo udah di-clone. Sikat!"
+        "Sikat!"
       ]
     ]
   },
@@ -355,7 +355,7 @@
         "Tapi demi bayar kosan dan gak makan promag, gaskeun!"
       ],
       [
-        "Ambil job buru-buru bayaran gede. Resiko waras tipis, yang penting dompet tebel!"
+        "Ambil job buru-buru bayaran gede. Resikonya lumayan, yang penting dompet tebel!"
       ]
     ]
   },
@@ -367,11 +367,11 @@
     "variants": [
       [
         "VPN nyala. Layar gelap. {$active_gig_payout} buat satu script ilegal begini...",
-        "Kalo Emak tau bisa diceramahin 7 hari 7 malem—tapi kepepet banget. Cepet kelarin trus hapus jejak!"
+        "Kalo Emak tau bisa diceramahin 7 hari 7 malem—tapi kepepet banget. Cepet kelarin terus hapus jejak!"
       ],
       [
-        "Ambil proyek bawah tanah. Bot war tiket sama script jahil jelas gak bisa masuk LinkedIn.",
-        "Yang penting rapi, cair, trus pura-pura gak pernah kejadian."
+        "Ambil proyek bawah tanah. Bot war tiket sama script jahil jelas gak bisa masuk porto.",
+        "Yang penting rapi, cair, terus pura-pura gak pernah kejadian."
       ]
     ]
   },
@@ -382,7 +382,7 @@
     "color": "#ff4d6d",
     "variants": [
       [
-        "Transfer kripto masuk! Dompet tebel... tapi kok tiap denger suara motor lewat depan kosan jadi parno ya.",
+        "Transfer kripto masuk! Dompet tebel... tapi kok tiap denger suara tukang bakso lewat depan kosan jadi parno ya.",
         "Tutup terminal sekarang juga deh."
       ]
     ]
@@ -394,7 +394,7 @@
     "color": "#ff5555",
     "variants": [
       [
-        "Waduh ada bug di proyek gelap... klien anonimnya serem bener bahasanya.",
+        "Waduh ada bug di proyek rahasia... klien anonimnya serem bener bahasanya.",
         "Tutup VPN, matiin tab, pura-pura lupa ingatan!"
       ]
     ]
@@ -407,7 +407,7 @@
     "variants": [
       [
         "CPU & RAM baru kepasang! Kipas PC gak bunyi kayak pesawat mau take-off lagi.",
-        "Ngetik makin ngebut, AI joki juga ikut makin kenceng!"
+        "Ngetik makin ngebut, joki AI juga ikut makin kenceng!"
       ]
     ]
   },
@@ -419,7 +419,7 @@
     "variants": [
       [
         "Resmi langganan Netplik! Setel anime sub Indo di monitor sebelah.",
-        "Kewarasan auto naik dikit-dikit sambil dengerin lagu opening-nya."
+        "Motivasi auto naik dikit-dikit sambil dengerin lagu opening-nya."
       ]
     ]
   },
@@ -442,7 +442,7 @@
     "color": "#c59bff",
     "variants": [
       [
-        "Langganan AI aktif! Liat nih bot pinter auto ngetikin boilerplate buat gw.",
+        "Langganan AI aktif! Liat nih bot pinter auto ngetikin kodingan buat gw.",
         "Tinggal pantau aja biar gak ngarang bug aneh-aneh."
       ]
     ]
@@ -450,7 +450,7 @@
   {
     "id": "low_energy",
     "speaker": "MC",
-    "mood": "Low Energy - Ngantuk Berat",
+    "mood": "Ngantuk Berat",
     "color": "#bd93f9",
     "variants": [
       [
@@ -462,19 +462,18 @@
   {
     "id": "low_hunger",
     "speaker": "MC",
-    "mood": "Low Hunger - Kelaparan",
+    "mood": "Kelaparan",
     "color": "#ffb478",
     "variants": [
       [
         "Suara perut keroncongan udah ngalahin suara kipas laptop anjir.",
-        "Gak bisa hidup cuma pake angin sama kopi—makan warteg dulu sebelum pingsan!"
-      ]
+        "Gak bisa hidup cuma makan angin sama kopi. Makan warteg dulu sebelum pingsan!"      ]
     ]
   },
   {
     "id": "low_hygiene",
     "speaker": "MC",
-    "mood": "Low Hygiene - Bau Asem",
+    "mood": "Bau Asem",
     "color": "#7cd8ff",
     "variants": [
       [
@@ -486,7 +485,7 @@
   {
     "id": "low_sanity",
     "speaker": "MC",
-    "mood": "Low Sanity - Hampir Gila",
+    "mood": "Hampir Gila",
     "color": "#ff5555",
     "variants": [
       [
@@ -498,19 +497,19 @@
   {
     "id": "low_partner",
     "speaker": "MC",
-    "mood": "Low Partner - Ayang Ngambek",
+    "mood": "Ayang Ngambek",
     "color": "#ff79c6",
     "variants": [
       [
         "Buka WA liat chat ayang isinya cuma 'Y' sama 'Terserah'...",
-        "Gawat nih, bisa-bisa beneran putus kalo gak segera dichat beneran!"
+        "Gawat nih, bisa-bisa beneran putus kalo gak buru-buru dichat beneran!"
       ]
     ]
   },
   {
     "id": "low_client",
     "speaker": "MC",
-    "mood": "Low Client - Di Ujung Tanduk",
+    "mood": "Di Ujung Tanduk",
     "color": "#ffb86c",
     "variants": [
       [
@@ -522,7 +521,7 @@
   {
     "id": "low_mom",
     "speaker": "MC",
-    "mood": "Low Mom - Merasa Berdosa",
+    "mood": "Merasa Berdosa",
     "color": "#ff85b8",
     "variants": [
       [
@@ -539,7 +538,7 @@
     "variants": [
       [
         "Sruput es kopi susu gula aren dingin! Kafein langsung nendang ke otak.",
-        "Mata langsung melek 100%—gaskeun lembur lagi!"
+        "Mata langsung melek 100%. Gaskeun lembur lagi!"
       ],
       [
         "Satu gelas kopi item pekat, rasa ngantuk langsung minggat.",
@@ -554,12 +553,12 @@
   {
     "id": "hacker_unlock",
     "speaker": "MC",
-    "mood": "Confidant Rahasia",
+    "mood": "Relasi Rahasia",
     "color": "#ff4d6d",
     "variants": [
       [
         "Wanjir... NekoPhantom dedengkot ShadowBoard nge-chat gw langsung?!",
-        "Confidant Rahasia Hacker kebuka! Sekarang bisa nongkrong bareng dia lewat menu Nongkrong Harian!"
+        "Relasi Rahasia Hacker kebuka! Sekarang bisa nongkrong bareng dia lewat menu Nongkrong Harian!"
       ]
     ]
   },
@@ -614,13 +613,27 @@
     ]
   },
   {
+    "id": "limit_text_partner",
+    "speaker": "Ayang",
+    "mood": "Butuh Napas",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Sayang, kita baru aja chatting 20 menit! Kasih aku waktu kangen dulu dong sebelum nge-spam chat lagi!"
+      ],
+      [
+        "Hei uler! Aku sayang kamu tapi aku juga perlu fokus kerja. Nanti chat lagi ya!"
+      ]
+    ]
+  },
+  {
     "id": "limit_dark_gig",
     "speaker": "Ayang",
     "mood": "Jangan Nekat!",
     "color": "#ff85b8",
     "variants": [
       [
-        "Satu proyek gelap hari ini udah cukup bikin jantung copot! Tiarap dulu sampai besok sebelum IP kamu dilacak!"
+        "Satu proyek gelap hari ini udah cukup bikin jantung hampir copot! Tiarap dulu sampai besok sebelum IP kamu dilacak!"
       ]
     ]
   },

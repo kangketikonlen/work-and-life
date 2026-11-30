@@ -206,6 +206,12 @@ theme_override_font_sizes/font_size = 24
 text = "0x"
 horizontal_alignment = 1
 
+[node name="FrenzyBadge" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "STREAK 100 -> 2X"
+horizontal_alignment = 1
+
 [node name="AccTitle" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13

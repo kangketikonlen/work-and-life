@@ -4,7 +4,7 @@
     "badge": "GAME OVER - MASUK UGD",
     "scene_path": "res://scenes/endings/gameover_hunger.tscn",
     "title": "GAME OVER - MIMPI DITAHAN EMAK",
-    "subtitle": "Perut nyentuh 0 - Langsung Masuk UGD",
+    "subtitle": "Level kenyang nyentuh 0 - Langsung Masuk UGD",
     "accent": "#ffb478",
     "chibi_mood": "starving",
     "vn_scene": [
@@ -116,7 +116,7 @@
     "badge": "GAME OVER - BURNOUT",
     "scene_path": "res://scenes/endings/gameover_sanity.tscn",
     "title": "GAME OVER - PULANG KAMPUNG SELAMANYA",
-    "subtitle": "Waras nyentuh 0 - Nyerah Sama Semuanya",
+    "subtitle": "Motivasi nyentuh 0 - Nyerah Sama Semuanya",
     "accent": "#c59bff",
     "chibi_mood": "burnout",
     "vn_scene": [
@@ -125,7 +125,7 @@
         "mood": "Mental Jebol",
         "color": "#ff5555",
         "lines": [
-          "Gw gak sanggup lagi liat satu baris kodingan pun. Gak tahan lagi denger bunyi notif WA klien.",
+          "Gw gak sanggup lagi liat satu baris kodingan pun. Gak tahan lagi denger bunyi notif dari klien.",
           "Ngapain sih gw ngejar semua ini di kota? Tiap hari rasanya kayak dicekik deadline."
         ]
       },
@@ -155,7 +155,7 @@
       }
     ],
     "story": "Lu tutup layar laptop dan mutusin gak bakal ngebukanya lagi.\n\nCapek sama revisi gak ada habisnya, deadline gila, dan kesepian di perantauan, lu nyerah sama semua mimpi di kota dan naik kereta pagi pulang ke kampung halaman buat selamanya.\n\nHidup di kampung emang pelan dan tenang—tapi mimpi yang dulu lu bawa di koper gak pernah dibuka lagi.",
-    "tip": "Tips: Jaga kewarasan pake chat Ayang, nyuci baju, Netplik (+1 {icon:stat_sanity}/tick), dan jangan kalap ambil Proyek Gelap."
+    "tip": "Tips: Jaga motivasi pake chat Ayang, nyuci baju, Netplik (+1 {icon:stat_sanity}/tick), dan jangan kalap ambil Proyek Gelap."
   },
   {
     "id": "GAMEOVER_PARTNER",
@@ -180,7 +180,7 @@
         "mood": "Panik",
         "color": "#c59bff",
         "lines": [
-          "Tunggu—aku kan kerja keras gini buat bayar kosan dan masa depan kita! Kasih aku seminggu lagi deh!"
+          "Tunggu, aku kan kerja keras gini buat bayar kosan dan masa depan kita! Kasih aku seminggu lagi deh!"
         ]
       },
       {
@@ -202,7 +202,7 @@
         ]
       }
     ],
-    "story": "Dia naruh kunci cadangan pelan-pelan di meja kosan, lalu pergi tanpa nengok ke belakang.\n\nKarena gak ada lagi yang mengalihkan fokus, lu ngegas karier mati-matian. Bertahun-tahun kemudian, lu sukses besar, kaya raya, dan terkenal di dunia tech.\n\nLu menang telak di karier—tapi menghabiskan setiap malam yang sunyi sendirian selamanya.",
+    "story": "Dia naruh kunci cadangan pelan-pelan di meja kosan, lalu pergi tanpa nengok ke belakang.\n\nKarena gak ada lagi yang mengalihkan fokus, lu ngegas karier mati-matian. Bertahun-tahun kemudian, lu sukses besar, kaya raya, dan terkenal di dunia tech.\n\nLu menang telak di karier tapi menghabiskan setiap malam yang sunyi sendirian selamanya.",
     "tip": "Tips: Sempetin klik 'Chat Ayang' di panel kanan dan jangan terus-terusan nolak ajakan ngedate!"
   },
   {
@@ -281,7 +281,7 @@
         ]
       }
     ],
-    "story": "Terlalu sering janji palsu dan mengabaikan rumah akhirnya memutus tali hangat dengan Emak.\n\nBertahun-tahun berlalu. Lu sukses secara finansial, punya karier mapan, dan bahkan membangun keluarga sendiri. Di mata orang lain, hidup lu udah lengkap.\n\nTapi jauh di dalam hati, rasa bersalah kehilangan Emak gak pernah pudar—dan seberapa sukses pun lu, lu gak pernah benar-benar bahagia.",
+    "story": "Terlalu sering janji palsu dan mengabaikan rumah akhirnya memutus tali hangat dengan Emak.\n\nBertahun-tahun berlalu. Lu sukses secara finansial, punya karier mapan, dan bahkan membangun keluarga sendiri. Di mata orang lain, hidup lu udah lengkap.\n\nTapi jauh di dalam hati, rasa bersalah kehilangan Emak gak pernah pudar dan seberapa sukses pun lu, lu gak pernah benar-benar bahagia.",
     "tip": "Tips: Jaga sikap baik ke Emak dan usahain kirim {$mom_quest} buat obat adek sebelum Hari 4 berakhir."
   }
 ]

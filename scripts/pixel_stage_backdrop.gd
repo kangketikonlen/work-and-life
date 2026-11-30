@@ -16,6 +16,9 @@ var _anim_time: float = 0.0
 var _frame_index: int = 0
 var _beat_pulse: float = 0.0
 var _drop_flash: float = 0.0
+var _frenzy_active: bool = false
+var _frenzy_tier: int = 0
+var _frenzy_flash: float = 0.0
 var _is_paused: bool = false
 var _particles: Array[Dictionary] = []
 
@@ -38,6 +41,9 @@ func set_skin(confidant_id: String, bpm: float = 116.0) -> void:
 	_frame_index = 0
 	_beat_pulse = 0.0
 	_drop_flash = 0.0
+	_frenzy_active = false
+	_frenzy_tier = 0
+	_frenzy_flash = 0.0
 	_is_paused = false
 	_rebuild_particles()
 	visible = true
@@ -48,6 +54,9 @@ func clear_skin() -> void:
 	_confidant_id = ""
 	_skin = {}
 	_bg_sheet = null
+	_frenzy_active = false
+	_frenzy_tier = 0
+	_frenzy_flash = 0.0
 	_particles.clear()
 	visible = false
 	queue_redraw()
@@ -56,6 +65,12 @@ func clear_skin() -> void:
 func set_beat_state(beat_pulse: float, drop_flash: float = 0.0) -> void:
 	_beat_pulse = clampf(beat_pulse, 0.0, 1.0)
 	_drop_flash = clampf(drop_flash, 0.0, 1.0)
+
+
+func set_frenzy_state(active: bool, tier: int, frenzy_flash: float = 0.0) -> void:
+	_frenzy_active = active
+	_frenzy_tier = tier
+	_frenzy_flash = clampf(frenzy_flash, 0.0, 1.0)
 
 
 func set_paused(paused: bool) -> void:
@@ -195,3 +210,37 @@ func _draw() -> void:
 			var sh := PIXEL_STEP * (2.0 if s_i % 2 == 0 else 1.0)
 			var gcol := Color("#FF4D6D", 0.34 * _drop_flash) if s_i % 2 == 0 else Color("#39FF88", 0.26 * _drop_flash)
 			draw_rect(Rect2(0.0, sy, size.x, sh), gcol, true)
+
+	# 5) Frenzy Mode full-stage aura & milestone shockwave (100, 200, 300, ... streak)
+	if _frenzy_active or _frenzy_flash > 0.03:
+		var fcol := Color("#FFE066")
+		if _frenzy_tier >= 3:
+			fcol = Color.from_hsv(fmod(_anim_time * 0.65, 1.0), 0.78, 1.0)
+		elif _frenzy_tier == 2:
+			fcol = Color("#FFE066").lerp(Color("#FF6EC7"), 0.5 + 0.5 * sin(_anim_time * 7.5))
+		else:
+			fcol = Color("#FFE066").lerp(Color("#FF9E44"), 0.5 + 0.5 * sin(_anim_time * 6.0))
+
+		if _frenzy_active:
+			var edge_w := PIXEL_STEP * 3.0
+			var border_a := 0.24 + 0.20 * _beat_pulse
+			var edge_col := Color(fcol.r, fcol.g, fcol.b, border_a)
+			draw_rect(Rect2(0.0, 0.0, size.x, edge_w), edge_col, true)
+			draw_rect(Rect2(0.0, size.y - edge_w, size.x, edge_w), edge_col, true)
+			draw_rect(Rect2(0.0, 0.0, edge_w, size.y), edge_col, true)
+			draw_rect(Rect2(size.x - edge_w, 0.0, edge_w, size.y), edge_col, true)
+
+			for p in _particles:
+				if int(p["variant"]) % 2 == 0:
+					var px := _snap(float(p["x"]) * size.x)
+					var py := _snap(float(p["y"]) * size.y)
+					var tw := 0.5 + 0.5 * absf(sin(_anim_time * 6.0 + float(p["phase"])))
+					var star_col := Color(fcol.r, fcol.g, fcol.b, 0.72 * tw)
+					draw_rect(Rect2(px - PIXEL_STEP, py, PIXEL_STEP * 3.0, PIXEL_STEP), star_col, true)
+					draw_rect(Rect2(px, py - PIXEL_STEP, PIXEL_STEP, PIXEL_STEP * 3.0), Color(1.0, 0.98, 0.85, 0.80 * tw), true)
+
+		if _frenzy_flash > 0.03:
+			draw_rect(Rect2(0.0, 0.0, size.x, size.y), Color(fcol.r, fcol.g, fcol.b, 0.14 * _frenzy_flash), true)
+			for b_i in range(4):
+				var sy := _snap(fmod(float(b_i) * 0.23 + (1.0 - _frenzy_flash) * 0.85, 1.0) * size.y)
+				draw_rect(Rect2(0.0, sy, size.x, PIXEL_STEP * 2.0), Color(fcol.r, fcol.g, fcol.b, 0.36 * _frenzy_flash), true)

@@ -105,6 +105,7 @@ const SHOP_COOLDOWN_MINS := 120 # 2h cooldown between Shop & Subs purchases
 const EAT_COOLDOWN_MINS := 120 # 2h cooldown between Eat Meal purchases
 const COFFEE_COOLDOWN_MINS := 90 # 1.5h cooldown between Coffee purchases
 const LAUNDRY_COOLDOWN_MINS := 180 # 3h cooldown between Laundry purchases
+const TEXT_PARTNER_COOLDOWN_MINS := 90 # 1.5h cooldown between Text Partner actions
 const MAX_DARK_GIGS_PER_DAY := 1
 const MAX_ODD_JOBS_PER_DAY := 2
 
@@ -338,7 +339,7 @@ var has_ai_sub: bool = false
 var learned_languages: Array[String] = []
 
 # --- COOLDOWNS & DAILY LIMITS ---
-var action_cooldowns: Dictionary = {} # key -> remaining in-game minutes ("shop", "eat", "drink_coffee", "laundry")
+var action_cooldowns: Dictionary = {} # key -> remaining in-game minutes ("shop", "eat", "drink_coffee", "laundry", "text_partner")
 var dark_gigs_today: int = 0
 var odd_jobs_today: int = 0
 
@@ -1188,7 +1189,7 @@ func get_confidant_battle_assist(cid: String, rank_override: int = -1) -> Dictio
 			return {
 				"name": "Raka",
 				"title": "Playlist Hype" if is_id else "Hype Playlist",
-				"desc": ("Pulihkan +%d MP & +30%% ATK (2 giliran)" if is_id else "Restore +%d MP & +30%% ATK for 2 turns") % mp_gain,
+				"desc": ("Pulihkan +%d MP & +30% ATK (2 giliran)" if is_id else "Restore +%d MP & +30% ATK for 2 turns") % mp_gain,
 				"color": Color("#7CD8FF"),
 				"power": mp_gain,
 				"scales": true,
@@ -1746,6 +1747,9 @@ func perform_action(action_id: String) -> void:
 				if not in_day1_tut:
 					set_cooldown("laundry", LAUNDRY_COOLDOWN_MINS)
 		"text_partner":
+			if not in_day1_tut and is_on_cooldown("text_partner"):
+				trigger_limit_bubble("limit_text_partner")
+				return
 			var gf_max := get_confidant_rank("girlfriend") >= CONFIDANT_MAX_RANK
 			partner_bond = clampi(partner_bond + (16 if gf_max else 12), 0, 100)
 			sanity = clampf(sanity + (18.0 if gf_max else 14.0), 0.0, 100.0)
@@ -1759,6 +1763,8 @@ func perform_action(action_id: String) -> void:
 				trigger_action_monologue("tut_want_sleep")
 			else:
 				advance_minutes(20)
+				if not in_day1_tut:
+					set_cooldown("text_partner", TEXT_PARTNER_COOLDOWN_MINS)
 		"send_mom_money":
 			if mom_quest_status == "active" and cash >= MOM_QUEST_AMOUNT:
 				cash -= MOM_QUEST_AMOUNT
