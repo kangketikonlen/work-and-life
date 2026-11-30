@@ -41,7 +41,7 @@ func _initialize() -> void:
 		return
 
 	for category in STORY_FILES:
-		_load_category("en", "res://data/%s.json" % category, category)
+		_load_category("en", "res://data/en/%s.json" % category, category)
 		_load_category("id", "res://data/id/%s.json" % category, category)
 
 	_initialized = true
