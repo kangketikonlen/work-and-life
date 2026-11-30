@@ -1,0 +1,67 @@
+{
+  "sql": {
+    "name": "ROLLBACK;",
+    "mp": 10,
+    "base_dmg": 20,
+    "kind": "cleanse_heal",
+    "desc_en": "Steady hit + cleanse debuffs & +10 HP",
+    "desc_id": "Hit stabil + hapus debuff & +10 HP"
+  },
+  "go": {
+    "name": "go func() Barrage",
+    "mp": 12,
+    "base_dmg": 10,
+    "hits": 3,
+    "kind": "multihit",
+    "desc_en": "3 rapid goroutine hits (shreds shields)",
+    "desc_id": "3 serangan goroutine cepat (hancurkan shield)"
+  },
+  "gdscript": {
+    "name": "Tween Burst",
+    "mp": 8,
+    "base_dmg": 22,
+    "kind": "mp_refund",
+    "desc_en": "Smooth burst + restores +14 MP",
+    "desc_id": "Ledakan halus + pulihkan +14 MP"
+  },
+  "python": {
+    "name": "import hotfix",
+    "mp": 13,
+    "base_dmg": 26,
+    "kind": "high_crit",
+    "desc_en": "50% crit chance for 1.8x DMG",
+    "desc_id": "50% peluang crit 1.8x DMG"
+  },
+  "typescript": {
+    "name": "Strict Typecheck",
+    "mp": 14,
+    "base_dmg": 24,
+    "kind": "break_vuln",
+    "desc_en": "Shatters shield + Vulnerable (+35% DMG, 2t)",
+    "desc_id": "Pecahkan shield + Rentan (+35% DMG, 2t)"
+  },
+  "kotlin": {
+    "name": "Coroutine Rush",
+    "mp": 15,
+    "base_dmg": 30,
+    "kind": "haste",
+    "desc_en": "Heavy strike + Haste (+40% next attack)",
+    "desc_id": "Serangan berat + Haste (+40% serangan berikutnya)"
+  },
+  "swift": {
+    "name": "Memory Guard",
+    "mp": 14,
+    "base_dmg": 24,
+    "kind": "shield_self",
+    "desc_en": "Hit + Barrier blocking next boss attack",
+    "desc_id": "Serang + Barrier tahan serangan boss berikutnya"
+  },
+  "rust": {
+    "name": "Borrow Checker",
+    "mp": 18,
+    "base_dmg": 40,
+    "kind": "pierce_nuke",
+    "desc_en": "Massive armor-piercing nuke + Counter",
+    "desc_id": "Nuke tembus armor besar + Counter"
+  }
+}

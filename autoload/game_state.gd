@@ -44,37 +44,25 @@ const BASE_GOTEK_MEAL_COST := 20
 const BASE_LAUNDRY_COST := 20
 
 # --- GIG CONTRACTS (base payouts, GIG_CASH_MULTIPLIER is applied on payout) ---
-const DARK_GIG_CONTRACTS := {
-	"start_dark_gig": {"payout": 750, "scope": 1.0, "label": "Auto-Bot", "file": "gacha_scalper_bot.py"},
-	"start_dark_fuzzer": {"payout": 820, "scope": 1.20, "label": "Firewall Probe", "file": "vault_fuzzer_sim.c"},
-	"start_dark_scraper": {"payout": 690, "scope": 1.0, "label": "Stealth Scraper", "file": "phantom_scraper.rb"}
-}
-const NORMAL_GIG_CONTRACTS := {
-	# Tier 1: SQL ($55 course — default learned)
-	"start_sql_standard": {"lang": "sql", "variant": "standard", "payout": 290, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "DB / Pipeline Cleanup", "tag_id": "Beresin DB / Pipeline", "types": ["database"], "trust": 4},
-	"start_sql_rush": {"lang": "sql", "variant": "rush", "payout": 350, "scope": 1.25, "mono": "search_gig_rush", "tag_en": "Urgent Query Migration", "tag_id": "Migrasi Query Kilat", "types": ["database"], "sanity": -6.0},
-	# Tier 2: Go ($60 course)
-	"start_go_standard": {"lang": "go", "variant": "standard", "payout": 340, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "Backend API Feature", "tag_id": "Fitur API Backend", "types": ["backend"], "trust": 5},
-	"start_go_rush": {"lang": "go", "variant": "rush", "payout": 420, "scope": 1.30, "mono": "search_gig_rush", "tag_en": "Flash-Sale API Sprint", "tag_id": "Sprint API Flash Sale", "types": ["backend"], "sanity": -8.0},
-	# Tier 3: GDScript ($65 course)
-	"start_gdscript_standard": {"lang": "gdscript", "variant": "standard", "payout": 350, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "Cozy Indie Game Task", "tag_id": "Proyek Game Indie Santai", "types": ["gamedev"], "sanity": 8.0},
-	"start_gdscript_rush": {"lang": "gdscript", "variant": "rush", "payout": 430, "scope": 1.25, "mono": "search_gig_rush", "tag_en": "Game Jam Prototype", "tag_id": "Prototipe Game Jam", "types": ["gamedev"], "sanity": -6.0},
-	# Tier 4: Python ($75 course)
-	"start_python_standard": {"lang": "python", "variant": "standard", "payout": 380, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "Analytics Worker", "tag_id": "Worker Analitik Data", "types": ["data"], "trust": 4},
-	"start_python_rush": {"lang": "python", "variant": "rush", "payout": 460, "scope": 1.30, "mono": "search_gig_rush", "tag_en": "ETL Pipeline Crunch", "tag_id": "Kejar Tayang Pipeline ETL", "types": ["data"], "sanity": -8.0},
-	# Tier 5: TypeScript / React ($85 course)
-	"start_typescript_standard": {"lang": "typescript", "variant": "standard", "payout": 410, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "Web Storefront UI", "tag_id": "UI Web Toko Online", "types": ["frontend"], "trust": 4},
-	"start_typescript_rush": {"lang": "typescript", "variant": "rush", "payout": 500, "scope": 1.25, "mono": "search_gig_rush", "tag_en": "Startup App MVP", "tag_id": "Sprint MVP App/UI", "types": ["frontend"], "sanity": -8.0},
-	# Tier 6: Kotlin ($95 course)
-	"start_kotlin_standard": {"lang": "kotlin", "variant": "standard", "payout": 450, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "Android App Module", "tag_id": "Modul Aplikasi Android", "types": ["mobile"], "trust": 5},
-	"start_kotlin_rush": {"lang": "kotlin", "variant": "rush", "payout": 540, "scope": 1.30, "mono": "search_gig_rush", "tag_en": "Courier Tracker Release", "tag_id": "Rilis Kilat Tracker Kurir", "types": ["mobile"], "energy": -10.0},
-	# Tier 7: Swift ($105 course)
-	"start_swift_standard": {"lang": "swift", "variant": "standard", "payout": 480, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "iOS Widget Retainer", "tag_id": "Retainer Widget iOS", "types": ["ios"], "trust": 6},
-	"start_swift_rush": {"lang": "swift", "variant": "rush", "payout": 575, "scope": 1.30, "mono": "search_gig_rush", "tag_en": "App Store Hotfix Sprint", "tag_id": "Hotfix Kilat App Store", "types": ["ios"], "sanity": -10.0},
-	# Tier 8: Rust ($120 course)
-	"start_rust_standard": {"lang": "rust", "variant": "standard", "payout": 540, "scope": 1.0, "mono": "search_gig_standard", "tag_en": "High-Perf Engine Module", "tag_id": "Modul Engine Performa Tinggi", "types": ["systems"], "trust": 6},
-	"start_rust_rush": {"lang": "rust", "variant": "rush", "payout": 620, "scope": 1.35, "mono": "search_gig_rush", "tag_en": "Emergency Systems Patch", "tag_id": "Tambal Darurat Sistem", "types": ["systems"], "energy": -10.0, "sanity": -6.0},
-}
+const DARK_GIG_CONTRACTS_PATH := "res://data/settings/dark_gig_contracts.json"
+const NORMAL_GIG_CONTRACTS_PATH := "res://data/settings/normal_gig_contracts.json"
+const SKILL_TREE_PATH := "res://data/settings/skill_tree.json"
+const LANGUAGE_COMBAT_SKILLS_PATH := "res://data/settings/language_combat_skills.json"
+const PROGRAMMING_COURSES_PATH := "res://data/settings/programming_courses.json"
+const GIG_TYPE_PINGS_PATH := "res://data/settings/gig_type_pings.json"
+const CONFIDANTS_PATH := "res://data/settings/confidants.json"
+const DARK_GIG_BOARDS_PATH := "res://data/settings/dark_gig_boards.json"
+const GAME_BALANCING_PATH := "res://data/settings/game_balancing.json"
+
+static var DARK_GIG_CONTRACTS: Dictionary = {}
+static var NORMAL_GIG_CONTRACTS: Dictionary = {}
+static var SKILL_TREE: Dictionary = {}
+static var LANGUAGE_COMBAT_SKILLS: Dictionary = {}
+static var PROGRAMMING_COURSES: Dictionary = {}
+static var GIG_TYPE_PINGS: Dictionary = {}
+static var CONFIDANTS_DATA: Dictionary = {}
+static var DARK_GIG_BOARDS: Array = []
+static var GAME_BALANCING: Dictionary = {}
 
 # --- EFFECTIVE PRICES (derived, do not edit directly) ---
 const MOM_QUEST_AMOUNT := int(round(BASE_MOM_QUEST_AMOUNT * SIDEQUEST_COST_MULTIPLIER))
@@ -109,113 +97,6 @@ const TEXT_PARTNER_COOLDOWN_MINS := 90 # 1.5h cooldown between Text Partner acti
 const MAX_DARK_GIGS_PER_DAY := 1
 const MAX_ODD_JOBS_PER_DAY := 2
 
-const SKILL_TREE: Dictionary = {
-	# Branch 1: 10x Engineer
-	"clean_syntax": {
-		"id": "clean_syntax", "branch": "engineer", "tier": 1, "req": "", "active": false,
-		"name_en": "Clean Syntax", "name_id": "Sintaks Rapi",
-		"desc_en": "-25% IDE typo chance & +15% Code Strike DMG in Boss Battles.",
-		"desc_id": "-25% peluang typo IDE & +15% DMG Code Strike di Boss Battle."
-	},
-	"rubber_duck_lint": {
-		"id": "rubber_duck_lint", "branch": "engineer", "tier": 2, "req": "clean_syntax", "active": true, "mp": 14,
-		"name_en": "Rubber Duck Lint", "name_id": "Lint Bebek Karet",
-		"desc_en": "Active (14 MP): Cleanse debuffs + heavy crit strike. Passive: Fixing bugs costs 0 Energy.",
-		"desc_id": "Aktif (14 MP): Bersihkan debuff + crit keras. Pasif: Benerin bug 0 Tenaga."
-	},
-	"flow_overdrive": {
-		"id": "flow_overdrive", "branch": "engineer", "tier": 3, "req": "rubber_duck_lint", "active": true, "mp": 20,
-		"name_en": "Flow Overdrive", "name_id": "Flow Overdrive",
-		"desc_en": "Active (20 MP): 2x skill damage for 2 turns. Passive: +2 chars/keystroke.",
-		"desc_id": "Aktif (20 MP): 2x damage skill selama 2 giliran. Pasif: +2 karakter/ketikan."
-	},
-	"jit_compiler": {
-		"id": "jit_compiler", "branch": "engineer", "tier": 4, "req": "flow_overdrive", "active": false,
-		"name_en": "JIT Compiler", "name_id": "Kompiler JIT",
-		"desc_en": "+20% Language Mastery XP gained & Code Strike breaks 2 Boss Shields.",
-		"desc_id": "+20% XP Mastery Bahasa & Code Strike pecahkan 2 Shield Boss."
-	},
-	"architect_zen": {
-		"id": "architect_zen", "branch": "engineer", "tier": 5, "req": "jit_compiler", "active": true, "mp": 24,
-		"name_en": "10x Architect Zen", "name_id": "Zen Arsitek 10x",
-		"desc_en": "Active (24 MP): Massive nuke + shatter ALL Shields + +15 HP. Passive: +2 chars/key & -30% typing Energy drain.",
-		"desc_id": "Aktif (24 MP): Nuke masif + pecahkan SEMUA Shield + +15 HP. Pasif: +2 kar/ketik & -30% Tenaga ngetik."
-	},
-	# Branch 2: Smooth Negotiator
-	"rate_haggle": {
-		"id": "rate_haggle", "branch": "negotiator", "tier": 1, "req": "", "active": false,
-		"name_en": "Rate Haggle", "name_id": "Nego Tarif",
-		"desc_en": "+12% cash payout on all normal freelance gigs.",
-		"desc_id": "+12% bayaran cuan untuk semua proyek freelance normal."
-	},
-	"scope_freeze": {
-		"id": "scope_freeze", "branch": "negotiator", "tier": 2, "req": "rate_haggle", "active": true, "mp": 16,
-		"name_en": "Scope Freeze", "name_id": "Bekukan Scope",
-		"desc_en": "Active (16 MP): Stun Boss for 1 turn & negate its next attack. Passive: +25% Confidant XP.",
-		"desc_id": "Aktif (16 MP): Stun Boss 1 giliran & gagalkan serangan. Pasif: +25% XP Confidant."
-	},
-	"retainer_magnet": {
-		"id": "retainer_magnet", "branch": "negotiator", "tier": 3, "req": "scope_freeze", "active": false,
-		"name_en": "Retainer Magnet", "name_id": "Magnet Retainer",
-		"desc_en": "+20% all gig payouts & -20% daily subscription renewal costs.",
-		"desc_id": "+20% semua bayaran proyek & -20% biaya langganan harian."
-	},
-	"vip_network": {
-		"id": "vip_network", "branch": "negotiator", "tier": 4, "req": "retainer_magnet", "active": false,
-		"name_en": "VIP Network", "name_id": "Jaringan VIP",
-		"desc_en": "+1 extra Confidant Assist per Boss Battle (3 total) & -15% Course tuition costs.",
-		"desc_id": "+1 Bantuan Confidant ekstra di Boss Battle (total 3) & -15% biaya kursus."
-	},
-	"executive_partner": {
-		"id": "executive_partner", "branch": "negotiator", "tier": 5, "req": "vip_network", "active": true, "mp": 20,
-		"name_en": "Executive Partner", "name_id": "Mitra Eksekutif",
-		"desc_en": "Active (20 MP): 40 DMG + +25 HP + +20 MP + instant bonus cash. Passive: +25% all gig payouts.",
-		"desc_id": "Aktif (20 MP): 40 DMG + +25 HP + +20 MP + bonus cuan instan. Pasif: +25% semua bayaran proyek."
-	},
-	# Branch 3: Shadow Outlaw
-	"vpn_ghost": {
-		"id": "vpn_ghost", "branch": "outlaw", "tier": 1, "req": "", "active": false,
-		"name_en": "VPN Ghost", "name_id": "Hantu VPN",
-		"desc_en": "-35% Sanity & Client Trust penalties on Darknet gigs.",
-		"desc_id": "-35% penalti Waras & Klien saat ambil proyek Darknet."
-	},
-	"zero_day_exploit": {
-		"id": "zero_day_exploit", "branch": "outlaw", "tier": 2, "req": "vpn_ghost", "active": true, "mp": 18,
-		"name_en": "Zero-Day Exploit", "name_id": "Eksploit Zero-Day",
-		"desc_en": "Active (18 MP): Piercing dark strike ignoring shields. Passive: +15% Darknet payout.",
-		"desc_id": "Aktif (18 MP): Serangan gelap tembus shield. Pasif: +15% bayaran Darknet."
-	},
-	"root_access": {
-		"id": "root_access", "branch": "outlaw", "tier": 3, "req": "zero_day_exploit", "active": true, "mp": 22,
-		"name_en": "Root Access", "name_id": "Akses Root",
-		"desc_en": "Active (22 MP): Drain Boss HP to restore Energy & Sanity. Passive: +25% Boss Bounty cash.",
-		"desc_id": "Aktif (22 MP): Sedot HP Boss jadi Tenaga & Waras. Pasif: +25% bonus cuan Boss."
-	},
-	"proxy_swarm": {
-		"id": "proxy_swarm", "branch": "outlaw", "tier": 4, "req": "root_access", "active": false,
-		"name_en": "Proxy Swarm", "name_id": "Gerombolan Proxy",
-		"desc_en": "+30% Odd Job & Darknet payouts & Start every Boss Battle with Barrier active.",
-		"desc_id": "+30% bayaran Serabutan & Darknet & Mulai tiap Boss Battle dengan Barrier aktif."
-	},
-	"cyber_singularity": {
-		"id": "cyber_singularity", "branch": "outlaw", "tier": 5, "req": "proxy_swarm", "active": true, "mp": 26,
-		"name_en": "Cyber Singularity", "name_id": "Singularitas Siber",
-		"desc_en": "Active (26 MP): Massive piercing dark nuke + Stun 1t + Vulnerable 2t. Passive: -35% Boss DMG on Darknet & +35% Darknet pay.",
-		"desc_id": "Aktif (26 MP): Nuke gelap tembus masif + Stun 1t + Rentan 2t. Pasif: -35% DMG Boss Darknet & +35% cuan Darknet."
-	},
-}
-
-const LANGUAGE_COMBAT_SKILLS: Dictionary = {
-	"sql": {"name": "ROLLBACK;", "mp": 10, "base_dmg": 20, "kind": "cleanse_heal", "desc_en": "Steady hit + cleanse debuffs & +10 HP", "desc_id": "Hit stabil + hapus debuff & +10 HP"},
-	"go": {"name": "go func() Barrage", "mp": 12, "base_dmg": 10, "hits": 3, "kind": "multihit", "desc_en": "3 rapid goroutine hits (shreds shields)", "desc_id": "3 serangan goroutine cepat (hancurkan shield)"},
-	"gdscript": {"name": "Tween Burst", "mp": 8, "base_dmg": 22, "kind": "mp_refund", "desc_en": "Smooth burst + restores +14 MP", "desc_id": "Ledakan halus + pulihkan +14 MP"},
-	"python": {"name": "import hotfix", "mp": 13, "base_dmg": 26, "kind": "high_crit", "desc_en": "50% crit chance for 1.8x DMG", "desc_id": "50% peluang crit 1.8x DMG"},
-	"typescript": {"name": "Strict Typecheck", "mp": 14, "base_dmg": 24, "kind": "break_vuln", "desc_en": "Shatters shield + Vulnerable (+35% DMG, 2t)", "desc_id": "Pecahkan shield + Rentan (+35% DMG, 2t)"},
-	"kotlin": {"name": "Coroutine Rush", "mp": 15, "base_dmg": 30, "kind": "haste", "desc_en": "Heavy strike + Haste (+40% next attack)", "desc_id": "Serangan berat + Haste (+40% serangan berikutnya)"},
-	"swift": {"name": "Memory Guard", "mp": 14, "base_dmg": 24, "kind": "shield_self", "desc_en": "Hit + Barrier blocking next boss attack", "desc_id": "Serang + Barrier tahan serangan boss berikutnya"},
-	"rust": {"name": "Borrow Checker", "mp": 18, "base_dmg": 40, "kind": "pierce_nuke", "desc_en": "Massive armor-piercing nuke + Counter", "desc_id": "Nuke tembus armor besar + Counter"},
-}
-
 const MAX_BOSS_LOSS_STREAK := 3 # Losing 3 boss battles in a row on a project cancels it
 const SECONDS_PER_5_MINS := 1.0 # 1 real second = 5 in-game minutes
 const MOM_QUEST_DEADLINE_DAY := 4
@@ -226,26 +107,16 @@ const VIP_BOUNTY_DEADLINE_DAY := 6
 const LANDLORD_RENT_DISCOUNT := 200
 const LANDLORD_DEAL_DEADLINE_DAY := 7
 const MAX_CPU_RAM_LEVEL := 3
-const PROGRAMMING_COURSES: Array[Dictionary] = [
-	# Tier 1 — Starter Stack (open from Day 1; cheapest auto-learned by default)
-	{"id": "sql", "tier": 1, "name": "SQL", "short": "SQL", "ext": ".sql", "gig_type": "database", "accent": "#50FA7B", "tag_en": "Database & Pipelines", "tag_id": "Database & Pipeline", "base_cash": 45, "energy_cost": 10.0, "time_cost": 40},
-	{"id": "gdscript", "tier": 1, "name": "GDScript", "short": "GDScript", "ext": ".gd", "gig_type": "gamedev", "accent": "#7CD8FF", "tag_en": "Indie Game Dev", "tag_id": "Indie Game Dev", "base_cash": 68, "energy_cost": 12.0, "time_cost": 45},
-	{"id": "go", "tier": 1, "name": "Go", "short": "Go", "ext": ".go", "gig_type": "backend", "accent": "#00ADD8", "tag_en": "Backend & REST APIs", "tag_id": "Backend & REST API", "base_cash": 115, "energy_cost": 12.0, "time_cost": 45},
-	# Tier 2 — Pro Stack (requires 2 Tier 1 courses learned)
-	{"id": "python", "tier": 2, "name": "Python", "short": "Python", "ext": ".py", "gig_type": "data", "accent": "#FFD43B", "tag_en": "Data & Automation", "tag_id": "Data & Otomasi", "base_cash": 175, "energy_cost": 13.0, "time_cost": 50},
-	{"id": "typescript", "tier": 2, "name": "TypeScript / React", "short": "TS/React", "ext": ".tsx", "gig_type": "frontend", "accent": "#61DAFB", "tag_en": "Frontend & Web UI", "tag_id": "Frontend & Web UI", "base_cash": 240, "energy_cost": 14.0, "time_cost": 55},
-	{"id": "kotlin", "tier": 2, "name": "Kotlin", "short": "Kotlin", "ext": ".kt", "gig_type": "mobile", "accent": "#C59BFF", "tag_en": "Android Mobile Apps", "tag_id": "Aplikasi Android", "base_cash": 335, "energy_cost": 15.0, "time_cost": 60},
-	# Tier 3 — Elite Stack (requires 2 Tier 2 courses learned)
-	{"id": "swift", "tier": 3, "name": "Swift", "short": "Swift", "ext": ".swift", "gig_type": "ios", "accent": "#FF85B8", "tag_en": "iOS & Native Widgets", "tag_id": "iOS & Widget Native", "base_cash": 470, "energy_cost": 16.0, "time_cost": 65},
-	{"id": "rust", "tier": 3, "name": "Rust", "short": "Rust", "ext": ".rs", "gig_type": "systems", "accent": "#FF7940", "tag_en": "Systems & Performance", "tag_id": "Sistem & Performa", "base_cash": 640, "energy_cost": 18.0, "time_cost": 75},
-]
-const CONFIDANT_IDS := ["mom", "raka", "girlfriend", "client", "hacker"]
-const BASE_CONFIDANT_IDS := ["mom", "raka", "girlfriend", "client"]
+
+# Confidant constants (kept for backward compatibility with other scripts)
 const CONFIDANT_MAX_RANK := 5
-const CONFIDANT_RANK_THRESHOLDS := [0, 100, 200, 300, 400] # Rank 1..5 (400+ = MAX)
+const CONFIDANT_RANK_THRESHOLDS := [0, 100, 200, 300, 400]
 const CONFIDANT_MAX_XP := 450
 const HANGOUT_TIME_COST := 60
 const HANGOUT_ENERGY_COST := 8.0
+
+# Rhythm game constants (kept for backward compatibility)
+const RHYTHM_SPEED_STEPS: Array[float] = [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
 
 # --- CALENDAR & FLOW STATE ---
 var current_week: int = 1
@@ -278,7 +149,6 @@ var hacker_bond: int = 55
 var hacker_unlocked: bool = false
 
 # --- SOCIAL LINK CONFIDANTS & HANGOUT STATE ---
-const RHYTHM_SPEED_STEPS: Array[float] = [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
 var rhythm_scroll_speed: float = 1.0
 var confidant_xp: Dictionary = {"mom": 0, "raka": 0, "girlfriend": 0, "client": 0, "hacker": 0}
 var confidant_encountered: Dictionary = {"mom": false, "raka": false, "girlfriend": false, "client": false, "hacker": false}
@@ -313,18 +183,6 @@ var _last_odd_job_pair: String = ""
 var _last_partner_reply_id: String = ""
 var _used_pings_this_gig: Array[String] = []
 
-const DARK_GIG_BOARDS := ["gig_dark_board", "gig_dark_fuzzer", "gig_dark_scraper"]
-const GIG_TYPE_PINGS := {
-	"backend": ["ping_backend_ratelimit", "ping_backend_webhook"],
-	"frontend": ["ping_frontend_darkmode", "ping_frontend_mobile"],
-	"data": ["ping_data_csv", "ping_data_anomaly"],
-	"database": ["ping_db_index", "ping_db_audit"],
-	"systems": ["ping_sys_batch", "ping_sys_memory"],
-	"gamedev": ["ping_game_lighting", "ping_game_emotes"],
-	"mobile": ["ping_mobile_push", "ping_mobile_offline"],
-	"ios": ["ping_ios_darkmode", "ping_ios_sync"],
-	"darknet": ["ping_dark_obfuscate"]
-}
 var story_flags: Dictionary = {}
 var mom_quest_status: String = "none" # none, active, completed, failed
 var partner_cat_quest_status: String = "none" # none, active, completed, failed
@@ -379,12 +237,41 @@ func _process(delta: float) -> void:
 
 
 func _ready() -> void:
+	DARK_GIG_CONTRACTS = _load_contracts(DARK_GIG_CONTRACTS_PATH)
+	NORMAL_GIG_CONTRACTS = _load_contracts(NORMAL_GIG_CONTRACTS_PATH)
+	SKILL_TREE = _load_contracts(SKILL_TREE_PATH)
+	LANGUAGE_COMBAT_SKILLS = _load_contracts(LANGUAGE_COMBAT_SKILLS_PATH)
+	PROGRAMMING_COURSES = _load_contracts(PROGRAMMING_COURSES_PATH)
+	GIG_TYPE_PINGS = _load_contracts(GIG_TYPE_PINGS_PATH)
+	CONFIDANTS_DATA = _load_contracts(CONFIDANTS_PATH)
+	DARK_GIG_BOARDS = _load_contracts(DARK_GIG_BOARDS_PATH)
+	GAME_BALANCING = _load_contracts(GAME_BALANCING_PATH)
 	_ensure_default_learned_language()
 	_init_language_mastery_map()
 
+func _load_contracts(path: String) -> Variant:
+	if not FileAccess.file_exists(path):
+		push_error("Contracts JSON not found at: " + path)
+		return null
+
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("Failed to open contracts JSON. Error code: %s" % FileAccess.get_open_error())
+		return null
+
+	var raw_text := file.get_as_text()
+	file.close()
+
+	var parsed: Variant = JSON.parse_string(raw_text)
+	if parsed is Dictionary or parsed is Array:
+		return parsed
+
+	push_error("Invalid JSON structure in contracts file: " + path)
+	return null
+
 
 func _init_language_mastery_map() -> void:
-	for c in PROGRAMMING_COURSES:
+	for c in PROGRAMMING_COURSES.values():
 		var cid: String = c["id"]
 		if not language_mastery_xp.has(cid):
 			language_mastery_xp[cid] = 0
@@ -426,9 +313,17 @@ func reset_game() -> void:
 	hacker_bond = 55
 	hacker_unlocked = false
 
-	confidant_xp = {"mom": 0, "raka": 0, "girlfriend": 0, "client": 0, "hacker": 0}
-	confidant_encountered = {"mom": false, "raka": false, "girlfriend": false, "client": false, "hacker": false}
-	confidant_maxed_seen = {"mom": false, "raka": false, "girlfriend": false, "client": false, "hacker": false}
+	var confidant_ids: Array = ["mom", "raka", "girlfriend", "client", "hacker"]
+	var xp_dict: Dictionary = {}
+	var enc_dict: Dictionary = {}
+	var maxed_dict: Dictionary = {}
+	for cid in confidant_ids:
+		xp_dict[cid] = 0
+		enc_dict[cid] = false
+		maxed_dict[cid] = false
+	confidant_xp = xp_dict
+	confidant_encountered = enc_dict
+	confidant_maxed_seen = maxed_dict
 	hangout_used_today = false
 	pending_hangout_confidant = ""
 	pending_arcana_event.clear()
@@ -896,7 +791,7 @@ func get_next_cpu_ram_cost() -> int:
 
 func get_sorted_programming_courses() -> Array[Dictionary]:
 	var sorted: Array[Dictionary] = []
-	for c in PROGRAMMING_COURSES:
+	for c in PROGRAMMING_COURSES.values():
 		sorted.append(c)
 	sorted.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		var ta := int(a.get("tier", 1))
@@ -910,7 +805,7 @@ func get_sorted_programming_courses() -> Array[Dictionary]:
 
 func get_learned_count_in_tier(tier: int) -> int:
 	var count := 0
-	for c in PROGRAMMING_COURSES:
+	for c in PROGRAMMING_COURSES.values():
 		if int(c.get("tier", 1)) == tier and is_language_learned(str(c["id"])):
 			count += 1
 	return count
@@ -968,10 +863,7 @@ func get_course_gig_payout_range(course_id: String) -> Vector2i:
 
 
 func get_programming_course(course_id: String) -> Dictionary:
-	for c in PROGRAMMING_COURSES:
-		if c["id"] == course_id:
-			return c
-	return {}
+	return PROGRAMMING_COURSES.get(course_id, {})
 
 
 func get_course_cost(course_id: String) -> int:
@@ -1173,60 +1065,29 @@ func get_confidant_battle_assist(cid: String, rank_override: int = -1) -> Dictio
 	var rank: int = rank_override if rank_override > 0 else get_confidant_rank(cid)
 	var scale := 1.0 + float(rank - 1) * 0.15
 	var is_id := StoryData.current_lang == "id"
-	match cid:
-		"mom":
-			var heal := int(round(22.0 * scale))
-			return {
-				"name": "Emak" if is_id else "Mom",
-				"title": "Bekal Hangat" if is_id else "Warm Bento",
-				"desc": ("Pulihkan +%d HP & hapus Lelah" if is_id else "Restore +%d HP & cleanse Fatigue") % heal,
-				"color": Color("#FFD180"),
-				"power": heal,
-				"scales": true,
-			}
-		"raka":
-			var mp_gain := int(round(20.0 * scale))
-			return {
-				"name": "Raka",
-				"title": "Playlist Hype" if is_id else "Hype Playlist",
-				"desc": ("Pulihkan +%d MP & +30% ATK (2 giliran)" if is_id else "Restore +%d MP & +30% ATK for 2 turns") % mp_gain,
-				"color": Color("#7CD8FF"),
-				"power": mp_gain,
-				"scales": true,
-			}
-		"girlfriend":
-			var mp_gain := int(round(16.0 * scale))
-			return {
-				"name": "Ayang" if is_id else "Partner",
-				"title": "Pelindung Hati" if is_id else "Heart Barrier",
-				"desc": ("Blokir total serangan Boss berikutnya & +%d MP" if is_id else "Block next Boss hit completely & restore +%d MP") % mp_gain,
-				"color": Color("#FF85B8"),
-				"power": mp_gain,
-				"scales": true,
-			}
-		"client":
-			return {
-				"name": "Pak Hendra" if is_id else "Client",
-				"title": "Perpanjang Deadline" if is_id else "Deadline Freeze",
-				"desc": "STUN Boss 1 giliran & kurangi 1 Shield" if is_id else "STUN Boss for 1 turn & strip 1 Shield",
-				"color": Color("#66E6B8"),
-				"power": 1,
-				"scales": false,
-			}
-		_:
-			var dmg := int(round(36.0 * scale))
-			return {
-				"name": "NekoPhantom",
-				"title": "Shadow Overclock",
-				"desc": ("Serang %d DMG tembus Shield (-2 Shield)" if is_id else "Deal %d Pierce DMG ignoring Shield (-2 Shields)") % dmg,
-				"color": Color("#FF4D6D"),
-				"power": dmg,
-				"scales": true,
-			}
+	
+	var assist_data: Dictionary = CONFIDANTS_DATA.get("battle_assists", {}).get(cid, CONFIDANTS_DATA.get("battle_assists", {}).get("hacker", {}))
+	
+	var base_power: float = float(assist_data.get("base_power", 36))
+	var power := int(round(base_power * scale)) if assist_data.get("scales", true) else int(assist_data.get("base_power", 1))
+	
+	var name: String = assist_data.get("name_id" if is_id else "name_en", "NekoPhantom")
+	var title: String = assist_data.get("title_id" if is_id else "title_en", "Shadow Overclock")
+	var desc: String = assist_data.get("desc_id" if is_id else "desc_en", "Deal %d Pierce DMG ignoring Shield (-2 Shields)" % power)
+	var color_hex: String = "#FF4D6D"
+	
+	return {
+		"name": name,
+		"title": title,
+		"desc": desc,
+		"color": Color(color_hex),
+		"power": power,
+		"scales": assist_data.get("scales", true),
+	}
 
 
 func get_language_for_gig_type(gtype: String) -> String:
-	for c in PROGRAMMING_COURSES:
+	for c in PROGRAMMING_COURSES.values():
 		if c.get("gig_type", "") == gtype:
 			return str(c["id"])
 	return get_default_learned_language()
@@ -2380,18 +2241,19 @@ func record_hangout_result(confidant_id: String, accuracy: float, score: int, ma
 		grant_dev_xp(30)
 	elif eval["grade"] in ["B", "C"]:
 		grant_dev_xp(15)
-	var new_rank := get_confidant_rank(confidant_id)
-
-	var bond_delta := int(eval["bond_delta"])
-	var sanity_delta := float(eval["sanity_delta"])
-	add_confidant_bond(confidant_id, bond_delta)
-	sanity = clampf(sanity + sanity_delta, 0.0, 100.0)
 	energy = clampf(energy - HANGOUT_ENERGY_COST, 0.0, 100.0)
 
 	hangout_used_today = true
 	confidant_encountered[confidant_id] = true
 
+	var new_rank := get_confidant_rank(confidant_id)
 	var newly_maxed := (new_rank >= CONFIDANT_MAX_RANK and not bool(confidant_maxed_seen.get(confidant_id, false)))
+
+	var bond_delta := int(eval["bond_delta"])
+	var sanity_delta := float(eval["sanity_delta"])
+	add_confidant_bond(confidant_id, bond_delta)
+	sanity = clampf(sanity + sanity_delta, 0.0, 100.0)
+
 	var outcome := {
 		"confidant_id": confidant_id,
 		"grade": eval["grade"],

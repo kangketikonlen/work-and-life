@@ -1,0 +1,37 @@
+{
+  "backend": [
+    "ping_backend_ratelimit",
+    "ping_backend_webhook"
+  ],
+  "frontend": [
+    "ping_frontend_darkmode",
+    "ping_frontend_mobile"
+  ],
+  "data": [
+    "ping_data_csv",
+    "ping_data_anomaly"
+  ],
+  "database": [
+    "ping_db_index",
+    "ping_db_audit"
+  ],
+  "systems": [
+    "ping_sys_batch",
+    "ping_sys_memory"
+  ],
+  "gamedev": [
+    "ping_game_lighting",
+    "ping_game_emotes"
+  ],
+  "mobile": [
+    "ping_mobile_push",
+    "ping_mobile_offline"
+  ],
+  "ios": [
+    "ping_ios_darkmode",
+    "ping_ios_sync"
+  ],
+  "darknet": [
+    "ping_dark_obfuscate"
+  ]
+}

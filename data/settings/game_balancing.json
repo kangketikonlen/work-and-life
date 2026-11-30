@@ -1,0 +1,56 @@
+{
+  "multipliers": {
+    "gig_cash": 0.10,
+    "sidequest_cost": 1.0,
+    "upgrade_cost": 1.0,
+    "shop_cost": 1.0,
+    "learn_cost": 1.0,
+    "odd_job_cash": 1.0,
+    "time_tick": 0.75
+  },
+  "base_prices": {
+    "starting_cash": 250,
+    "initial_gig_payout": 450,
+    "odd_job_payout": 95,
+    "mom_quest_amount": 150,
+    "partner_cat_amount": 150,
+    "landlord_deal_cost": 150,
+    "cpu_ram_costs": [120, 180, 240],
+    "netplik_daily_cost": 20,
+    "gotek_daily_cost": 15,
+    "ai_sub_daily_cost": 45,
+    "coffee_cost": 10,
+    "meal_cost": 25,
+    "gotek_meal_cost": 20,
+    "laundry_cost": 20
+  },
+  "gameplay": {
+    "max_days": 7,
+    "rent_due": 800,
+    "weekly_rent_step": 300,
+    "max_language_mastery": 5,
+    "language_mastery_thresholds": [0, 100, 250, 450, 700],
+    "max_skill_tier": 5,
+    "course_tier_req_count": 2,
+    "shop_cooldown_mins": 120,
+    "eat_cooldown_mins": 120,
+    "coffee_cooldown_mins": 90,
+    "laundry_cooldown_mins": 180,
+    "text_partner_cooldown_mins": 90,
+    "max_dark_gigs_per_day": 1,
+    "max_odd_jobs_per_day": 2,
+    "max_boss_loss_streak": 3,
+    "seconds_per_5_mins": 1.0,
+    "mom_quest_deadline_day": 4,
+    "partner_cat_deadline_day": 4,
+    "vip_bounty_target": 2,
+    "vip_bounty_reward": 500,
+    "vip_bounty_deadline_day": 6,
+    "landlord_rent_discount": 200,
+    "landlord_deal_deadline_day": 7,
+    "max_cpu_ram_level": 3
+  },
+  "rhythm": {
+    "speed_steps": [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "confidant_ids": ["mom", "raka", "girlfriend", "client", "hacker"],
+  "base_confidant_ids": ["mom", "raka", "girlfriend", "client"],
+  "max_rank": 5,
+  "rank_thresholds": [0, 100, 200, 300, 400],
+  "max_xp": 450,
+  "hangout_time_cost": 60,
+  "hangout_energy_cost": 8.0,
+  "battle_assists": {
+    "mom": {
+      "name_en": "Mom",
+      "name_id": "Emak",
+      "title_en": "Warm Bento",
+      "title_id": "Bekal Hangat",
+      "desc_en": "Restore +22 HP & cleanse Fatigue",
+      "desc_id": "Pulihkan +22 HP & hapus Lelah",
+      "base_power": 22,
+      "scales": true
+    },
+    "raka": {
+      "name_en": "Raka",
+      "name_id": "Raka",
+      "title_en": "Hype Playlist",
+      "title_id": "Playlist Hype",
+      "desc_en": "Restore +20 MP & +30% ATK for 2 turns",
+      "desc_id": "Pulihkan +20 MP & +30% ATK (2 giliran)",
+      "base_power": 20,
+      "scales": true
+    },
+    "girlfriend": {
+      "name_en": "Partner",
+      "name_id": "Ayang",
+      "title_en": "Heart Barrier",
+      "title_id": "Pelindung Hati",
+      "desc_en": "Block next Boss hit completely & restore +16 MP",
+      "desc_id": "Blokir total serangan Boss berikutnya & +16 MP",
+      "base_power": 16,
+      "scales": true
+    },
+    "client": {
+      "name_en": "Client",
+      "name_id": "Pak Hendra",
+      "title_en": "Deadline Freeze",
+      "title_id": "Perpanjang Deadline",
+      "desc_en": "STUN Boss for 1 turn & strip 1 Shield",
+      "desc_id": "STUN Boss 1 giliran & kurangi 1 Shield",
+      "base_power": 1,
+      "scales": false
+    },
+    "hacker": {
+      "name_en": "NekoPhantom",
+      "name_id": "NekoPhantom",
+      "title_en": "Shadow Overclock",
+      "title_id": "Shadow Overclock",
+      "desc_en": "Deal 36 Pierce DMG ignoring Shield (-2 Shields)",
+      "desc_id": "Serang 36 DMG tembus Shield (-2 Shield)",
+      "base_power": 36,
+      "scales": true
+    }
+  }
+}

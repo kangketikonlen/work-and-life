@@ -1,0 +1,35 @@
+{
+  "start_dark_gig": {
+    "lang": "python",
+    "variant": "dark",
+    "payout": 750,
+    "scope": 1.0,
+    "mono": "search_gig_dark",
+    "tag_en": "Auto-Bot",
+    "tag_id": "Bot Otomatis",
+    "file": "gacha_scalper_bot.py",
+    "types": ["automation", "dark"]
+  },
+  "start_dark_fuzzer": {
+    "lang": "c",
+    "variant": "dark",
+    "payout": 820,
+    "scope": 1.2,
+    "mono": "search_gig_dark",
+    "tag_en": "Firewall Probe",
+    "tag_id": "Uji Celah Firewall",
+    "file": "vault_fuzzer_sim.c",
+    "types": ["security", "dark"]
+  },
+  "start_dark_scraper": {
+    "lang": "ruby",
+    "variant": "dark",
+    "payout": 690,
+    "scope": 1.0,
+    "mono": "search_gig_dark",
+    "tag_en": "Stealth Scraper",
+    "tag_id": "Scraper Diam-Diam",
+    "file": "phantom_scraper.rb",
+    "types": ["scraping", "dark"]
+  }
+}

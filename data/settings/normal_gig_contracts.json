@@ -1,0 +1,179 @@
+{
+  "start_sql_standard": {
+    "lang": "sql",
+    "variant": "standard",
+    "payout": 290,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "DB / Pipeline Cleanup",
+    "tag_id": "Beresin DB / Pipeline",
+    "types": ["database"],
+    "trust": 4
+  },
+  "start_sql_rush": {
+    "lang": "sql",
+    "variant": "rush",
+    "payout": 350,
+    "scope": 1.25,
+    "mono": "search_gig_rush",
+    "tag_en": "Urgent Query Migration",
+    "tag_id": "Migrasi Query Kilat",
+    "types": ["database"],
+    "sanity": -6.0
+  },
+  "start_go_standard": {
+    "lang": "go",
+    "variant": "standard",
+    "payout": 340,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "Backend API Feature",
+    "tag_id": "Fitur API Backend",
+    "types": ["backend"],
+    "trust": 5
+  },
+  "start_go_rush": {
+    "lang": "go",
+    "variant": "rush",
+    "payout": 420,
+    "scope": 1.3,
+    "mono": "search_gig_rush",
+    "tag_en": "Flash-Sale API Sprint",
+    "tag_id": "Sprint API Flash Sale",
+    "types": ["backend"],
+    "sanity": -8.0
+  },
+  "start_gdscript_standard": {
+    "lang": "gdscript",
+    "variant": "standard",
+    "payout": 350,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "Cozy Indie Game Task",
+    "tag_id": "Proyek Game Indie Santai",
+    "types": ["gamedev"],
+    "sanity": 8.0
+  },
+  "start_gdscript_rush": {
+    "lang": "gdscript",
+    "variant": "rush",
+    "payout": 430,
+    "scope": 1.25,
+    "mono": "search_gig_rush",
+    "tag_en": "Game Jam Prototype",
+    "tag_id": "Prototipe Game Jam",
+    "types": ["gamedev"],
+    "sanity": -6.0
+  },
+  "start_python_standard": {
+    "lang": "python",
+    "variant": "standard",
+    "payout": 380,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "Analytics Worker",
+    "tag_id": "Worker Analitik Data",
+    "types": ["data"],
+    "trust": 4
+  },
+  "start_python_rush": {
+    "lang": "python",
+    "variant": "rush",
+    "payout": 460,
+    "scope": 1.3,
+    "mono": "search_gig_rush",
+    "tag_en": "ETL Pipeline Crunch",
+    "tag_id": "Kejar Tayang Pipeline ETL",
+    "types": ["data"],
+    "sanity": -8.0
+  },
+  "start_typescript_standard": {
+    "lang": "typescript",
+    "variant": "standard",
+    "payout": 410,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "Web Storefront UI",
+    "tag_id": "UI Web Toko Online",
+    "types": ["frontend"],
+    "trust": 4
+  },
+  "start_typescript_rush": {
+    "lang": "typescript",
+    "variant": "rush",
+    "payout": 500,
+    "scope": 1.25,
+    "mono": "search_gig_rush",
+    "tag_en": "Startup App MVP",
+    "tag_id": "Sprint MVP App/UI",
+    "types": ["frontend"],
+    "sanity": -8.0
+  },
+  "start_kotlin_standard": {
+    "lang": "kotlin",
+    "variant": "standard",
+    "payout": 450,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "Android App Module",
+    "tag_id": "Modul Aplikasi Android",
+    "types": ["mobile"],
+    "trust": 5
+  },
+  "start_kotlin_rush": {
+    "lang": "kotlin",
+    "variant": "rush",
+    "payout": 540,
+    "scope": 1.3,
+    "mono": "search_gig_rush",
+    "tag_en": "Courier Tracker Release",
+    "tag_id": "Rilis Kilat Tracker Kurir",
+    "types": ["mobile"],
+    "energy": -10.0
+  },
+  "start_swift_standard": {
+    "lang": "swift",
+    "variant": "standard",
+    "payout": 480,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "iOS Widget Retainer",
+    "tag_id": "Retainer Widget iOS",
+    "types": ["ios"],
+    "trust": 6
+  },
+  "start_swift_rush": {
+    "lang": "swift",
+    "variant": "rush",
+    "payout": 575,
+    "scope": 1.3,
+    "mono": "search_gig_rush",
+    "tag_en": "App Store Hotfix Sprint",
+    "tag_id": "Hotfix Kilat App Store",
+    "types": ["ios"],
+    "sanity": -10.0
+  },
+  "start_rust_standard": {
+    "lang": "rust",
+    "variant": "standard",
+    "payout": 540,
+    "scope": 1.0,
+    "mono": "search_gig_standard",
+    "tag_en": "High-Perf Engine Module",
+    "tag_id": "Modul Engine Performa Tinggi",
+    "types": ["systems"],
+    "trust": 6
+  },
+  "start_rust_rush": {
+    "lang": "rust",
+    "variant": "rush",
+    "payout": 620,
+    "scope": 1.35,
+    "mono": "search_gig_rush",
+    "tag_en": "Emergency Systems Patch",
+    "tag_id": "Tambal Darurat Sistem",
+    "types": ["systems"],
+    "energy": -10.0,
+    "sanity": -6.0
+  }
+}
