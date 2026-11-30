@@ -6,7 +6,7 @@ Every ending and game over transitions into its own dedicated illustrated scene 
 Evaluated in priority order inside `GameState._evaluate_ending()` using `effective_rent = $800` (or `$600` if Ibu Kos's Day 6 deal was completed):
 
 1. **`ENDING_CYBER_OUTLAW`** *(Secret Ending)*
-   - **Condition:** Rent paid **AND** `dark_gigs_completed >= 2`.
+   - **Condition:** Rent paid **AND** max bonding with NekoPhantom / Cybercat (`Rank 5 MAX` & `100 Bond`) **AND** `dark_gigs_completed >= 2`.
    - **Outcome:** Crypto wallet overflows, rent is paid three times over, and MC slips deeper into the underground ShadowBoard network.
 2. **`ENDING_BALANCED_PRO`** *(True Ending)*
    - **Condition:** Rent paid **AND** `client_trust >= 70` **AND** `partner_bond >= 70` **AND** `sanity >= 50`.

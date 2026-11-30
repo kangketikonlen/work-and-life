@@ -113,7 +113,7 @@
       }
     ],
     "text": "You showed up for people over cash. Rent came up short—time to regroup.\n\nYour bank account took a beating, yet the warmth of someone who genuinely has your back makes starting over feel a whole lot lighter.",
-    "tip": "Tip: Try picking up a second gig via Search New Gig to clear $800 rent while keeping your bond strong."
+    "tip": "Tip: Try picking up a second gig via Search New Gig to clear {$rent} rent while keeping your bond strong."
   },
   {
     "id": "ENDING_CHAOTIC_SURVIVOR",
@@ -160,7 +160,7 @@
         "color": "#ff4d6d",
         "lines": [
           "[Anon Broker]: Impressive week, ghost. Two clean underground drops and zero trace.",
-          "Forget $450 invoice apps. Stick with ShadowBoard and you'll never worry about rent again."
+          "Forget {$initial_gig} invoice apps. Stick with ShadowBoard and you'll never worry about rent again."
         ]
       },
       {
@@ -190,7 +190,7 @@
         "mood": "Monday Morning",
         "color": "#ff5555",
         "lines": [
-          "Sunday midnight passed and the $800 still isn't in my account. I need the keys back today."
+          "Sunday midnight passed and the {$rent} still isn't in my account. I need the keys back today."
         ]
       },
       {
@@ -204,6 +204,6 @@
       }
     ],
     "text": "Rent went unpaid and the week unraveled. Tighten up scope and time management next run.\n\nSitting on your suitcase under twilight clouds, you review every missed gig and wasted hour—determined to bounce back smarter.",
-    "tip": "Tip: Use Search New Gig after finishing a build and upgrade CPU & RAM to earn $800 before Day 7 ends."
+    "tip": "Tip: Use Search New Gig after finishing a build and upgrade CPU & RAM to earn {$rent} before Day 7 ends."
   }
 ]

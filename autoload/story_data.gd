@@ -10,6 +10,7 @@ var current_lang: String = "id" # Default: Bahasa Indonesia
 var _cache: Dictionary = {"en": {}, "id": {}}
 var _initialized: bool = false
 var _usd_regex: RegEx = null
+var _token_regex: RegEx = null
 
 const IDR_RATE := 10000 # $1 = Rp10k -> $25 = Rp250k, $250 = Rp2.5m, $800 = Rp8m, $2000 = Rp20m
 
@@ -24,7 +25,10 @@ const STORY_FILES := [
 	"story_partner_replies",
 	"story_endings",
 	"story_game_overs",
-	"story_ui_labels"
+	"story_ui_labels",
+	"story_hangouts",
+	"story_bosses",
+	"story_odd_jobs"
 ]
 
 
@@ -55,7 +59,7 @@ func _load_category(lang: String, path: String, category: String) -> void:
 		if parse_err != OK:
 			push_error("StoryData: Failed to parse %s (line %d): %s" % [path, json.get_error_line(), json.get_error_message()])
 		else:
-			var parsed = json.data
+			var parsed = _resolve_money_tokens(json.data, GameState.get_money_tokens())
 			if lang == "id":
 				parsed = _convert_data_usd_to_idr(parsed)
 			_cache[lang][category] = parsed
@@ -67,6 +71,61 @@ func _ensure_usd_regex() -> void:
 	if _usd_regex == null:
 		_usd_regex = RegEx.new()
 		_usd_regex.compile("\\$(\\d{1,3}(?:[.,]\\d{3})+|\\d+)")
+
+
+func _ensure_token_regex() -> void:
+	if _token_regex == null:
+		_token_regex = RegEx.new()
+		_token_regex.compile("\\{\\$([a-zA-Z0-9_:]+)\\}")
+
+
+func _resolve_money_tokens_in_str(text: String, tokens: Dictionary, gig_bonus: int = -1, format_localized: bool = false) -> String:
+	if not text.contains("{$"):
+		return text
+	_ensure_token_regex()
+	var matches := _token_regex.search_all(text)
+	if matches.is_empty():
+		return text
+	var result := ""
+	var last_end := 0
+	for m in matches:
+		result += text.substr(last_end, m.get_start() - last_end)
+		var key: String = m.get_string(1)
+		var resolved_val := -1
+		var found := false
+		if key == "gig_bonus" and gig_bonus >= 0:
+			resolved_val = gig_bonus
+			found = true
+		elif tokens.has(key):
+			resolved_val = int(tokens[key])
+			found = true
+		if found:
+			result += format_money(resolved_val) if format_localized else ("$%d" % resolved_val)
+		else:
+			# Leave unknown/runtime-only tokens intact for later resolution
+			result += m.get_string(0)
+		last_end = m.get_end()
+	result += text.substr(last_end)
+	return result
+
+
+func _resolve_money_tokens(val, tokens: Dictionary, gig_bonus: int = -1):
+	if val is String:
+		return _resolve_money_tokens_in_str(val, tokens, gig_bonus, false)
+	elif val is Array:
+		var out: Array = []
+		for item in val:
+			out.append(_resolve_money_tokens(item, tokens, gig_bonus))
+		return out
+	elif val is Dictionary:
+		var entry_bonus := gig_bonus
+		if val.has("accept_gig_payout"):
+			entry_bonus = GameState.get_scaled_gig_payout(int(val["accept_gig_payout"]))
+		var out: Dictionary = {}
+		for k in val.keys():
+			out[k] = _resolve_money_tokens(val[k], tokens, entry_bonus)
+		return out
+	return val
 
 
 func format_idr_compact(idr: int) -> String:
@@ -229,10 +288,18 @@ func get_random_monologue(action_id: String, avoid_key: String = "") -> Dictiona
 			candidates.append({"lines": lines_arr, "key": key})
 
 	var chosen: Dictionary = candidates[randi() % candidates.size()]
+	var runtime_tokens := {
+		"active_gig_payout": GameState.get_scaled_gig_payout(GameState.active_gig_payout),
+		"current_meal_cost": GameState.get_meal_cost(),
+	}
+	var resolved_lines: Array = []
+	for line in chosen["lines"]:
+		resolved_lines.append(_resolve_money_tokens_in_str(str(line), runtime_tokens, -1, true))
+	var resolved_mood := _resolve_money_tokens_in_str(mood, runtime_tokens, -1, true)
 	return {
 		"speaker": speaker,
-		"mood": mood,
+		"mood": resolved_mood,
 		"color": color,
-		"lines": chosen["lines"],
+		"lines": resolved_lines,
 		"key": chosen["key"]
 	}

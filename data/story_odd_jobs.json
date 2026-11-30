@@ -1,0 +1,90 @@
+[
+  {
+    "id": "odd_sneaker_queue",
+    "title": "Rainy 5AM Sneaker Queue Stand-In",
+    "sender": "Reseller Randy",
+    "payout_mult": 0.90,
+    "hygiene_cost": 22,
+    "hunger_cost": 18,
+    "energy_cost": 3,
+    "time_cost": 45,
+    "result_msg": "Stood in a muddy puddle holding Randy's spot for ugly neon sneakers. Socks soaked, stomach growling—paid +$%d!"
+  },
+  {
+    "id": "odd_muddy_dogs",
+    "title": "Walk 7 Hyperactive Pugs in Mud",
+    "sender": "Auntie Bella (Pet Sit)",
+    "payout_mult": 1.00,
+    "hygiene_cost": 28,
+    "hunger_cost": 16,
+    "energy_cost": 4,
+    "time_cost": 50,
+    "result_msg": "Seven soggy pugs dragged you face-first through a park puddle. You smell like wet dog, but pocketed +$%d!"
+  },
+  {
+    "id": "odd_karaoke_cables",
+    "title": "Untangle 400 Sticky Karaoke Cables",
+    "sender": "KTV Boss Anton",
+    "payout_mult": 1.05,
+    "hygiene_cost": 25,
+    "hunger_cost": 18,
+    "energy_cost": 3,
+    "time_cost": 50,
+    "result_msg": "Crawled under sticky soda-soaked karaoke booths untangling a rat king of mic cords. Gross, zero XP, +$%d!"
+  },
+  {
+    "id": "odd_boba_mascot",
+    "title": "Giant Boba Cup Mall Mascot",
+    "sender": "BobaBoom Promo",
+    "payout_mult": 1.10,
+    "hygiene_cost": 26,
+    "hunger_cost": 20,
+    "energy_cost": 4,
+    "time_cost": 60,
+    "result_msg": "Danced for an hour inside a 42°C foam boba suit while kids punched your tapioca pearls. Sweated buckets for +$%d!"
+  },
+  {
+    "id": "odd_warteg_dishes",
+    "title": "Midnight Warteg Dishwashing Sprint",
+    "sender": "Warteg Mbak Yuni",
+    "payout_mult": 1.15,
+    "hygiene_cost": 24,
+    "hunger_cost": 24,
+    "energy_cost": 5,
+    "time_cost": 65,
+    "result_msg": "Scrubbed 200 greasy sambal plates while smelling fried chicken you weren't allowed to eat. Starving, soapy, +$%d!"
+  },
+  {
+    "id": "odd_cat_cafe_litter",
+    "title": "Mega Cat Café Litter Duty",
+    "sender": "MeowLounge Manager",
+    "payout_mult": 1.20,
+    "hygiene_cost": 32,
+    "hunger_cost": 16,
+    "energy_cost": 4,
+    "time_cost": 55,
+    "result_msg": "Scooped litter boxes for 30 judgmental Persian cats staring directly into your soul. Need three showers—earned +$%d!"
+  },
+  {
+    "id": "odd_seblak_delivery",
+    "title": "Carry 12 Seblak Bowls Uphill",
+    "sender": "Seblak Volcano",
+    "payout_mult": 1.25,
+    "hygiene_cost": 20,
+    "hunger_cost": 28,
+    "energy_cost": 5,
+    "time_cost": 60,
+    "result_msg": "Balanced 12 steaming level-5 spicy seblak bowls uphill on foot. The chili aroma made you ravenous—earned +$%d!"
+  },
+  {
+    "id": "odd_wedding_cauldron",
+    "title": "Scrub Giant Rendang Cauldron",
+    "sender": "Pak Haji Catering",
+    "payout_mult": 1.35,
+    "hygiene_cost": 30,
+    "hunger_cost": 26,
+    "energy_cost": 6,
+    "time_cost": 75,
+    "result_msg": "Climbed inside a wedding rendang cauldron bigger than your desk with steel wool. Covered in spice oil, starving, +$%d!"
+  }
+]

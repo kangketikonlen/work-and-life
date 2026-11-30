@@ -1,0 +1,565 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hangout_scene.gd" id="1_hangout"]
+[ext_resource type="Script" path="res://scripts/anime_backdrop.gd" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/rhythm_highway.gd" id="3_highway"]
+[ext_resource type="Script" path="res://scripts/chibi_avatar.gd" id="4_chibi"]
+[ext_resource type="PackedScene" path="res://scenes/vn_dialogue_box.tscn" id="5_vn"]
+[ext_resource type="Script" path="res://scripts/pixel_stage_backdrop.gd" id="6_pixelbg"]
+
+[node name="HangoutScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hangout")
+
+[node name="AnimeBackdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_bg")
+
+[node name="PixelStageBackdrop" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_pixelbg")
+
+[node name="AccentWash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="TopBar" type="PanelContainer" parent="MainLayout"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="MainLayout/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MainLayout/TopBar/TopRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "DAILY HANGOUT & SOCIAL LINKS"
+
+[node name="ClockLabel" type="Label" parent="MainLayout/TopBar/TopRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Day 2/7 | 09:00"
+
+[node name="Spacer" type="Control" parent="MainLayout/TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeedBox" type="HBoxContainer" parent="MainLayout/TopBar/TopRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SpeedDownBtn" type="Button" parent="MainLayout/TopBar/TopRow/SpeedBox"]
+custom_minimum_size = Vector2(30, 32)
+layout_mode = 2
+focus_mode = 0
+text = "-"
+
+[node name="SpeedValueLabel" type="Label" parent="MainLayout/TopBar/TopRow/SpeedBox"]
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "SPD 1.00x"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedUpBtn" type="Button" parent="MainLayout/TopBar/TopRow/SpeedBox"]
+custom_minimum_size = Vector2(30, 32)
+layout_mode = 2
+focus_mode = 0
+text = "+"
+
+[node name="LangBtn" type="Button" parent="MainLayout/TopBar/TopRow"]
+custom_minimum_size = Vector2(46, 32)
+layout_mode = 2
+text = "ID"
+
+[node name="MuteBtn" type="Button" parent="MainLayout/TopBar/TopRow"]
+custom_minimum_size = Vector2(38, 32)
+layout_mode = 2
+
+[node name="PauseBtn" type="Button" parent="MainLayout/TopBar/TopRow"]
+visible = false
+custom_minimum_size = Vector2(116, 32)
+layout_mode = 2
+text = "Pause (ESC)"
+
+[node name="BackBtn" type="Button" parent="MainLayout/TopBar/TopRow"]
+custom_minimum_size = Vector2(140, 32)
+layout_mode = 2
+text = "<- Back to Desk"
+
+[node name="SelectView" type="VBoxContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="SelectSubtitle" type="Label" parent="MainLayout/SelectView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Choose 1 confidant to spend time with today (60m, -8 NRG) • Complete the rhythm game to raise Rank toward MAX!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SelectScroll" type="ScrollContainer" parent="MainLayout/SelectView"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="GridCenter" type="CenterContainer" parent="MainLayout/SelectView/SelectScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ConfidantGrid" type="GridContainer" parent="MainLayout/SelectView/SelectScroll/GridCenter"]
+layout_mode = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 22
+columns = 2
+
+[node name="RhythmView" type="HBoxContainer" parent="MainLayout"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="LeftStagePanel" type="PanelContainer" parent="MainLayout/RhythmView"]
+custom_minimum_size = Vector2(268, 0)
+layout_mode = 2
+
+[node name="LeftMargin" type="MarginContainer" parent="MainLayout/RhythmView/LeftStagePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 18
+
+[node name="LeftVBox" type="VBoxContainer" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="McAvatarCenter" type="CenterContainer" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+
+[node name="McAvatar" type="Control" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox/McAvatarCenter"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+script = ExtResource("4_chibi")
+
+[node name="ScoreTitle" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "SCORE"
+horizontal_alignment = 1
+
+[node name="ScoreVal" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "0"
+horizontal_alignment = 1
+
+[node name="ComboTitle" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "COMBO"
+horizontal_alignment = 1
+
+[node name="ComboVal" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0x"
+horizontal_alignment = 1
+
+[node name="AccTitle" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "ACCURACY"
+horizontal_alignment = 1
+
+[node name="AccVal" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 1
+
+[node name="GradePreview" type="Label" parent="MainLayout/RhythmView/LeftStagePanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "GRADE: S"
+horizontal_alignment = 1
+
+[node name="HighwayFrame" type="PanelContainer" parent="MainLayout/RhythmView"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HighwayMargin" type="MarginContainer" parent="MainLayout/RhythmView/HighwayFrame"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="HighwayVBox" type="VBoxContainer" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SongHeaderRow" type="HBoxContainer" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SongTitleLabel" type="Label" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox/SongHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Song Title"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="SongTimeLabel" type="Label" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox/SongHeaderRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0:00 / 2:00"
+
+[node name="SongProgress" type="ProgressBar" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+show_percentage = false
+
+[node name="HighwayWrap" type="Control" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RhythmHighway" type="Control" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox/HighwayWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_highway")
+
+[node name="CountdownLabel" type="Label" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox/HighwayWrap"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 64
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RhythmHintLabel" type="Label" parent="MainLayout/RhythmView/HighwayFrame/HighwayMargin/HighwayVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Press D / F / J / K (or Arrow Keys / Click Lanes) when notes hit the bar!"
+horizontal_alignment = 1
+
+[node name="RightStagePanel" type="PanelContainer" parent="MainLayout/RhythmView"]
+custom_minimum_size = Vector2(268, 0)
+layout_mode = 2
+
+[node name="RightMargin" type="MarginContainer" parent="MainLayout/RhythmView/RightStagePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 18
+
+[node name="RightVBox" type="VBoxContainer" parent="MainLayout/RhythmView/RightStagePanel/RightMargin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="ConfAvatarCenter" type="CenterContainer" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox"]
+layout_mode = 2
+
+[node name="ConfAvatar" type="Control" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox/ConfAvatarCenter"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+script = ExtResource("4_chibi")
+
+[node name="ConfStageName" type="Label" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Confidant"
+horizontal_alignment = 1
+
+[node name="ConfStageArcana" type="Label" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "VII THE CHARIOT"
+horizontal_alignment = 1
+
+[node name="StageSkinBadge" type="Label" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "STAGE: MECHA HANGAR"
+horizontal_alignment = 1
+
+[node name="ConfStageStars" type="HBoxContainer" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="ConfStageBond" type="Label" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Bond: 60/100"
+horizontal_alignment = 1
+
+[node name="ConfStageVenue" type="Label" parent="MainLayout/RhythmView/RightStagePanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Venue"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResultView" type="CenterContainer" parent="MainLayout"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ResultCard" type="PanelContainer" parent="MainLayout/ResultView"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+
+[node name="ResultMargin" type="MarginContainer" parent="MainLayout/ResultView/ResultCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="ResultVBox" type="VBoxContainer" parent="MainLayout/ResultView/ResultCard/ResultMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultTitle" type="Label" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "HANGOUT COMPLETE"
+horizontal_alignment = 1
+
+[node name="HeroRow" type="HBoxContainer" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 22
+
+[node name="ResultAvatar" type="Control" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox/HeroRow"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+script = ExtResource("4_chibi")
+
+[node name="GradeBox" type="VBoxContainer" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox/HeroRow"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="ResultGrade" type="Label" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox/HeroRow/GradeBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "GRADE S"
+
+[node name="ResultStatus" type="Label" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox/HeroRow/GradeBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "SOCIAL LINK RANK UP!"
+
+[node name="QuotePanel" type="PanelContainer" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+layout_mode = 2
+
+[node name="QuoteMargin" type="MarginContainer" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox/QuotePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="ResultQuote" type="Label" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox/QuotePanel/QuoteMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "\"Great hangout!\""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResultStats" type="Label" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "SCORE: 2800 | ACCURACY: 95%"
+horizontal_alignment = 1
+
+[node name="ResultStarsRow" type="HBoxContainer" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="ResultRankLabel" type="Label" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rank 2 -> 3 [+160 XP]"
+horizontal_alignment = 1
+
+[node name="ResultXpBar" type="ProgressBar" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+max_value = 400.0
+show_percentage = false
+
+[node name="ResultDeltas" type="Label" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Bond: +18 | Sanity: +12 | Energy: -8 | Time: +60m"
+horizontal_alignment = 1
+
+[node name="ResultReturnBtn" type="Button" parent="MainLayout/ResultView/ResultCard/ResultMargin/ResultVBox"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Return to Desk ->"
+
+[node name="RhythmAudio" type="AudioStreamPlayer" parent="."]
+
+[node name="VNDialogueBox" parent="." instance=ExtResource("5_vn")]
+layout_mode = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.12, 0.76)
+
+[node name="PauseCenter" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseCard" type="PanelContainer" parent="PauseOverlay/PauseCenter"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="PauseMargin" type="MarginContainer" parent="PauseOverlay/PauseCenter/PauseCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="PauseVBox" type="VBoxContainer" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SONG PAUSED"
+horizontal_alignment = 1
+
+[node name="PauseSongLabel" type="Label" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Song Title"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseSpeedRow" type="HBoxContainer" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PauseSpeedTitle" type="Label" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox/PauseSpeedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Note Speed"
+
+[node name="PauseSpeedDownBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox/PauseSpeedRow"]
+custom_minimum_size = Vector2(36, 34)
+layout_mode = 2
+focus_mode = 0
+text = "-"
+
+[node name="PauseSpeedVal" type="Label" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox/PauseSpeedRow"]
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "1.00x"
+horizontal_alignment = 1
+
+[node name="PauseSpeedUpBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox/PauseSpeedRow"]
+custom_minimum_size = Vector2(36, 34)
+layout_mode = 2
+focus_mode = 0
+text = "+"
+
+[node name="ResumeBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Resume Song"
+
+[node name="RestartBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Restart Song"
+
+[node name="GiveUpBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseMargin/PauseVBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Give Up (Back to Desk)"
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.1, 1)

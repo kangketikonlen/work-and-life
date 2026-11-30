@@ -32,7 +32,7 @@
     "mood": "Kamar Kosan 3x3",
     "lines": [
       "Minggu malam. Hujan masih rintik-rintik di kaca kamar kosan, sementara token listrik di tembok udah mulai bunyi 'tit-tit-tit'.",
-      "Layar m-banking cuma nunjukin satu angka yang bikin keringet dingin: saldo tinggal $250."
+      "Layar m-banking cuma nunjukin satu angka yang bikin keringet dingin: saldo tinggal {$starting_cash}."
     ]
   },
   {
@@ -43,7 +43,7 @@
     "speaker": "Ibu Kos",
     "mood": "Tagihan Kosan",
     "lines": [
-      "\"Mas, sekadar mengingatkan ya, uang kosan $800 paling telat Minggu tengah malam depan. Ibu udah sabar banget loh bulan kemarin.\""
+      "\"Mas, sekadar mengingatkan ya, uang kosan {$rent} paling telat Minggu tengah malam depan. Ibu udah sabar banget loh bulan kemarin.\""
     ]
   },
   {
@@ -55,7 +55,7 @@
     "mood": "Mode Bertahan Hidup",
     "lines": [
       "Oke... tarik napas. Gak ada gaji tetap, gak ada bos galak, gak ada HRD sok manis. Cuma gw, PC kentang, dan kopi sachet.",
-      "Gw punya 7 hari buat kumpulin $800 dari proyek freelance, jaga perut biar gak maag, jaga kewarasan, dan jangan sampe Ayang sama Emak kecewa.",
+      "Gw punya 7 hari buat kumpulin {$rent} dari proyek freelance, jaga perut biar gak maag, jaga kewarasan, dan jangan sampe Ayang sama Emak kecewa.",
       "Gak boleh tumbang sekarang. Bismillah... buka IDE, gas cari cuan!"
     ]
   }

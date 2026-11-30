@@ -138,7 +138,7 @@ func execute_command(raw_cmd: String) -> String:
 
 	match cmd:
 		"help":
-			msg = "Commands: cash/energy/hunger/hygiene/sanity/partner/client/mom/day/hour/dark <val|+val>, max, skip_tut, end_day, gameover <hunger|energy|sanity|partner|client|mom>, ending <balanced|burnout|romantic|chaotic|outlaw|evicted>"
+			msg = "Commands: cash/energy/hunger/hygiene/sanity/partner/client/mom/raka/day/hour/dark <val|+val>, rank <mom|raka|girlfriend|client> <1-5>, hangout, arcana <mom|raka|girlfriend|client> <first|max>, max, skip_tut, end_day, gameover <...>, ending <...>"
 		"cash":
 			GameState.cash = _apply_int(GameState.cash, arg, 0, 999999)
 			msg = "Cash set to $%d" % GameState.cash
@@ -187,6 +187,50 @@ func execute_command(raw_cmd: String) -> String:
 			if GameState.mom_bond <= 0:
 				close_console()
 				GameState.check_game_over()
+		"raka", "friend":
+			_ensure_live_state()
+			GameState.friend_bond = _apply_int(GameState.friend_bond, arg, 0, 100)
+			msg = "Raka Bond set to %d" % GameState.friend_bond
+		"hacker":
+			_ensure_live_state()
+			GameState.hacker_unlocked = true
+			GameState.hacker_bond = _apply_int(GameState.hacker_bond, arg, 0, 100)
+			msg = "Secret Hacker unlocked & Bond set to %d" % GameState.hacker_bond
+		"unlock_hacker":
+			_ensure_live_state()
+			GameState.dark_gigs_completed = maxi(2, GameState.dark_gigs_completed)
+			close_console()
+			GameState.trigger_secret_hacker_event()
+			msg = "Triggered Secret Hacker unlock event!"
+		"rank":
+			var target_cid := arg
+			var rank_arg := parts[2] if parts.size() > 2 else "5"
+			if target_cid in GameState.CONFIDANT_IDS:
+				if target_cid == "hacker":
+					GameState.hacker_unlocked = true
+				GameState.set_confidant_rank(target_cid, int(rank_arg))
+				msg = "%s Social Link Rank set to %d/%d (%s)" % [target_cid.capitalize(), GameState.get_confidant_rank(target_cid), GameState.CONFIDANT_MAX_RANK, GameState.get_confidant_rank_tier(target_cid)]
+			else:
+				msg = "Use: rank <mom|raka|girlfriend|client|hacker> <1-5>"
+		"hangout":
+			_ensure_live_state()
+			GameState.hangout_used_today = false
+			msg = "Daily hangout unlocked! Click 'Hang Out' in the Life Dock."
+		"arcana":
+			var a_cid := arg if arg in GameState.CONFIDANT_IDS else "raka"
+			var a_mode := "rank_max" if (parts.size() > 2 and parts[2] == "max") else "first_encounter"
+			_ensure_live_state()
+			var desktop := get_parent()
+			if desktop != null and desktop.has_method("save_desktop_snapshots"):
+				desktop.save_desktop_snapshots()
+			GameState.pending_arcana_event = {
+				"mode": a_mode,
+				"confidant_id": a_cid,
+				"return_scene": "res://scenes/desktop_main.tscn"
+			}
+			close_console()
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/confidant_arcana_scene.tscn")
+			msg = "Launched %s Arcana scene (%s)!" % [a_cid, a_mode]
 		"day":
 			_ensure_live_state()
 			GameState.current_day = _apply_int(GameState.current_day, arg, 1, GameState.MAX_DAYS)
@@ -197,8 +241,13 @@ func execute_command(raw_cmd: String) -> String:
 			GameState.time_ticked.emit(GameState.current_day, GameState.hour, GameState.minute)
 			msg = "Time set to %02d:%02d" % [GameState.hour, GameState.minute]
 		"dark":
+			_ensure_live_state()
 			GameState.dark_gigs_completed = _apply_int(GameState.dark_gigs_completed, arg, 0, 99)
 			msg = "Dark Gigs Completed set to %d" % GameState.dark_gigs_completed
+			if GameState.dark_gigs_completed >= 2 and not GameState.hacker_unlocked and not GameState.story_flags.get("hacker_event_fired", false):
+				close_console()
+				GameState.trigger_secret_hacker_event()
+				msg += " -> Triggered Secret Hacker event!"
 		"max":
 			GameState.energy = 100.0
 			GameState.hunger = 100.0
@@ -207,7 +256,10 @@ func execute_command(raw_cmd: String) -> String:
 			GameState.partner_bond = 100
 			GameState.client_trust = 100
 			GameState.mom_bond = 100
-			msg = "All survival stats & bonds maxed to 100!"
+			GameState.friend_bond = 100
+			for cid in GameState.CONFIDANT_IDS:
+				GameState.set_confidant_rank(cid, GameState.CONFIDANT_MAX_RANK)
+			msg = "All survival stats, bonds & Social Links maxed!"
 		"skip_tut":
 			_ensure_live_state()
 			GameState.current_day = maxi(2, GameState.current_day)
@@ -300,6 +352,9 @@ func _trigger_ending_cheat(target: String) -> String:
 		"outlaw", "cyber_outlaw":
 			GameState.cash = 1500
 			GameState.dark_gigs_completed = 2
+			GameState.hacker_unlocked = true
+			GameState.hacker_bond = 100
+			GameState.set_confidant_rank("hacker", GameState.CONFIDANT_MAX_RANK)
 			GameState.client_trust = 40
 			GameState.partner_bond = 55
 			GameState.sanity = 45.0

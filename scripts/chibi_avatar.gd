@@ -9,7 +9,8 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(88, 88)
+	if custom_minimum_size == Vector2.ZERO:
+		custom_minimum_size = Vector2(88, 88)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
@@ -21,6 +22,10 @@ func set_character(speaker: String, mood_text: String, accent: Color) -> void:
 		speaker_role = "doctor"
 	elif sp.contains("girlfriend") or sp.contains("partner") or sp.contains("ayang"):
 		speaker_role = "girlfriend"
+	elif sp.contains("raka") or sp.contains("friend") or sp.contains("sobat") or sp.contains("bestie"):
+		speaker_role = "raka"
+	elif sp.contains("hacker") or sp.contains("neko") or sp.contains("phantom") or sp.contains("shadowboard"):
+		speaker_role = "hacker"
 	elif sp.contains("client") or sp.contains("klien") or sp.contains("broker") or sp.contains("hendra") or sp.contains("sinta") or sp.contains("dimas") or sp.contains("alvin") or sp.contains("clara") or sp.contains("reza") or sp.contains("bagas") or sp.contains("nabila") or sp.contains("@"):
 		speaker_role = "client"
 	elif sp.contains("landlord") or sp.contains("ibu kos"):
@@ -87,6 +92,10 @@ func _draw() -> void:
 		coat_col = Color("#D96B98")
 	elif speaker_role == "girlfriend":
 		coat_col = Color("#FF85B8")
+	elif speaker_role == "raka":
+		coat_col = Color("#2C85B8")
+	elif speaker_role == "hacker":
+		coat_col = Color("#1B1026")
 	elif speaker_role == "client" or speaker_role == "landlord":
 		coat_col = Color("#4B5578")
 	elif speaker_role == "hr":
@@ -115,6 +124,12 @@ func _draw() -> void:
 		"girlfriend":
 			hair_col = Color("#C95B8E")
 			hair_hl = Color("#FF9EC8")
+		"raka":
+			hair_col = Color("#633E2B")
+			hair_hl = Color("#A87353")
+		"hacker":
+			hair_col = Color("#1A1326")
+			hair_hl = Color("#FF4D6D")
 		"client":
 			hair_col = Color("#4A3B31")
 			hair_hl = Color("#7A6454")
@@ -132,6 +147,24 @@ func _draw() -> void:
 	elif speaker_role == "girlfriend":
 		draw_circle(head + Vector2(-18, 12), 10.5, hair_col)
 		draw_circle(head + Vector2(18, 12), 10.5, hair_col)
+	elif speaker_role == "raka":
+		# Energetic messy tufts + cool teal/sky headphones around ears
+		draw_colored_polygon(PackedVector2Array([head + Vector2(-21, -10), head + Vector2(-26, -18), head + Vector2(-14, -20)]), hair_col)
+		draw_colored_polygon(PackedVector2Array([head + Vector2(21, -10), head + Vector2(26, -18), head + Vector2(14, -20)]), hair_col)
+		draw_colored_polygon(PackedVector2Array([head + Vector2(-4, -25), head + Vector2(3, -33), head + Vector2(9, -23)]), hair_col)
+		draw_arc(head + Vector2(0, -4), 23.0, PI * 1.05, PI * 1.95, 16, Color("#7CD8FF"), 3.2, true)
+		draw_circle(head + Vector2(-20.5, 4.0), 5.6, Color("#7CD8FF"))
+		draw_circle(head + Vector2(20.5, 4.0), 5.6, Color("#7CD8FF"))
+		draw_circle(head + Vector2(-20.5, 4.0), 2.8, Color("#FFE082"))
+		draw_circle(head + Vector2(20.5, 4.0), 2.8, Color("#FFE082"))
+	elif speaker_role == "hacker":
+		# Sleek cyberpunk cat-ear hood silhouette + neon magenta trim
+		draw_circle(head + Vector2(0, -4), 25.5, Color("#241230"))
+		draw_colored_polygon(PackedVector2Array([head + Vector2(-21, -12), head + Vector2(-17, -30), head + Vector2(-5, -20)]), Color("#241230"))
+		draw_colored_polygon(PackedVector2Array([head + Vector2(21, -12), head + Vector2(17, -30), head + Vector2(5, -20)]), Color("#241230"))
+		draw_colored_polygon(PackedVector2Array([head + Vector2(-18, -14), head + Vector2(-16, -25), head + Vector2(-9, -19)]), Color("#FF4D6D"))
+		draw_colored_polygon(PackedVector2Array([head + Vector2(18, -14), head + Vector2(16, -25), head + Vector2(9, -19)]), Color("#FF4D6D"))
+		draw_arc(head + Vector2(0, -2), 24.8, PI * 0.92, PI * 2.08, 22, Color("#FF4D6D"), 2.4, true)
 	elif speaker_role == "mc":
 		# Spiky short boyish silhouette tufts on top/sides
 		draw_colored_polygon(PackedVector2Array([head + Vector2(-22, -8), head + Vector2(-26, -15), head + Vector2(-16, -18)]), hair_col)
@@ -195,6 +228,17 @@ func _draw() -> void:
 
 	# Eyes & Mouth by expression
 	var ink := Color("#231D38")
+	if speaker_role == "hacker":
+		# Neon cyber visor across eyes + sly hacker smirk
+		draw_rect(Rect2(head + Vector2(-15.5, 0.5), Vector2(31.0, 8.2)), Color("#170B22"), true)
+		draw_rect(Rect2(head + Vector2(-15.5, 0.5), Vector2(31.0, 8.2)), Color("#FF4D6D"), false, 1.8)
+		var visor_col := Color("#FF4D6D") if expression == "dizzy" else Color("#66E6B8")
+		if expression == "love":
+			visor_col = Color("#FF85B8")
+		draw_circle(head + Vector2(-7.0, 4.6), 2.5, visor_col)
+		draw_circle(head + Vector2(7.0, 4.6), 2.5, visor_col)
+		draw_arc(head + Vector2(0, 10.6), 3.6, 0.12, PI - 0.12, 10, ink, 2.0, true)
+		return
 	if speaker_role == "mc" and expression in ["happy", "sparkle"]:
 		# Subtle boyish eyebrows
 		draw_line(head + Vector2(-11.0, -1.2), head + Vector2(-4.5, -1.8), ink, 1.9, true)

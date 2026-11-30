@@ -22,7 +22,7 @@
   {
     "id": "msg_landlord_ping",
     "sender": "Landlord",
-    "message": "Friendly reminder: $800 rent is due Sunday midnight. Have a productive week!"
+    "message": "Friendly reminder: {$rent} rent is due Sunday midnight. Have a productive week!"
   },
   {
     "id": "msg_mom_check",

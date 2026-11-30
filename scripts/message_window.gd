@@ -33,12 +33,20 @@ func _ready() -> void:
 	option_b_btn.pressed.connect(func() -> void: _on_reply_selected(false))
 
 	_set_reply_buttons(false)
-	var connected_note = StoryData.get_story("story_ui_labels", "sys_connected")
-	_append_system_note(connected_note.get("text", "Connected to GigChat & WhatsApp..."))
+	if not GameState.desktop_chat_log.is_empty():
+		_log_entries = GameState.desktop_chat_log.duplicate()
+		_render_history()
+	else:
+		var connected_note = StoryData.get_story("story_ui_labels", "sys_connected")
+		_append_system_note(connected_note.get("text", "Connected to GigChat & WhatsApp..."))
 
 	GameState.client_interruption_triggered.connect(_on_message_arrived)
 	GameState.ambient_message_received.connect(_on_ambient_message)
 	GameState.day_ended.connect(_on_day_ended)
+
+
+func export_log() -> Array[String]:
+	return _log_entries.duplicate()
 
 
 func _on_ambient_message(sender: String, msg: String) -> void:
@@ -71,8 +79,8 @@ func _on_message_arrived(event_data: Dictionary) -> void:
 	if event_data.get("use_message_window", false):
 		_active_event = event_data
 		_awaiting_reply = true
-		option_a_btn.text = event_data.get("accept_label", "Accept")
-		option_b_btn.text = event_data.get("decline_label", "Decline")
+		AnimeUITheme.set_button_icon_text(option_a_btn, event_data.get("accept_label", "Accept"))
+		AnimeUITheme.set_button_icon_text(option_b_btn, event_data.get("decline_label", "Decline"))
 		_set_reply_buttons(true)
 
 
@@ -80,7 +88,7 @@ func _on_reply_selected(accepted: bool) -> void:
 	if not _awaiting_reply:
 		return
 
-	var chosen_label := option_a_btn.text if accepted else option_b_btn.text
+	var chosen_label := AnimeUITheme.get_button_icon_text(option_a_btn if accepted else option_b_btn)
 	_log_entries.append("[right][color=#50fa7b][b]You:[/b] %s[/color][/right]\n\n" % chosen_label)
 	_render_history()
 
@@ -106,7 +114,7 @@ func _append_system_note(text: String) -> void:
 func _render_history() -> void:
 	chat_history.clear()
 	for entry in _log_entries:
-		chat_history.append_text(entry)
+		AnimeUITheme.append_rich_with_icons(chat_history, entry, 15, true)
 	await get_tree().process_frame
 	if not is_inside_tree():
 		return

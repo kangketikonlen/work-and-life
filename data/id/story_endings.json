@@ -113,7 +113,7 @@
       }
     ],
     "text": "Lu lebih milih hadir buat orang tersayang dibanding kejar duit doang. Uang kosan kurang—saatnya atur ulang strategi.\n\nDompet emang tipis, tapi punya pasangan yang beneran nerima lu bikin mulai dari nol terasa jauh lebih ringan.",
-    "tip": "Tips: Coba klik 'Cari Proyek Baru' abis deploy biar dapet $800 sambil tetep jaga hubungan."
+    "tip": "Tips: Coba klik 'Cari Proyek Baru' abis deploy biar dapet {$rent} sambil tetep jaga hubungan."
   },
   {
     "id": "ENDING_CHAOTIC_SURVIVOR",
@@ -160,7 +160,7 @@
         "color": "#ff4d6d",
         "lines": [
           "[ShadowBoard]: Gokil kerjaan lu minggu ini, hantu. Dua drop gelap mulus tanpa jejak.",
-          "Ngapain capek-capek bikin web invoice $450? Stay di sini, lu gak bakal pusing mikirin kosan lagi."
+          "Ngapain capek-capek bikin web invoice {$initial_gig}? Stay di sini, lu gak bakal pusing mikirin kosan lagi."
         ]
       },
       {
@@ -190,7 +190,7 @@
         "mood": "Senin Pagi Galak",
         "color": "#ff5555",
         "lines": [
-          "Udah lewat Minggu tengah malem nak, $800 belum masuk rekening Ibu. Hari ini tolong kosongin kamar ya."
+          "Udah lewat Minggu tengah malem nak, {$rent} belum masuk rekening Ibu. Hari ini tolong kosongin kamar ya."
         ]
       },
       {
@@ -204,6 +204,6 @@
       }
     ],
     "text": "Uang kosan gagal kebayar dan minggu ini berantakan. Saatnya evaluasi manajemen waktu dan strategi cuan buat percobaan berikutnya!",
-    "tip": "Tips: Klik 'Cari Proyek Baru' setelah deploy dan upgrade CPU & RAM biar tembus $800 sebelum Hari 7."
+    "tip": "Tips: Klik 'Cari Proyek Baru' setelah deploy dan upgrade CPU & RAM biar tembus {$rent} sebelum Hari 7."
   }
 ]

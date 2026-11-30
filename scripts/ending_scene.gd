@@ -115,8 +115,8 @@ func _populate_epilogue_card(data: Dictionary, accent: Color) -> void:
 	subtitle_label.add_theme_color_override("font_color", AnimeUITheme.MUTED_TEXT)
 
 	story_text.text = data.get("story", data.get("text", ""))
-	tip_label.text = data.get("tip", "")
 	tip_label.add_theme_color_override("font_color", accent.lightened(0.18))
+	AnimeUITheme.set_label_icon_text(tip_label, data.get("tip", ""))
 
 	var cash_str := StoryData.format_money(GameState.cash)
 	if StoryData.current_lang == "id":

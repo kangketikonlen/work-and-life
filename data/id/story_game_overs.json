@@ -53,7 +53,7 @@
       }
     ],
     "story": "Dilarikan ke UGD setelah pingsan kelaparan di depan keyboard, lu sadar dengan selang infus di tangan dan Emak duduk di sebelah kasur—mata merah, muka super serius.\n\nSetelah denger omongan dokter, Emak langsung ambil alih semuanya. Kosan dibatalin, laptop disita, dan lu diboyong pulang. Setiap jam makan, jam tidur, sampe pilihan kerjaan sekarang diatur Emak.\n\nLu selamat—tapi mimpi jadi anak IT freelance resmi tamat.",
-    "tip": "Tips: Jangan lupa makan warteg sebelum Perut di bawah 25—langganan GoTek bikin makan cuma $20!"
+    "tip": "Tips: Jangan lupa makan warteg sebelum Perut di bawah 25—langganan GoTek bikin makan cuma {$gotek_meal}!"
   },
   {
     "id": "GAMEOVER_ENERGY",
@@ -155,7 +155,7 @@
       }
     ],
     "story": "Lu tutup layar laptop dan mutusin gak bakal ngebukanya lagi.\n\nCapek sama revisi gak ada habisnya, deadline gila, dan kesepian di perantauan, lu nyerah sama semua mimpi di kota dan naik kereta pagi pulang ke kampung halaman buat selamanya.\n\nHidup di kampung emang pelan dan tenang—tapi mimpi yang dulu lu bawa di koper gak pernah dibuka lagi.",
-    "tip": "Tips: Jaga kewarasan pake chat Ayang, nyuci baju, Netplik (+1 Waras/tick), dan jangan kalap ambil Proyek Gelap."
+    "tip": "Tips: Jaga kewarasan pake chat Ayang, nyuci baju, Netplik (+1 {icon:stat_sanity}/tick), dan jangan kalap ambil Proyek Gelap."
   },
   {
     "id": "GAMEOVER_PARTNER",
@@ -282,6 +282,6 @@
       }
     ],
     "story": "Terlalu sering janji palsu dan mengabaikan rumah akhirnya memutus tali hangat dengan Emak.\n\nBertahun-tahun berlalu. Lu sukses secara finansial, punya karier mapan, dan bahkan membangun keluarga sendiri. Di mata orang lain, hidup lu udah lengkap.\n\nTapi jauh di dalam hati, rasa bersalah kehilangan Emak gak pernah pudar—dan seberapa sukses pun lu, lu gak pernah benar-benar bahagia.",
-    "tip": "Tips: Jaga sikap baik ke Emak dan usahain kirim $200 buat obat adek sebelum Hari 4 berakhir."
+    "tip": "Tips: Jaga sikap baik ke Emak dan usahain kirim {$mom_quest} buat obat adek sebelum Hari 4 berakhir."
   }
 ]

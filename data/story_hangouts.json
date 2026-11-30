@@ -1,0 +1,223 @@
+[
+  {
+    "id": "mom",
+    "name": "Mom",
+    "speaker": "Mom",
+    "role_tag": "Family Confidant",
+    "arcana_numeral": "III",
+    "arcana_name": "THE EMPRESS",
+    "arcana_subtitle": "Warmth & Unconditional Hearth",
+    "venue": "Video Call & Kitchen Cook-Along",
+    "music_title": "Home-Cooked Lullaby (100 BPM)",
+    "difficulty_label": "CHILL • 100 BPM",
+    "activity_desc": "Chop veggies and trade stories with Mom on a cozy evening video call.",
+    "perk_desc": "RANK MAX Perk: Mom's meal prep tips slow hourly Hunger drain.",
+    "accent": "#FFB478",
+    "bpm": 98,
+    "bgm_id": "hangout_mom_r2",
+    "rank_tracks": [
+      {"rank": 1, "title": "Sabilulungan (Chiptune Funk Remix)", "bpm": 112, "bars": 56, "bgm_id": "hangout_mom_r1", "difficulty_label": "RANK 1 • CHIPTUNE FUNK • 112 BPM"},
+      {"rank": 2, "title": "Warm Kitchen Degung", "bpm": 114, "bars": 56, "bgm_id": "hangout_mom_r2", "difficulty_label": "RANK 2 • DEGUNG FUNK • 114 BPM"},
+      {"rank": 3, "title": "Morning Market Groove", "bpm": 118, "bars": 60, "bgm_id": "hangout_mom_r3", "difficulty_label": "RANK 3 • DEGUNG GROOVE • 118 BPM"},
+      {"rank": 4, "title": "Sunday Feast Disco", "bpm": 124, "bars": 62, "bgm_id": "hangout_mom_r4", "difficulty_label": "RANK 4 • DEGUNG DISCO • 124 BPM"},
+      {"rank": 5, "title": "Empress Hearth Encore", "bpm": 130, "bars": 66, "bgm_id": "hangout_mom_r5", "difficulty_label": "MAX ENCORE • DEGUNG FUNK • 130 BPM"}
+    ],
+    "first_encounter_oath": "I am thou, thou art I... Thou hast forged a warm bond with the Empress Arcana. Even miles from home, family anchors your heart.",
+    "first_encounter_lines": [
+      "Look at you, finally taking a breather from that laptop! Let's cook together on video call like old times.",
+      "Whenever the city feels too heavy, call Mom, okay? Promise me you'll keep eating right!"
+    ],
+    "max_rank_oath": "The Empress Arcana shines at MAX Rank! A bond of unshakable warmth shields you against exhaustion and hunger.",
+    "max_rank_lines": [
+      "Seeing how hard you fight for your dream—and still making time for me—makes me the proudest mom in the world.",
+      "No matter what happens with rent or clients, you'll always have a warm plate waiting at home. I love you, kiddo!"
+    ],
+    "intro_lines": [
+      "Hey sweetheart! Got your apron on? Follow my chopping rhythm—nice and steady!",
+      "Let's catch up while the soup simmers. Don't burn the garlic this time!"
+    ],
+    "result_high": "You didn't miss a single step! That soup smells amazing even through the webcam—I'm so proud of you!",
+    "result_mid": "Not bad at all! A little bumpy on the timing, but it's still full of heart. Eat up while it's hot!",
+    "result_low": "Oh dear, your mind is completely tangled in work... Turn off the stove and rest a bit, okay? I worry about you.",
+    "chat_high": "That video-call cookout made my whole week! Sent you a screenshot of Dad trying to steal a spoonful!",
+    "chat_mid": "So nice seeing your face today, honey. Remember to drink water between coding sessions!",
+    "chat_low": "You seemed really distracted during our call... Please don't shut me out when you're stressed, okay?"
+  },
+  {
+    "id": "raka",
+    "name": "Raka",
+    "speaker": "Raka (Best Friend)",
+    "role_tag": "Bestie Confidant",
+    "arcana_numeral": "VII",
+    "arcana_name": "THE CHARIOT",
+    "arcana_subtitle": "Brotherhood & Unstoppable Hype",
+    "venue": "Warkop & Retro Arcade Jam",
+    "music_title": "Warkop Chiptune Funk (120 BPM)",
+    "difficulty_label": "GROOVY • 120 BPM",
+    "activity_desc": "Drop coins into the rhythm cabinet and laugh over iced coffee with Raka.",
+    "perk_desc": "RANK MAX Perk: Raka's hype slows hourly Sanity drain by half.",
+    "accent": "#7CD8FF",
+    "bpm": 116,
+    "bgm_id": "hangout_raka_r2",
+    "rank_tracks": [
+      {"rank": 1, "title": "Hangar Boot Sequence", "bpm": 124, "bars": 62, "bgm_id": "hangout_raka_r1", "difficulty_label": "RANK 1 • MECHA ARCADE • 124 BPM"},
+      {"rank": 2, "title": "Boost Thruster Dash", "bpm": 130, "bars": 66, "bgm_id": "hangout_raka_r2", "difficulty_label": "RANK 2 • MECHA DASH • 130 BPM"},
+      {"rank": 3, "title": "Valiant Core Ignition", "bpm": 136, "bars": 68, "bgm_id": "hangout_raka_r3", "difficulty_label": "RANK 3 • MECHA IGNITION • 136 BPM"},
+      {"rank": 4, "title": "Hyper Beam Counter", "bpm": 144, "bars": 72, "bgm_id": "hangout_raka_r4", "difficulty_label": "RANK 4 • MECHA BOSS • 144 BPM"},
+      {"rank": 5, "title": "GIGA-CHARIOT OVERDRIVE", "bpm": 152, "bars": 76, "bgm_id": "hangout_raka_r5", "difficulty_label": "MAX ENCORE • MECHA OVERDRIVE • 152 BPM"}
+    ],
+    "first_encounter_oath": "I am thou, thou art I... Thou hast awakened the Chariot Arcana. True brotherhood turns midnight panic into pure momentum!",
+    "first_encounter_lines": [
+      "Yo!! Finally dragged you out of your cave! Drop the keyboard—we're hitting the arcade cabinet!",
+      "Forget your old boss. You and me against the high-score board—let's ride!"
+    ],
+    "max_rank_oath": "The Chariot Arcana blazes at MAX Rank! Unbreakable loyalty steels your mind against burnout.",
+    "max_rank_lines": [
+      "Dude, we literally broke the machine's leaderboard!! People are staring!",
+      "Seriously though—watching you grind from zero this week? Respect, bro. Whatever happens, I've got your back 100%."
+    ],
+    "intro_lines": [
+      "Two iced coffees secured! Ready to shred this arcade beat chart, bro?",
+      "Keep your eyes on the lanes—winner doesn't have to wash the mugs!"
+    ],
+    "result_high": "SHEESH!! Full combo energy right there! You're an absolute rhythm demon, bro!",
+    "result_mid": "Haha solid run! A few scuffed notes, but the vibe at the warkop was immaculate.",
+    "result_low": "Bro... were you asleep at the buttons?! Come on, shake off that freelance brain-fog!",
+    "chat_high": "LEGENDARY arcade session bro! My hands are still shaking from that rhythm run!",
+    "chat_mid": "Good hanging out today man. Hit me up anytime you need a breather from bugs!",
+    "chat_low": "Man you looked totally checked out at the warkop today... Don't ghost your bestie for deadlines!"
+  },
+  {
+    "id": "girlfriend",
+    "name": "Girlfriend",
+    "speaker": "Girlfriend",
+    "role_tag": "Romance Confidant",
+    "arcana_numeral": "VI",
+    "arcana_name": "THE LOVERS",
+    "arcana_subtitle": "Sakura Nights & Devotion",
+    "venue": "Sakura Street Walk & Karaoke",
+    "music_title": "Sakura City-Pop Night (112 BPM)",
+    "difficulty_label": "MELODIC • 112 BPM",
+    "activity_desc": "Stroll under twilight streetlights and duet your favorite city-pop song together.",
+    "perk_desc": "RANK MAX Perk: Text Partner gives extra +4 {icon:bond_partner} & +4 {icon:stat_sanity} every time.",
+    "accent": "#FF85B8",
+    "bpm": 106,
+    "bgm_id": "hangout_girlfriend_r2",
+    "rank_tracks": [
+      {"rank": 1, "title": "Rain on Windowpane", "bpm": 80, "bars": 40, "bgm_id": "hangout_girlfriend_r1", "difficulty_label": "RANK 1 • SLOW LO-FI • 80 BPM"},
+      {"rank": 2, "title": "Midnight Walk Home", "bpm": 84, "bars": 42, "bgm_id": "hangout_girlfriend_r2", "difficulty_label": "RANK 2 • LO-FI GUITAR • 84 BPM"},
+      {"rank": 3, "title": "Pink Sky Rooftop", "bpm": 88, "bars": 44, "bgm_id": "hangout_girlfriend_r3", "difficulty_label": "RANK 3 • LO-FI FLUTE • 88 BPM"},
+      {"rank": 4, "title": "Two Cups of Cocoa", "bpm": 92, "bars": 46, "bgm_id": "hangout_girlfriend_r4", "difficulty_label": "RANK 4 • LO-FI JAZZ • 92 BPM"},
+      {"rank": 5, "title": "Sakura Forever (Lo-Fi Encore)", "bpm": 96, "bars": 48, "bgm_id": "hangout_girlfriend_r5", "difficulty_label": "MAX ENCORE • ROMANTIC LO-FI • 96 BPM"}
+    ],
+    "first_encounter_oath": "I am thou, thou art I... Thou hast kindled the Lovers Arcana. Under twilight skies, two hearts beat in harmony.",
+    "first_encounter_lines": [
+      "I'm so glad you actually stepped away from your monitor for me tonight...",
+      "Hold my hand and match my chorus on this song, okay? Just us two for a little while."
+    ],
+    "max_rank_oath": "The Lovers Arcana blooms at MAX Rank! Devotion turns every message into a lifeline of pure joy.",
+    "max_rank_lines": [
+      "That duet felt like a scene straight out of an anime... my heart won't stop racing.",
+      "Even when rent is scary and nights get late, I know we'll make it through together. I love you so much."
+    ],
+    "intro_lines": [
+      "Our favorite city-pop track just came on the karaoke screen!",
+      "Match my rhythm, babe—let's nail this duet under the neon lights!"
+    ],
+    "result_high": "Oh my gosh, we were completely in sync!! That was the sweetest date all week!",
+    "result_mid": "Hehe, a tiny bit off-beat in the bridge, but singing with you still made me smile so much.",
+    "result_low": "You kept glancing at your phone the whole song... It hurts when it feels like I'm competing with your IDE.",
+    "chat_high": "Still humming our duet on the ride home! You really are the sweetest boyfriend ever.",
+    "chat_mid": "Thanks for making time for me today, babe! Don't stay up too late coding tonight.",
+    "chat_low": "Tonight felt kinda distant... I just wish you were really present when we're together."
+  },
+  {
+    "id": "client",
+    "name": "Pak Hendra (Client)",
+    "speaker": "Hendra (KilatPay)",
+    "role_tag": "Business Confidant",
+    "arcana_numeral": "V",
+    "arcana_name": "THE HIEROPHANT",
+    "arcana_subtitle": "Craftsmanship & Executive Trust",
+    "venue": "Espresso Bar & Pitch Sync",
+    "music_title": "Startup Synth-Jazz Pulse (128 BPM)",
+    "difficulty_label": "FAST • 128 BPM",
+    "activity_desc": "Match Pak Hendra's sharp networking tempo over specialty espresso.",
+    "perk_desc": "RANK MAX Perk: +20% payout bonus on all normal freelance gigs (+10% at Rank 4).",
+    "accent": "#66E6B8",
+    "bpm": 118,
+    "bgm_id": "hangout_client_r2",
+    "rank_tracks": [
+      {"rank": 1, "title": "Op. 1: Morning Espresso Sonata", "bpm": 104, "bars": 52, "bgm_id": "hangout_client_r1", "difficulty_label": "RANK 1 • CLASSICAL PIANO • 104 BPM"},
+      {"rank": 2, "title": "Op. 2: Baroque Harpsichord Study", "bpm": 112, "bars": 56, "bgm_id": "hangout_client_r2", "difficulty_label": "RANK 2 • BAROQUE • 112 BPM"},
+      {"rank": 3, "title": "Op. 3: Executive String Rondo", "bpm": 120, "bars": 60, "bgm_id": "hangout_client_r3", "difficulty_label": "RANK 3 • CHAMBER STRINGS • 120 BPM"},
+      {"rank": 4, "title": "Op. 4: Deadline Concerto (Presto)", "bpm": 130, "bars": 66, "bgm_id": "hangout_client_r4", "difficulty_label": "RANK 4 • BAROQUE PRESTO • 130 BPM"},
+      {"rank": 5, "title": "Op. 5: Symphony of Mastery", "bpm": 138, "bars": 70, "bgm_id": "hangout_client_r5", "difficulty_label": "MAX ENCORE • SYMPHONY • 138 BPM"}
+    ],
+    "first_encounter_oath": "I am thou, thou art I... Thou hast established the Hierophant Arcana. Mastery and rapport open doors to greater fortune.",
+    "first_encounter_lines": [
+      "Ah, glad you could make time for espresso! Good engineers write code; great ones build trust.",
+      "Let's sync on roadmap strategy—keep up with my pace and I'll introduce you to top-tier contracts."
+    ],
+    "max_rank_oath": "The Hierophant Arcana reaches MAX Rank! Your reputation commands premium freelance rates across the industry.",
+    "max_rank_lines": [
+      "Impressive. Rarely do I meet an independent dev with both technical precision and executive composure.",
+      "Consider yourself on my preferred retainer roster—I'm bumping your normal project rates by 20% effective immediately."
+    ],
+    "intro_lines": [
+      "Double espresso's up. Let's run through this fast-paced client pitch sync!",
+      "Stay sharp and hit every talking point on beat—show me that pro polish!"
+    ],
+    "result_high": "Flawless cadence! That's the exact executive rhythm stakeholders pay top dollar for!",
+    "result_mid": "Solid alignment overall. A few pauses here and there, yet your fundamentals are dependable.",
+    "result_low": "Hmm, that felt noticeably unprepared... In this market, losing tempo costs credibility fast.",
+    "chat_high": "Fantastic espresso sync earlier! Already recommended your name to two directors—expect premium rates!",
+    "chat_mid": "Appreciate the coffee catch-up today. Good having reliable freelance talent in my network.",
+    "chat_low": "Our coffee meeting felt a bit scattered today. Let's sharpen up before the next milestone."
+  },
+  {
+    "id": "hacker",
+    "secret": true,
+    "name": "NekoPhantom (Hacker)",
+    "speaker": "NekoPhantom [SHADOWBOARD]",
+    "role_tag": "SECRET CONFIDANT",
+    "arcana_numeral": "XV",
+    "arcana_name": "THE DEVIL",
+    "arcana_subtitle": "Forbidden Code & Underground Beats",
+    "venue": "Neon Rooftop & ShadowBoard Beat Lab",
+    "music_title": "ShadowBoard 808 Drop (136 BPM)",
+    "difficulty_label": "HARD TRAP • 136 BPM • 4 DROPS",
+    "activity_desc": "Jack into NekoPhantom's encrypted rooftop sound system and survive heavy hip-hop bass drops.",
+    "perk_desc": "RANK MAX Perk: +30% Darknet gig payout (+15% at Rank 4) & 50% less Darknet Sanity/Trust heat!",
+    "accent": "#FF4D6D",
+    "bpm": 128,
+    "bgm_id": "hangout_hacker_r2",
+    "rank_tracks": [
+      {"rank": 1, "title": "Darknet Handshake", "bpm": 118, "bars": 60, "bgm_id": "hangout_hacker_r1", "difficulty_label": "RANK 1 • 4 DROPS • 118 BPM", "drop_beats": [16, 80, 144, 200]},
+      {"rank": 2, "title": "Proxy Chain Bounce", "bpm": 128, "bars": 64, "bgm_id": "hangout_hacker_r2", "difficulty_label": "RANK 2 • 5 DROPS • 128 BPM", "drop_beats": [16, 64, 120, 176, 224]},
+      {"rank": 3, "title": "ShadowBoard 808 Drop", "bpm": 136, "bars": 68, "bgm_id": "hangout_hacker_r3", "difficulty_label": "RANK 3 • 6 DROPS • 136 BPM", "drop_beats": [16, 60, 108, 152, 200, 240]},
+      {"rank": 4, "title": "Firewall Shatter Trap", "bpm": 144, "bars": 72, "bgm_id": "hangout_hacker_r4", "difficulty_label": "RANK 4 • 7 DROPS • 144 BPM", "drop_beats": [16, 56, 96, 136, 176, 216, 256]},
+      {"rank": 5, "title": "ROOT ACCESS: FINAL DROP", "bpm": 152, "bars": 76, "bgm_id": "hangout_hacker_r5", "difficulty_label": "MAX BOSS • 8 DROPS • 152 BPM", "drop_beats": [16, 52, 88, 124, 160, 196, 232, 268]}
+    ],
+    "first_encounter_oath": "I am thou, thou art I... Thou hast unlocked the forbidden Devil Arcana. In the neon shadows, rebels rewrite the rules of the city.",
+    "first_encounter_lines": [
+      "Two Darknet drops without getting traced? Heh... you've got ice in your veins, dev.",
+      "Welcome to my rooftop beat lab. Drop the corporate mask—let's see if your fingers can ride an 808 drop!"
+    ],
+    "max_rank_oath": "The Devil Arcana erupts at MAX Rank! You and NekoPhantom rule the ShadowBoard—untouchable, untraceable, and unstoppable.",
+    "max_rank_lines": [
+      "WHOA!! You survived every single bass drop without flinching—you're officially ShadowBoard royalty now!",
+      "From here on out, I'm routing premium encrypted bounties straight to you (+30% payout) and scrubbing half your heat. Stay legendary, partner."
+    ],
+    "intro_lines": [
+      "Headphones locked? Subwoofers armed? Watch out—this hip-hop beat has FOUR nasty drops!",
+      "Don't blink when the riser cuts out... ride the 808 wave!"
+    ],
+    "result_high": "YOOO!! Absolute fire!! You rode every single 808 drop like a cyber-god! Respect!",
+    "result_mid": "Not bad at all, dev. Caught most of the drops—next time we crank the sub-bass even louder.",
+    "result_low": "Oof, those bass drops completely cooked your firewall! Shake it off and sharpen your timing!",
+    "chat_high": "That rooftop cypher was INSANE!! Uploaded our beat session to an encrypted server—you're certified underground royalty.",
+    "chat_mid": "Decent rooftop session tonight. Keep your VPN up and your hands warm for the next drop.",
+    "chat_low": "You totally froze on the beat drops tonight... Don't lose your nerve if you're playing in the shadows."
+  }
+]

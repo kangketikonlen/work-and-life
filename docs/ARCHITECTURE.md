@@ -8,16 +8,21 @@ work-and-life/
 │   ├── story_data.gd       # Bilingual JSON loader ("id"/"en") & IDR (k/m/b) currency formatter
 │   └── sound_manager.gd    # Crossfading looping BGM + 8-channel SFX pool
 ├── assets/
-│   ├── audio/              # 6 looping BGM WAVs + 11 SFX WAVs
+│   ├── audio/
+│   │   ├── bgms/           # 6 looping BGM WAVs (menu, opening, gameplay, darknet, endings)
+│   │   ├── sfxs/           # 18 SFX WAVs (UI, typing, mechanical keys, deploy, phone, chime)
+│   │   └── songs/          # 25 unique ~2-min OGG rhythm tracks (bgm_hangout_<cid>_r<1..5>.ogg)
 │   ├── endings/            # 12 unique 16:9 illustrations for all endings & game overs
 │   └── opening/            # 3 custom 1280x720 prologue illustrations
 ├── data/
-│   ├── *.json              # English story, events, pings, monologues, partner replies, UI labels
+│   ├── *.json              # English story, events, pings, monologues, hangouts, partner replies, UI labels
 │   └── id/*.json           # Casual Bahasa Indonesia translations (1:1 ID parity)
 ├── scenes/
 │   ├── main_menu.tscn      # Title screen with live ID/EN toggle
 │   ├── opening_scene.tscn  # Dedicated multi-art layoff prologue
 │   ├── desktop_main.tscn   # Main 3-column gameplay desktop + TopHUD + CheatConsole + ShutdownFX
+│   ├── hangout_scene.tscn  # Dedicated daily Confidant Hangout & 4-lane rhythm game scene
+│   ├── confidant_arcana_scene.tscn # Persona-style First Encounter Awakening & Rank MAX ceremony scene
 │   ├── ide_window.tscn     # Multi-stack code typing IDE
 │   ├── message_window.tscn # Docked chatlog
 │   ├── chat_popup.tscn     # Interactive incoming message / call choice popup

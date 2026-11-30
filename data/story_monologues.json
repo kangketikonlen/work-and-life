@@ -10,7 +10,7 @@
         "Still, instant mood buff. Alright—back to the keyboard."
       ],
       [
-        "Ordered a quick meal. My wallet definitely felt that -$25.",
+        "Ordered a quick meal. My wallet definitely felt that -{$current_meal_cost}.",
         "Can't debug HTTP handlers on an empty stomach, though."
       ],
       [
@@ -207,7 +207,7 @@
     "variants": [
       [
         "Sis is sick... Mom never asks for money unless it's really serious.",
-        "Rent is already $800, and now I need $200 for her medicine by the end of Day 4. I can send it from the Life Dock once I'm ready."
+        "Rent is already {$rent}, and now I need {$mom_quest} for her medicine by the end of Day 4. I can send it from the Life Dock once I'm ready."
       ]
     ]
   },
@@ -218,7 +218,7 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Transfer of $200 sent! My bank balance definitely felt that hit...",
+        "Transfer of {$mom_quest} sent! My bank balance definitely felt that hit...",
         "Still, hearing Mom relieved that Sis can get her meds? Worth every cent."
       ]
     ]
@@ -230,7 +230,7 @@
     "color": "#ff5555",
     "variants": [
       [
-        "Day 4 is over and I never managed to send the $200 for Sis...",
+        "Day 4 is over and I never managed to send the {$mom_quest} for Sis...",
         "Mom says she handled it and not to worry, which somehow makes it sting even more."
       ]
     ]
@@ -238,7 +238,7 @@
   {
     "id": "partner_cat_quest_start",
     "speaker": "MC",
-    "mood": "Emergency - $2000 Needed",
+    "mood": "Emergency - {$cat_quest} Needed",
     "color": "#ff79c6",
     "variants": [
       [
@@ -254,7 +254,7 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Transfer sent—$2,000 straight to the vet ER. My balance took a brutal hit, but she's crying tears of relief.",
+        "Transfer sent—{$cat_quest} straight to the vet ER. My balance took a brutal hit, but she's crying tears of relief.",
         "Her cat is heading into surgery right now. Worth every single late-night line of code."
       ]
     ]
@@ -266,7 +266,7 @@
     "color": "#ff5555",
     "variants": [
       [
-        "Day 4 ended and I couldn't scrape together the $2,000 for her cat's surgery...",
+        "Day 4 ended and I couldn't scrape together the {$cat_quest} for her cat's surgery...",
         "She stopped texting after the vet called her in. My chest feels like lead."
       ]
     ]
@@ -278,7 +278,7 @@
     "color": "#7cd8ff",
     "variants": [
       [
-        "A +$500 VIP bonus for shipping 2 clean, zero-bug normal builds by Day 6!",
+        "A +{$vip_bounty} VIP bonus for shipping 2 clean, zero-bug normal builds by Day 6!",
         "No sloppy typos allowed—just clean code and a huge comeback for my wallet."
       ]
     ]
@@ -290,7 +290,7 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Two spotless zero-bug builds in a row! That +$500 VIP bonus just landed straight in my account.",
+        "Two spotless zero-bug builds in a row! That +{$vip_bounty} VIP bonus just landed straight in my account.",
         "Feels good to actually win one on pure skill."
       ]
     ]
@@ -303,7 +303,7 @@
     "variants": [
       [
         "Day 6 ended and I didn't hit 2 clean builds for the VIP bounty...",
-        "There goes $500 and a chunk of client goodwill. Gotta lock in for Sunday."
+        "There goes {$vip_bounty} and a chunk of client goodwill. Gotta lock in for Sunday."
       ]
     ]
   },
@@ -314,19 +314,19 @@
     "color": "#ffe082",
     "variants": [
       [
-        "Wait—$200 off Sunday's rent ($800 down to $600)?!",
-        "I can either spend 90 minutes fixing her daughter's online shop, or pay $150 utility arrears to still save $50 net. Huge lifeline."
+        "Wait—{$landlord_discount} off Sunday's rent ({$rent} down to {$rent_discounted})?!",
+        "I can either spend 90 minutes fixing her daughter's online shop, or pay {$landlord_deal} utility arrears to still save {$landlord_net_saving} net. Huge lifeline."
       ]
     ]
   },
   {
     "id": "landlord_quest_complete",
     "speaker": "MC",
-    "mood": "Rent Cut to $600!",
+    "mood": "Rent Cut to {$rent_discounted}!",
     "color": "#66e6b8",
     "variants": [
       [
-        "Deal done! Sunday's rent just dropped by $200—only $600 needed now!",
+        "Deal done! Sunday's rent just dropped by {$landlord_discount}—only {$rent_discounted} needed now!",
         "I can finally breathe a little easier heading into Sunday midnight."
       ]
     ]
@@ -354,7 +354,7 @@
     "color": "#ffb478",
     "variants": [
       [
-        "Rush contract for $480! Extra scope, sure, and my sanity is already sweating...",
+        "Rush contract for {$active_gig_payout}! Extra scope, sure, and my sanity is already sweating...",
         "Still, cash is cash. Let's power through this build."
       ],
       [
@@ -370,7 +370,7 @@
     "color": "#ff4d6d",
     "variants": [
       [
-        "VPN on. Terminal dark. $750 for one shady underground script...",
+        "VPN on. Terminal dark. {$active_gig_payout} for one shady underground script...",
         "Mom would lecture me for a week if she knew—but rent is Sunday. Let's get this over with."
       ],
       [
@@ -435,7 +435,7 @@
     "variants": [
       [
         "GoTek subscription unlocked! Free delivery vouchers all week long.",
-        "Every meal order is $5 cheaper now—my stomach and wallet both approve."
+        "Every meal order is {$gotek_discount} cheaper now—my stomach and wallet both approve."
       ]
     ]
   },
@@ -552,6 +552,90 @@
       [
         "Sipping espresso at the keyboard like a true night-owl dev.",
         "Caffeine buff active. Time to code!"
+      ]
+    ]
+  },
+  {
+    "id": "hacker_unlock",
+    "speaker": "MC",
+    "mood": "Secret Confidant",
+    "color": "#ff4d6d",
+    "variants": [
+      [
+        "Whoa... NekoPhantom from ShadowBoard actually reached out directly?!",
+        "Secret Hacker Confidant unlocked! I can hang out with them in the Daily Hangout menu now!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_shop",
+    "speaker": "Partner",
+    "mood": "Impulse Buy Alert!",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Whoa, easy on the online checkout button, babe! Give your wallet and the courier a breather for a bit!"
+      ],
+      [
+        "Hey! Didn't you literally just order from SakuraShop? Wait for the shop cooldown before splurging again!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_eat",
+    "speaker": "MC",
+    "mood": "Too Full",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Ugh, I just ate! If I order another full meal right now I'll fall into a food coma on the keyboard."
+      ]
+    ]
+  },
+  {
+    "id": "limit_coffee",
+    "speaker": "Partner",
+    "mood": "Caffeine Police",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Babe, PUT THE ICED COFFEE DOWN! Your hands are vibrating faster than your mechanical keyboard!"
+      ],
+      [
+        "No more caffeine for a bit, mister! Drink some water first before your heart hits 200 BPM!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_laundry",
+    "speaker": "MC",
+    "mood": "Already Fresh",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "My clothes are literally still warm from the dryer. Let's wait a bit before doing laundry again."
+      ]
+    ]
+  },
+  {
+    "id": "limit_dark_gig",
+    "speaker": "Partner",
+    "mood": "Too Sketchy Today",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "One shady underground gig today is MORE than enough! Lay low until tomorrow before someone traces your IP!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_odd_job",
+    "speaker": "MC",
+    "mood": "Legs Are Jelly",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Two goofy neighborhood hustles in one day is my absolute limit... my legs feel like wet noodles. Try again tomorrow!"
       ]
     ]
   }

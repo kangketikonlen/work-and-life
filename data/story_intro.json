@@ -32,7 +32,7 @@
     "mood": "Quiet & Worried",
     "lines": [
       "Sunday night. Rain taps against the tiny apartment window while laundry piles up on the chair and instant noodle cups line the desk.",
-      "The banking app glows in the dark with one unforgiving number: $250 left to survive on."
+      "The banking app glows in the dark with one unforgiving number: {$starting_cash} left to survive on."
     ]
   },
   {
@@ -43,7 +43,7 @@
     "speaker": "Landlord",
     "mood": "Final Notice",
     "lines": [
-      "\"Friendly reminder: $800 rent is due by Sunday midnight sharp. No extensions this month.\""
+      "\"Friendly reminder: {$rent} rent is due by Sunday midnight sharp. No extensions this month.\""
     ]
   },
   {
@@ -55,7 +55,7 @@
     "mood": "Survival Mode",
     "lines": [
       "Deep breath. No steady paycheck, no corporate safety net, no boss breathing down my neck—just my keyboard, hot coffee, and freelance gigs.",
-      "Seven days to scrape together $800, keep myself fed and sane, and hold onto the people who still believe in me.",
+      "Seven days to scrape together {$rent}, keep myself fed and sane, and hold onto the people who still believe in me.",
       "I am not going down like this. Time to boot up the IDE and stay alive."
     ]
   }

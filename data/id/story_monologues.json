@@ -204,7 +204,7 @@
     "variants": [
       [
         "Adek sakit... Emak gak bakal pernah minta duit kalo gak kepepet banget.",
-        "Kosan aja $800, sekarang harus nyisihin $200 buat obat adek sebelum Hari 4 kelar. Nanti bisa langsung transfer dari panel kanan."
+        "Kosan aja {$rent}, sekarang harus nyisihin {$mom_quest} buat obat adek sebelum Hari 4 kelar. Nanti bisa langsung transfer dari panel kanan."
       ]
     ]
   },
@@ -215,7 +215,7 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Transfer $200 meluncur! Saldo emang langsung kerasa enteng banget sih...",
+        "Transfer {$mom_quest} meluncur! Saldo emang langsung kerasa enteng banget sih...",
         "Tapi denger suara Emak lega adek bisa nebus obat? Gak ada tandingannya deh."
       ]
     ]
@@ -227,7 +227,7 @@
     "color": "#ff5555",
     "variants": [
       [
-        "Hari 4 udah lewat dan gw gak sempet kirim $200 buat obat adek...",
+        "Hari 4 udah lewat dan gw gak sempet kirim {$mom_quest} buat obat adek...",
         "Emak bilang gak apa-apa udah diurus, malah bikin makin nyesek anjir."
       ]
     ]
@@ -235,7 +235,7 @@
   {
     "id": "partner_cat_quest_start",
     "speaker": "MC",
-    "mood": "Darurat - Butuh $2000!",
+    "mood": "Darurat - Butuh {$cat_quest}!",
     "color": "#ff79c6",
     "variants": [
       [
@@ -251,7 +251,7 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Transfer $2.000 sukses ke klinik hewan! Saldo langsung kering kerontang, tapi Ayang nangis lega di telepon.",
+        "Transfer {$cat_quest} sukses ke klinik hewan! Saldo langsung kering kerontang, tapi Ayang nangis lega di telepon.",
         "Kucingnya udah masuk ruang operasi sekarang. Semua begadang minggu ini langsung terbayar lunas."
       ]
     ]
@@ -263,7 +263,7 @@
     "color": "#ff5555",
     "variants": [
       [
-        "Hari 4 udah habis dan duit $2.000 buat operasi kucingnya tetep gak kekumpul...",
+        "Hari 4 udah habis dan duit {$cat_quest} buat operasi kucingnya tetep gak kekumpul...",
         "Ayang cuma bales singkat sambil nangis sebelum matiin HP. Dada rasanya berat banget."
       ]
     ]
@@ -275,7 +275,7 @@
     "color": "#7cd8ff",
     "variants": [
       [
-        "Bonus VIP +$500 cuma dengan kirim 2 proyek normal mulus 0 bug sebelum Hari 6 kelar!",
+        "Bonus VIP +{$vip_bounty} cuma dengan kirim 2 proyek normal mulus 0 bug sebelum Hari 6 kelar!",
         "Gak boleh ada typo merah nyempil—saatnya comeback pake skill ngoding murni."
       ]
     ]
@@ -287,7 +287,7 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Dua proyek 0 bug berturut-turut! Bonus VIP +$500 langsung masuk rekening!",
+        "Dua proyek 0 bug berturut-turut! Bonus VIP +{$vip_bounty} langsung masuk rekening!",
         "Gila, akhirnya bisa menang gara-gara kodingan rapi bukan cuma hoki."
       ]
     ]
@@ -300,7 +300,7 @@
     "variants": [
       [
         "Hari 6 udah kelar tapi gak sempet setor 2 build mulus buat bonus VIP...",
-        "Melayang deh $500 plus reputasi klien ikut kepotong. Harus fokus habis-habisan buat hari Minggu."
+        "Melayang deh {$vip_bounty} plus reputasi klien ikut kepotong. Harus fokus habis-habisan buat hari Minggu."
       ]
     ]
   },
@@ -311,19 +311,19 @@
     "color": "#ffe082",
     "variants": [
       [
-        "Seriusan?! Uang kosan hari Minggu didiskon $200 jadi cuma $600?!",
-        "Bisa pilih bantuin benerin olshop anak Ibu Kos 90 menit gratis, atau talangin air $150 biar tetep untung $50. Penyelamat hidup banget ini!"
+        "Seriusan?! Uang kosan hari Minggu didiskon {$landlord_discount} jadi cuma {$rent_discounted}?!",
+        "Bisa pilih bantuin benerin olshop anak Ibu Kos 90 menit gratis, atau talangin air {$landlord_deal} biar tetep untung {$landlord_net_saving}. Penyelamat hidup banget ini!"
       ]
     ]
   },
   {
     "id": "landlord_quest_complete",
     "speaker": "MC",
-    "mood": "Kosan Turun Jadi $600!",
+    "mood": "Kosan Turun Jadi {$rent_discounted}!",
     "color": "#66e6b8",
     "variants": [
       [
-        "Beres! Ibu Kos langsung potong tagihan kosan $200—hari Minggu cukup setor $600 doang!",
+        "Beres! Ibu Kos langsung potong tagihan kosan {$landlord_discount}—hari Minggu cukup setor {$rent_discounted} doang!",
         "Napas langsung agak lega menjelang hari penentuan."
       ]
     ]
@@ -351,7 +351,7 @@
     "color": "#ffb478",
     "variants": [
       [
-        "Proyek kejar tayang $480! Kodingannya lebih panjang dan kepala udah cenat-cenut...",
+        "Proyek kejar tayang {$active_gig_payout}! Kodingannya lebih panjang dan kepala udah cenat-cenut...",
         "Tapi demi bayar kosan dan gak makan promag, gaskeun!"
       ],
       [
@@ -366,7 +366,7 @@
     "color": "#ff4d6d",
     "variants": [
       [
-        "VPN nyala. Layar gelap. $750 buat satu script ilegal begini...",
+        "VPN nyala. Layar gelap. {$active_gig_payout} buat satu script ilegal begini...",
         "Kalo Emak tau bisa diceramahin 7 hari 7 malem—tapi kepepet banget. Cepet kelarin trus hapus jejak!"
       ],
       [
@@ -430,7 +430,7 @@
     "color": "#66e6b8",
     "variants": [
       [
-        "Voucher GoTek aktif! Tiap pesen makan langsung dapet potongan $5.",
+        "Voucher GoTek aktif! Tiap pesen makan langsung dapet potongan {$gotek_discount}.",
         "Kaum promo garis keras pasti bangga liat ini."
       ]
     ]
@@ -548,6 +548,90 @@
       [
         "Ngopi depan keyboard berasa jadi hacker di film-film.",
         "Buff kafein nyala. Bantai kodingan!"
+      ]
+    ]
+  },
+  {
+    "id": "hacker_unlock",
+    "speaker": "MC",
+    "mood": "Confidant Rahasia",
+    "color": "#ff4d6d",
+    "variants": [
+      [
+        "Wanjir... NekoPhantom dedengkot ShadowBoard nge-chat gw langsung?!",
+        "Confidant Rahasia Hacker kebuka! Sekarang bisa nongkrong bareng dia lewat menu Nongkrong Harian!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_shop",
+    "speaker": "Ayang",
+    "mood": "Rem Belanja!",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Eits, tahan dulu jempol checkout-nya sayang! Kasih napas dulu dompet sama abang kurirnya!"
+      ],
+      [
+        "Hayo baru aja jajan di SakuraShop kan? Tunggu cooldown toko dulu baru belanja lagi ya!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_eat",
+    "speaker": "MC",
+    "mood": "Masih Kenyang",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Waduh baru aja makan besar! Kalo makan lagi sekarang yang ada malah ketiduran di atas keyboard."
+      ]
+    ]
+  },
+  {
+    "id": "limit_coffee",
+    "speaker": "Ayang",
+    "mood": "Polisi Kafein",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Sayang, TARUH ES KOPINYA! Tangan kamu udah gemeteran lebih kenceng dari keyboard mekanikal!"
+      ],
+      [
+        "Stop ngopi dulu bentar ya! Minum air putih dulu biar jantung gak deg-degan 200 BPM!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_laundry",
+    "speaker": "MC",
+    "mood": "Masih Wangi",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Baju barusan aja masih anget keluar dari pengering. Tunggu beberapa jam dulu baru nyuci lagi."
+      ]
+    ]
+  },
+  {
+    "id": "limit_dark_gig",
+    "speaker": "Ayang",
+    "mood": "Jangan Nekat!",
+    "color": "#ff85b8",
+    "variants": [
+      [
+        "Satu proyek gelap hari ini udah cukup bikin jantung copot! Tiarap dulu sampai besok sebelum IP kamu dilacak!"
+      ]
+    ]
+  },
+  {
+    "id": "limit_odd_job",
+    "speaker": "MC",
+    "mood": "Kaki Pegel Pol",
+    "color": "#8be9fd",
+    "variants": [
+      [
+        "Udah 2 kali kerja serabutan aneh hari ini... kaki gw udah kayak agar-agar. Lanjut besok aja deh!"
       ]
     ]
   }

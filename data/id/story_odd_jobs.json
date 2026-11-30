@@ -1,0 +1,90 @@
+[
+  {
+    "id": "odd_sneaker_queue",
+    "title": "Joki Antre Sepatu Hype Hujan-Hujanan",
+    "sender": "Bang Randy Reseller",
+    "payout_mult": 0.90,
+    "hygiene_cost": 22,
+    "hunger_cost": 18,
+    "energy_cost": 3,
+    "time_cost": 45,
+    "result_msg": "Berdiri di genangan air jagain antrean sepatu neon norak. Kaos kaki lepek, perut keroncongan—cair +$%d!"
+  },
+  {
+    "id": "odd_muddy_dogs",
+    "title": "Ajak Jalan 7 Anjing Hiperaktif di Becek",
+    "sender": "Tante Bella (Pet Sit)",
+    "payout_mult": 1.00,
+    "hygiene_cost": 28,
+    "hunger_cost": 16,
+    "energy_cost": 4,
+    "time_cost": 50,
+    "result_msg": "Diseret 7 anjing pug basah-basahan keliling taman berlumpur. Bau anjing basah banget, tapi dapet +$%d!"
+  },
+  {
+    "id": "odd_karaoke_cables",
+    "title": "Urai 400 Kabel Mic Karaoke Lengket",
+    "sender": "Bos Anton KTV",
+    "payout_mult": 1.05,
+    "hygiene_cost": 25,
+    "hunger_cost": 18,
+    "energy_cost": 3,
+    "time_cost": 50,
+    "result_msg": "Ngesot di bawah sofa karaoke bekas tumpahan soda sambil ngurai kabel kusut. Lengket pol, 0 XP, cair +$%d!"
+  },
+  {
+    "id": "odd_boba_mascot",
+    "title": "Jadi Badut Gelas Boba di Depan Mall",
+    "sender": "Promo BobaBoom",
+    "payout_mult": 1.10,
+    "hygiene_cost": 26,
+    "hunger_cost": 20,
+    "energy_cost": 4,
+    "time_cost": 60,
+    "result_msg": "Joget sejam di dalam kostum boba busa 42°C sambil ditonjokin bocil. Mandi keringat demi +$%d!"
+  },
+  {
+    "id": "odd_warteg_dishes",
+    "title": "Cuci Gunung Piring Warteg Tengah Malam",
+    "sender": "Warteg Mbak Yuni",
+    "payout_mult": 1.15,
+    "hygiene_cost": 24,
+    "hunger_cost": 24,
+    "energy_cost": 5,
+    "time_cost": 65,
+    "result_msg": "Nyikat 200 piring bekas sambal berminyak sambil nyium bau ayam goreng tapi gak boleh makan. Lapar, lepek, +$%d!"
+  },
+  {
+    "id": "odd_cat_cafe_litter",
+    "title": "Bersihin 30 Pasir Kucing Kafe Meong",
+    "sender": "Manajer Kafe Meong",
+    "payout_mult": 1.20,
+    "hygiene_cost": 32,
+    "hunger_cost": 16,
+    "energy_cost": 4,
+    "time_cost": 55,
+    "result_msg": "Nyerok kotak pasir 30 kucing Persia yang natap penuh penghakiman. Butuh mandi 3x—dapat +$%d!"
+  },
+  {
+    "id": "odd_seblak_delivery",
+    "title": "Antar 12 Mangkok Seblak Nanjak Jalan Kaki",
+    "sender": "Seblak Merapi",
+    "payout_mult": 1.25,
+    "hygiene_cost": 20,
+    "hunger_cost": 28,
+    "energy_cost": 5,
+    "time_cost": 60,
+    "result_msg": "Nyeimbangin 12 mangkok seblak level 5 nanjak jalan kaki. Bau kencur bikin perut menjerit—cair +$%d!"
+  },
+  {
+    "id": "odd_wedding_cauldron",
+    "title": "Sikat Kuali Rendang Kondangan Raksasa",
+    "sender": "Katering Pak Haji",
+    "payout_mult": 1.35,
+    "hygiene_cost": 30,
+    "hunger_cost": 26,
+    "energy_cost": 6,
+    "time_cost": 75,
+    "result_msg": "Masuk ke dalam kuali rendang kondangan segede meja kerja bawa sabut baja. Penuh minyak bumbu & lapar, +$%d!"
+  }
+]

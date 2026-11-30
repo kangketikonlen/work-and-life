@@ -124,6 +124,10 @@ func _start_next_entry() -> void:
 		_speaker_pitch = 1.18
 	elif sp_low.contains("doctor") or sp_low.contains("dokter") or sp_low.contains("client") or sp_low.contains("klien") or sp_low.contains("hendra") or sp_low.contains("dimas") or sp_low.contains("alvin") or sp_low.contains("reza") or sp_low.contains("bagas") or sp_low.contains("broker") or sp_low.contains("landlord") or sp_low.contains("ibu kos") or sp_low.contains("hr") or sp_low.contains("boss"):
 		_speaker_pitch = 0.86
+	elif sp_low.contains("raka") or sp_low.contains("friend") or sp_low.contains("sobat"):
+		_speaker_pitch = 0.96
+	elif sp_low.contains("hacker") or sp_low.contains("neko") or sp_low.contains("phantom") or sp_low.contains("shadowboard"):
+		_speaker_pitch = 0.90
 	elif sp_low.contains("narrator") or sp_low.contains("narator"):
 		_speaker_pitch = 0.94
 	else:

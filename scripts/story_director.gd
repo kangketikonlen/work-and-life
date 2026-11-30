@@ -30,10 +30,32 @@ func _ready() -> void:
 	continue_btn.pressed.connect(_on_intro_continue)
 	GameState.time_ticked.connect(_on_time_ticked)
 	GameState.stats_changed.connect(_on_stats_changed)
+	GameState.vn_monologue_finished.connect(_on_vn_monologue_finished)
+
+	intro_overlay.visible = false
+	if GameState.tutorial_step >= 3:
+		life_dock.modulate.a = 1.0
+		if not GameState.desktop_story_snapshot.is_empty():
+			var snap := GameState.desktop_story_snapshot
+			_fired_events = snap.get("_fired_events", {}).duplicate(true)
+			_used_random_msgs.clear()
+			for m in snap.get("_used_random_msgs", []):
+				_used_random_msgs.append(str(m))
+			_used_random_events.clear()
+			for ev in snap.get("_used_random_events", []):
+				_used_random_events.append(str(ev))
+		return
 
 	life_dock.modulate.a = 0.35
-	intro_overlay.visible = false
 	call_deferred("_trigger_gig_tutorial")
+
+
+func export_snapshot() -> Dictionary:
+	return {
+		"_fired_events": _fired_events.duplicate(true),
+		"_used_random_msgs": _used_random_msgs.duplicate(),
+		"_used_random_events": _used_random_events.duplicate()
+	}
 
 
 func _on_stats_changed() -> void:
@@ -74,68 +96,85 @@ func _trigger_relationship_tutorial() -> void:
 	GameState.client_interruption_triggered.emit(event_data)
 
 
+func _on_vn_monologue_finished() -> void:
+	if not is_inside_tree():
+		return
+	if GameState.dark_gigs_completed >= 2 and not GameState.story_flags.get("hacker_event_fired", false) and not GameState.hacker_unlocked:
+		if GameState.is_deploy_pending or GameState.is_popup_active:
+			return
+		if GameState.pending_ending == "" and GameState.game_over_reason == "":
+			await get_tree().create_timer(0.35).timeout
+			if is_inside_tree() and not GameState.is_vn_active and not GameState.is_deploy_pending and not GameState.is_popup_active:
+				GameState.trigger_secret_hacker_event()
+
+
 func _on_time_ticked(day: int, hour: int, _minute: int) -> void:
 	if GameState.tutorial_step < 3 or GameState.is_paused:
 		return
 
-	# Day 2-7 random ambient messages in MessageWindow (non-blocking)
-	if day >= 2:
+	# Secret Hacker Confidant event once MC completes 2 Dark Projects
+	if GameState.dark_gigs_completed >= 2 and not GameState.story_flags.get("hacker_event_fired", false) and not GameState.hacker_unlocked:
+		if GameState.trigger_secret_hacker_event():
+			return
+
+	# Day 2-7 (and all of Week 2+) random ambient messages in MessageWindow (non-blocking)
+	if GameState.current_week > 1 or day >= 2:
 		for msg_hour in AMBIENT_MSG_HOURS:
-			var key := "d%d_msg_%d" % [day, msg_hour]
+			var key := "w%d_d%d_msg_%d" % [GameState.current_week, day, msg_hour]
 			if hour >= msg_hour and not _fired_events.has(key):
 				_fired_events[key] = true
 				_emit_random_ambient_message()
 				break
 
-	# Scheduled milestone events (priority over random events)
-	if day == 2 and hour >= 14 and not _fired_events.has("d2_scope"):
+	# Scheduled Week 1 milestone events (priority over random events)
+	if GameState.current_week == 1 and day == 2 and hour >= 14 and not _fired_events.has("d2_scope"):
 		_fired_events["d2_scope"] = true
 		if not GameState.active_gig_deployed:
 			GameState.trigger_random_client_ping()
 			return
 
-	# Day 2 near end of day: Mom calls asking for $200 for sick sister (side quest until Day 4)
-	if day == 2 and hour >= 21 and not GameState.story_flags.get("d2_mom_call_fired", false):
+	# Day 2 near end of day (Week 1): Mom calls asking for $200 for sick sister (side quest until Day 4)
+	if GameState.current_week == 1 and day == 2 and hour >= 21 and not GameState.story_flags.get("d2_mom_call_fired", false):
 		GameState.trigger_mom_call_event()
 		return
 
-	# Day 3 near end of day: Partner calls from vet ER asking for $2000 for cat's cancer surgery (deadline Day 4)
-	if day == 3 and hour >= 21 and not GameState.story_flags.get("d3_partner_cat_fired", false):
+	# Day 3 near end of day (Week 1): Partner calls from vet ER asking for $2000 for cat's cancer surgery (deadline Day 4)
+	if GameState.current_week == 1 and day == 3 and hour >= 21 and not GameState.story_flags.get("d3_partner_cat_fired", false):
 		GameState.trigger_partner_cat_event()
 		return
 
-	# Day 5 morning: Client VIP Bounty side quest (ship 2 clean 0-bug builds by Day 6 for +$500)
+	# Day 5 morning (Every Week): Client VIP Bounty side quest (ship 2 clean 0-bug builds by Day 6 for +$500)
 	if day == 5 and (hour >= 10 or (hour == 9 and _minute >= 30)) and not GameState.story_flags.get("d5_vip_bounty_fired", false):
 		GameState.trigger_vip_bounty_event()
 		return
 
-	# Day 6 afternoon: Ibu Kos / Landlord Deal (fix shop or pay $150 -> -$200 Sunday rent discount)
+	# Day 6 afternoon (Every Week): Ibu Kos / Landlord Deal (fix shop or pay $150 -> -$200 Sunday rent discount)
 	if day == 6 and hour >= 15 and not GameState.story_flags.get("d6_landlord_deal_fired", false):
 		GameState.trigger_landlord_deal_event()
 		return
 
-	if day == 4 and hour >= 19 and not _fired_events.has("d4_dinner"):
+	if GameState.current_week == 1 and day == 4 and hour >= 19 and not _fired_events.has("d4_dinner"):
 		_fired_events["d4_dinner"] = true
 		GameState.is_paused = true
 		var event_data = StoryData.get_story("story_events", "evt_d4_dinner")
 		GameState.client_interruption_triggered.emit(event_data)
 		return
 
-	if day == 6 and hour >= 21 and not _fired_events.has("d6_friend"):
+	if GameState.current_week == 1 and day == 6 and hour >= 21 and not _fired_events.has("d6_friend"):
 		_fired_events["d6_friend"] = true
 		GameState.is_paused = true
 		var event_data = StoryData.get_story("story_events", "evt_d6_friend")
 		GameState.client_interruption_triggered.emit(event_data)
 		return
 
-	# Daily random choice events across Days 2-7 (morning every day + afternoon on Days 3, 5, 7)
-	if day >= 2:
-		var am_key := "d%d_rand_am" % day
+	# Daily random choice events across Days 2-7 (and all of Week 2+)
+	if GameState.current_week > 1 or day >= 2:
+		var am_key := "w%d_d%d_rand_am" % [GameState.current_week, day]
 		if hour >= 11 and not _fired_events.has(am_key):
 			_fired_events[am_key] = true
 			_trigger_random_event()
 			return
-		var pm_key := "d%d_rand_pm" % day
+		var pm_key := "w%d_d%d_rand_pm" % [GameState.current_week, day]
 		if day in [3, 5, 7] and hour >= 16 and not _fired_events.has(pm_key):
 			_fired_events[pm_key] = true
 			_trigger_random_event()

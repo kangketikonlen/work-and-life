@@ -42,20 +42,20 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = 12.0
-offset_right = -14.0
-offset_bottom = -12.0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 16
 
 [node name="TopHUD" type="PanelContainer" parent="MainLayout" unique_id=1047226486]
 layout_mode = 2
 
 [node name="HUDRow" type="HBoxContainer" parent="MainLayout/TopHUD" unique_id=419151402]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 16
 
 [node name="ClockLabel" type="Label" parent="MainLayout/TopHUD/HUDRow" unique_id=1362362222]
 layout_mode = 2
@@ -71,7 +71,7 @@ size_flags_horizontal = 3
 
 [node name="StatsGroup" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 16
 
 [node name="EnergyBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/StatsGroup"]
 layout_mode = 2
@@ -150,7 +150,7 @@ layout_mode = 2
 
 [node name="BondsGroup" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 16
 
 [node name="PartnerBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/BondsGroup"]
 layout_mode = 2
@@ -206,30 +206,96 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 14
 text = "70"
 
+[node name="FriendBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/BondsGroup"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/BondsGroup/FriendBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/BondsGroup/FriendBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "60"
+
+[node name="HackerBadge" type="HBoxContainer" parent="MainLayout/TopHUD/HUDRow/BondsGroup"]
+visible = false
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="MainLayout/TopHUD/HUDRow/BondsGroup/HackerBadge"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="MainLayout/TopHUD/HUDRow/BondsGroup/HackerBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "55"
+
 [node name="HudSpacerR" type="Control" parent="MainLayout/TopHUD/HUDRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LangBtn" type="Button" parent="MainLayout/TopHUD/HUDRow"]
-custom_minimum_size = Vector2(44, 30)
+[node name="SkillsBtn" type="Button" parent="MainLayout/TopHUD/HUDRow"]
+custom_minimum_size = Vector2(108, 32)
 layout_mode = 2
-tooltip_text = "Switch Language (ID / EN)"
-text = "ID"
+tooltip_text = "Open Developer Skill Tree"
+text = "Lv.1 • Skills"
 
-[node name="MuteBtn" type="Button" parent="MainLayout/TopHUD/HUDRow"]
-custom_minimum_size = Vector2(36, 30)
+[node name="LearnBtn" type="Button" parent="MainLayout/TopHUD/HUDRow"]
+custom_minimum_size = Vector2(118, 32)
 layout_mode = 2
-tooltip_text = "Toggle Sound"
+tooltip_text = "Learn Programming Languages"
+text = "Learn (1/8)"
+
+[node name="QuestBtn" type="Button" parent="MainLayout/TopHUD/HUDRow"]
+visible = false
+custom_minimum_size = Vector2(118, 32)
+layout_mode = 2
+tooltip_text = "Open Side Quest Journal"
+text = "Quests (1!)"
+
+[node name="AlertDot" type="PanelContainer" parent="MainLayout/TopHUD/HUDRow/QuestBtn"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -12.0
+offset_top = -7.0
+offset_right = 8.0
+offset_bottom = 13.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="DotLabel" type="Label" parent="MainLayout/TopHUD/HUDRow/QuestBtn/AlertDot"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="WorkspaceSplit" type="HBoxContainer" parent="MainLayout" unique_id=1766616713]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 18
 
 [node name="LeftColumn" type="VBoxContainer" parent="MainLayout/WorkspaceSplit"]
-custom_minimum_size = Vector2(265, 0)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 14
 
 [node name="MessageWindow" parent="MainLayout/WorkspaceSplit/LeftColumn" unique_id=1487470584 instance=ExtResource("3_5c1be")]
 layout_mode = 2
@@ -240,7 +306,7 @@ layout_mode = 2
 
 [node name="ShopVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel"]
 layout_mode = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 10
 
 [node name="ShopTitle" type="Label" parent="MainLayout/WorkspaceSplit/LeftColumn/ShopPanel/ShopVBox"]
 layout_mode = 2
@@ -269,12 +335,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="LifeDock" type="PanelContainer" parent="MainLayout/WorkspaceSplit" unique_id=1026041794]
-custom_minimum_size = Vector2(270, 0)
+custom_minimum_size = Vector2(305, 0)
 layout_mode = 2
 
 [node name="DockVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock" unique_id=881326509]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 9
 
 [node name="DockTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox" unique_id=763926934]
 layout_mode = 2
@@ -298,6 +364,10 @@ text = "Do Laundry (-$20, +45 Hyg)"
 layout_mode = 2
 text = "Text Partner (+12 Bond, +14 San)"
 
+[node name="HangoutBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+layout_mode = 2
+text = "Hang Out (1/Day, 60m)"
+
 [node name="SleepBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox" unique_id=1914666645]
 layout_mode = 2
 text = "Sleep Until 08:00 (End Day)"
@@ -318,141 +388,15 @@ visible = false
 layout_mode = 2
 text = "Search New Gig (30m)"
 
+[node name="OddJobBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
+visible = false
+layout_mode = 2
+text = "Odd Jobs (Quick Cash)"
+
 [node name="DarkGigBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
 visible = false
 layout_mode = 2
 text = "Darknet Gig (20m)"
-
-[node name="QuestScroll" type="ScrollContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox"]
-visible = false
-layout_mode = 2
-size_flags_vertical = 3
-horizontal_scroll_mode = 0
-
-[node name="QuestList" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="SideQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
-visible = false
-layout_mode = 2
-
-[node name="QuestMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard"]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 6
-
-[node name="QuestVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="QuestTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "SIDE QUEST (Due: Day 4)"
-
-[node name="QuestDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Send $200 to Mom for sister's medicine"
-autowrap_mode = 3
-
-[node name="SendMomBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
-layout_mode = 2
-text = "Send $200 to Mom"
-
-[node name="PartnerQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
-visible = false
-layout_mode = 2
-
-[node name="CatMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard"]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 6
-
-[node name="CatVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="CatTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "CAT ER QUEST (Due: Day 4)"
-
-[node name="CatDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Send $2000 for Partner's cat cancer surgery"
-autowrap_mode = 3
-
-[node name="SendCatBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
-layout_mode = 2
-text = "Send $2000 (Cat ER)"
-
-[node name="VipQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
-visible = false
-layout_mode = 2
-
-[node name="VipMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard"]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 6
-
-[node name="VipVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard/VipMargin"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="VipTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard/VipMargin/VipVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "VIP BOUNTY (Due: Day 6)"
-
-[node name="VipDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/VipQuestCard/VipMargin/VipVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Ship 2 clean (0-bug) gigs for +$500 (0/2)"
-autowrap_mode = 3
-
-[node name="LandlordQuestCard" type="PanelContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList"]
-visible = false
-layout_mode = 2
-
-[node name="LandlordMargin" type="MarginContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard"]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 6
-
-[node name="LandlordVBox" type="VBoxContainer" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="LandlordTitle" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "RENT DEAL (Due: Day 7)"
-
-[node name="LandlordDesc" type="Label" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Fix shop (90m) or pay $150 -> -$200 rent"
-autowrap_mode = 3
-
-[node name="FixShopBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
-layout_mode = 2
-text = "Fix Shop (-20 Nrg, 90m)"
-
-[node name="PayLandlordBtn" type="Button" parent="MainLayout/WorkspaceSplit/LifeDock/DockVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
-layout_mode = 2
-text = "Pay Arrears (-$150, 10m)"
 
 [node name="BottomBar" type="HBoxContainer" parent="MainLayout" unique_id=418007766]
 layout_mode = 2
@@ -463,6 +407,349 @@ size_flags_horizontal = 3
 text = "Mash keys to code • Balance cash, needs & relationships before Day 7"
 clip_text = true
 text_overrun_behavior = 3
+
+[node name="QuestModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.12, 0.72)
+
+[node name="QuestCenter" type="CenterContainer" parent="QuestModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuestPanel" type="PanelContainer" parent="QuestModal/QuestCenter"]
+custom_minimum_size = Vector2(640, 520)
+layout_mode = 2
+
+[node name="QuestPanelMargin" type="MarginContainer" parent="QuestModal/QuestCenter/QuestPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="QuestModalVBox" type="VBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="QuestHeader" type="HBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QuestHeaderIcon" type="TextureRect" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestHeader"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="QuestModalTitle" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "SIDE QUEST JOURNAL"
+
+[node name="QuestCloseBtn" type="Button" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestHeader"]
+custom_minimum_size = Vector2(88, 34)
+layout_mode = 2
+text = "Close"
+
+[node name="QuestModalSubtitle" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Track urgent favors, VIP bounties & rent deals before their deadlines!"
+autowrap_mode = 3
+
+[node name="QuestScroll" type="ScrollContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="QuestList" type="VBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="QuestEmptyLabel" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "No side quests right now."
+horizontal_alignment = 1
+
+[node name="SideQuestCard" type="PanelContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="QuestMargin" type="MarginContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/SideQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="QuestVBox" type="VBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="QuestTitle" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "SIDE QUEST (Due: Day 4)"
+
+[node name="QuestDesc" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Send $200 to Mom for sister's medicine"
+autowrap_mode = 3
+
+[node name="SendMomBtn" type="Button" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/SideQuestCard/QuestMargin/QuestVBox"]
+layout_mode = 2
+text = "Send $200 to Mom"
+
+[node name="PartnerQuestCard" type="PanelContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="CatMargin" type="MarginContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/PartnerQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="CatVBox" type="VBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CatTitle" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "CAT ER QUEST (Due: Day 4)"
+
+[node name="CatDesc" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Send $2000 for Partner's cat cancer surgery"
+autowrap_mode = 3
+
+[node name="SendCatBtn" type="Button" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/PartnerQuestCard/CatMargin/CatVBox"]
+layout_mode = 2
+text = "Send $2000 (Cat ER)"
+
+[node name="VipQuestCard" type="PanelContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="VipMargin" type="MarginContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/VipQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VipVBox" type="VBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/VipQuestCard/VipMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VipTitle" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/VipQuestCard/VipMargin/VipVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "VIP BOUNTY (Due: Day 6)"
+
+[node name="VipDesc" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/VipQuestCard/VipMargin/VipVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Ship 2 clean (0-bug) gigs for +$500 (0/2)"
+autowrap_mode = 3
+
+[node name="LandlordQuestCard" type="PanelContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList"]
+visible = false
+layout_mode = 2
+
+[node name="LandlordMargin" type="MarginContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/LandlordQuestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="LandlordVBox" type="VBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LandlordTitle" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "RENT DEAL (Due: Day 7)"
+
+[node name="LandlordDesc" type="Label" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Fix shop (90m) or pay $150 -> -$200 rent"
+autowrap_mode = 3
+
+[node name="LandlordBtns" type="HBoxContainer" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FixShopBtn" type="Button" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox/LandlordBtns"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fix Shop (-20 Nrg, 90m)"
+
+[node name="PayLandlordBtn" type="Button" parent="QuestModal/QuestCenter/QuestPanel/QuestPanelMargin/QuestModalVBox/QuestScroll/QuestList/LandlordQuestCard/LandlordMargin/LandlordVBox/LandlordBtns"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pay Arrears (-$150, 10m)"
+
+[node name="LearnModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.12, 0.72)
+
+[node name="LearnCenter" type="CenterContainer" parent="LearnModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LearnPanel" type="PanelContainer" parent="LearnModal/LearnCenter"]
+custom_minimum_size = Vector2(680, 560)
+layout_mode = 2
+
+[node name="LearnPanelMargin" type="MarginContainer" parent="LearnModal/LearnCenter/LearnPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="LearnModalVBox" type="VBoxContainer" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LearnHeader" type="HBoxContainer" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin/LearnModalVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LearnHeaderIcon" type="TextureRect" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin/LearnModalVBox/LearnHeader"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="LearnModalTitle" type="Label" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin/LearnModalVBox/LearnHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "PROGRAMMING LANGUAGE COURSES"
+
+[node name="LearnCloseBtn" type="Button" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin/LearnModalVBox/LearnHeader"]
+custom_minimum_size = Vector2(88, 34)
+layout_mode = 2
+text = "Close"
+
+[node name="LearnModalSubtitle" type="Label" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin/LearnModalVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Spend cash, energy & time to study programming languages (0/8 learned)."
+autowrap_mode = 3
+
+[node name="LearnScroll" type="ScrollContainer" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin/LearnModalVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LearnList" type="VBoxContainer" parent="LearnModal/LearnCenter/LearnPanel/LearnPanelMargin/LearnModalVBox/LearnScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SkillsModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.12, 0.72)
+
+[node name="SkillsCenter" type="CenterContainer" parent="SkillsModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SkillsPanel" type="PanelContainer" parent="SkillsModal/SkillsCenter"]
+custom_minimum_size = Vector2(880, 560)
+layout_mode = 2
+
+[node name="SkillsPanelMargin" type="MarginContainer" parent="SkillsModal/SkillsCenter/SkillsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="SkillsModalVBox" type="VBoxContainer" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SkillsHeader" type="HBoxContainer" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin/SkillsModalVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SkillsHeaderIcon" type="TextureRect" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin/SkillsModalVBox/SkillsHeader"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="SkillsModalTitle" type="Label" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin/SkillsModalVBox/SkillsHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "DEVELOPER SKILL TREE"
+
+[node name="SkillsCloseBtn" type="Button" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin/SkillsModalVBox/SkillsHeader"]
+custom_minimum_size = Vector2(88, 34)
+layout_mode = 2
+text = "Close"
+
+[node name="SkillsModalSubtitle" type="Label" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin/SkillsModalVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Lv.1 Junior Freelancer • XP 0/100 • Available SP: 0"
+autowrap_mode = 3
+
+[node name="SkillsScroll" type="ScrollContainer" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin/SkillsModalVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SkillsColumns" type="HBoxContainer" parent="SkillsModal/SkillsCenter/SkillsPanel/SkillsPanelMargin/SkillsModalVBox/SkillsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
 
 [node name="VNDialogueBox" parent="." instance=ExtResource("5_vnbox")]
 layout_mode = 1
@@ -506,6 +793,11 @@ bbcode_enabled = true
 
 [node name="NextDayBtn" type="Button" parent="DayLedger/LedgerMargin/LedgerVBox" unique_id=1503344170]
 layout_mode = 2
+
+[node name="RetireEndingBtn" type="Button" parent="DayLedger/LedgerMargin/LedgerVBox"]
+visible = false
+layout_mode = 2
+text = "Retire & View Ending"
 
 [node name="IntroOverlay" type="PanelContainer" parent="." unique_id=910055093]
 layout_mode = 1

@@ -23,14 +23,14 @@ grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="MainPanel" unique_id=1823652278]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
 
 [node name="VBox" type="VBoxContainer" parent="MainPanel/Margin" unique_id=367687797]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="TopBar" type="HBoxContainer" parent="MainPanel/Margin/VBox" unique_id=1074781976]
 layout_mode = 2

@@ -53,7 +53,7 @@
       }
     ],
     "story": "Rushed to the ER after collapsing from starvation at your desk, you wake up to the sterile beep of an IV drip and Mom sitting beside your bed—eyes red, jaw set.\n\nAfter hearing the doctor's warning, Mom makes the decision for you. She cancels your lease, packs your laptop away, and moves you back under her roof. Every meal, every hour, every choice is now scheduled by her.\n\nYou survived—but your freelance dream is over.",
-    "tip": "Tip: Order meals before Hunger drops too low—GoTek Sub cuts every meal down to $20."
+    "tip": "Tip: Order meals before Hunger drops too low—GoTek Sub cuts every meal down to {$gotek_meal}."
   },
   {
     "id": "GAMEOVER_ENERGY",
@@ -282,6 +282,6 @@
       }
     ],
     "story": "After too many ignored calls and broken promises, the bond with home quietly snaps for good.\n\nYears pass. You achieve real success, earn more than enough, and even build a family of your own. On paper, your life looks complete.\n\nYet deep down, the guilt of losing Mom never fades—and no matter how much you achieve, you are never truly happy.",
-    "tip": "Tip: Stay kind to Mom and prioritize sending the $200 for your sister's medicine before Day 4 ends."
+    "tip": "Tip: Stay kind to Mom and prioritize sending the {$mom_quest} for your sister's medicine before Day 4 ends."
   }
 ]

@@ -15,8 +15,27 @@ Hover any icon in the top bar for live tooltips and danger warnings (numbers tur
 | **Hygiene (`BRS`)** | Drains hourly; low hygiene accelerates Sanity drain. Restore via **Do Laundry / Nyuci** (`+45`). |
 | **Sanity (`WRS`)** | Affected by fatigue, bugs, crunch, and Darknet gigs. Restore via **Text Partner**, **Laundry**, **Sleep**, or **Netplik** (`+1/tick`). Hitting `0` triggers `GAMEOVER_SANITY`. |
 | **Partner (`Ayang`)** | Maintained by **Text Partner / Chat Ayang** (triggers flirty/spicy chatlog replies!), dates, and her Day 3 quest. Hitting `0` triggers `GAMEOVER_PARTNER`. |
-| **Client (`Klien`)** | Maintained by shipping clean 0-bug builds and avoiding Darknet heat. Hitting `0` triggers `GAMEOVER_CLIENT`. |
-| **Mom (`Emak`)** | Maintained through Mom's Day 2 quest and care-package events. Hitting `0` triggers `GAMEOVER_MOM`. |
+| **Client (`Klien`)** | Maintained by shipping clean 0-bug builds, hanging out, and avoiding Darknet heat. Hitting `0` triggers `GAMEOVER_CLIENT`. |
+| **Mom (`Emak`)** | Maintained through Mom's Day 2 quest, care-package events, and daily hangouts. Hitting `0` triggers `GAMEOVER_MOM`. |
+| **Raka (`Sobat`)** | Best friend & morale anchor. Maintained through daily hangouts and Day 6 support. |
+
+---
+
+## Daily Confidant Hangouts & Social Links (Unlocks Day 2)
+Once per day, click **Hang Out (1/Day, 60m)** in the Life & Chores dock to enter the dedicated **Hangout Scene** (`-8 Energy`, `60m`, free; simulation clock & survival decay pause safely throughout the hangout):
+- Choose 1 of 4 Confidants — **Mom (`III THE EMPRESS`)**, **Raka (`VII THE CHARIOT`)**, **Girlfriend (`VI THE LOVERS`)**, or **Pak Hendra / Client (`V THE HIEROPHANT`)** — plus the **Secret Hacker Confidant (`NekoPhantom — XV THE DEVIL`)** unlocked after completing 2 Dark Projects.
+- **25 Unique ~2-Minute Songs & Per-Rank Variety:** Every confidant has **5 unique ~2-minute OGG songs** (one for each Social Link Rank `1` through `5`, escalating BPM, chords, Hold Notes, and `4 → 8` heavy Hip-Hop 808 bass drops for Hacker!).
+- **Tap & Hold Rhythm Mechanics:** Tap `D`/`F`/`J`/`K` (or Arrow Keys / click lanes) for normal notes, **hold** glowing long ribbons through the tail for `HOLD PERFECT!` bonuses, and press `ESC` anytime to Pause, Restart, or Give Up.
+- **Persona-Style Arcana Ceremonies:** Your very first hangout with a confidant triggers a dedicated **Confidant Awakening** scene, and reaching **Rank 5 (`MAX`)** triggers an **Ultimate Bond Awakened** ceremony!
+- **Score-Based Social Link Ranks (`Rank 1 [LOW]` to `Rank 5 [MAX]`):**
+  - High grades (`S`/`A`) rapidly boost Social Link XP, Rank, Bond, and Sanity toward **MAX Rank**.
+  - Low grades (`D`) penalize XP, Bond, and Sanity, pushing confidants down to **LOW Rank**.
+- **MAX Rank Passive Perks:**
+  - **Mom (MAX):** Slows hourly Hunger drain (`4.5 → 3.8`).
+  - **Raka (MAX):** Cuts base hourly Sanity drain in half (`1.0 → 0.5`).
+  - **Girlfriend (MAX):** `Text Partner` grants `+16 Bond, +18 Sanity` (up from `+12/+14`).
+  - **Client (MAX):** Normal freelance gig payouts gain `+20%` (`+10%` at Rank 4).
+  - **Secret Confidant — NekoPhantom (`XV THE DEVIL`, 136 BPM Heavy-Drop Hip-Hop):** Unlocks via an encrypted ShadowBoard event after completing **2 Dark Projects**. Reaching **MAX Rank** boosts Darknet payouts by **`+30%`** (`+15%` at Rank 4) and cuts Darknet Sanity/Client-Trust penalties in half!
 
 ---
 

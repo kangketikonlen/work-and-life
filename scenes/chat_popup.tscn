@@ -78,4 +78,9 @@ autowrap_mode = 3
 layout_mode = 2
 autowrap_mode = 3
 
+[node name="CloseBtn" type="Button" parent="PopupPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+text = "Close"
+
 [node name="PingSFX" type="AudioStreamPlayer" parent="PopupPanel/Margin/VBox" unique_id=1516576313]

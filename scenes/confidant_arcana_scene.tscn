@@ -1,0 +1,199 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/confidant_arcana_scene.gd" id="1_arcana"]
+[ext_resource type="Script" path="res://scripts/arcana_stage_fx.gd" id="2_fx"]
+[ext_resource type="Script" path="res://scripts/chibi_avatar.gd" id="3_chibi"]
+[ext_resource type="PackedScene" path="res://scenes/vn_dialogue_box.tscn" id="4_vn"]
+
+[node name="ConfidantArcanaScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_arcana")
+
+[node name="ArcanaStageFX" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_fx")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="BadgePanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="BadgeMargin" type="MarginContainer" parent="TopBar/BadgePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 4
+
+[node name="BadgeLabel" type="Label" parent="TopBar/BadgePanel/BadgeMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "CONFIDANT ESTABLISHED"
+
+[node name="Spacer" type="Control" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LangBtn" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+text = "ID"
+
+[node name="MuteBtn" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+
+[node name="CardCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 56.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ArcanaCard" type="PanelContainer" parent="CardCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="CardMargin" type="MarginContainer" parent="CardCenter/ArcanaCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="CardVBox" type="VBoxContainer" parent="CardCenter/ArcanaCard/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ArcanaHeader" type="HBoxContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="NumeralLabel" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/ArcanaHeader"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "VII"
+
+[node name="ArcanaNameLabel" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/ArcanaHeader"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "THE CHARIOT"
+
+[node name="AvatarCenter" type="CenterContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+layout_mode = 2
+
+[node name="ChibiAvatar" type="Control" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/AvatarCenter"]
+custom_minimum_size = Vector2(112, 112)
+layout_mode = 2
+script = ExtResource("3_chibi")
+
+[node name="ConfidantNameLabel" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Raka"
+horizontal_alignment = 1
+
+[node name="ArcanaSubLabel" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Brotherhood & Unstoppable Hype"
+horizontal_alignment = 1
+
+[node name="StarsRow" type="HBoxContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="RankBannerLabel" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "RANK 2 / 5"
+horizontal_alignment = 1
+
+[node name="OathPanel" type="PanelContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+layout_mode = 2
+
+[node name="OathMargin" type="MarginContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/OathPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="OathLabel" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/OathPanel/OathMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "I am thou, thou art I..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PerkPanel" type="PanelContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+visible = false
+layout_mode = 2
+
+[node name="PerkMargin" type="MarginContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/PerkPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="PerkVBox" type="VBoxContainer" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/PerkPanel/PerkMargin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PerkTitle" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/PerkPanel/PerkMargin/PerkVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "ULTIMATE PERK UNLOCKED"
+horizontal_alignment = 1
+
+[node name="PerkDesc" type="Label" parent="CardCenter/ArcanaCard/CardMargin/CardVBox/PerkPanel/PerkMargin/PerkVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Perk details"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueBtn" type="Button" parent="CardCenter/ArcanaCard/CardMargin/CardVBox"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Begin Hangout ->"
+
+[node name="VNDialogueBox" parent="." instance=ExtResource("4_vn")]
+layout_mode = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.1, 1)

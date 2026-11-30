@@ -1,5 +1,7 @@
 extends Control
 
+signal boss_battle_requested(bug_count: int)
+
 const AnimeUITheme := preload("res://scripts/anime_ui_theme.gd")
 
 @onready var main_panel: PanelContainer = $MainPanel
@@ -526,6 +528,10 @@ var _target_code: String = ""
 # Each entry: {"text": String, "err": bool}
 var _segments: Array[Dictionary] = []
 var _post_deploy_note: String = ""
+var _caret_visible: bool = true
+var _caret_blink_accum: float = 0.0
+var _last_caret_rendered: bool = false
+const CARET_BLINK_INTERVAL := 0.52
 
 
 func _ready() -> void:
@@ -537,11 +543,15 @@ func _ready() -> void:
 
 	code_output.bbcode_enabled = true
 	code_output.scroll_following = true
-	_apply_template_for_active_gig()
-	_rebuild_target_code(true)
-	_render_code_output()
-	gig_progress.value = 0.0
-	submit_btn.disabled = true
+	code_output.mouse_default_cursor_shape = Control.CURSOR_IBEAM
+	if not GameState.desktop_ide_snapshot.is_empty():
+		import_snapshot(GameState.desktop_ide_snapshot)
+	else:
+		_apply_template_for_active_gig()
+		_rebuild_target_code(true)
+		_render_code_output()
+		gig_progress.value = 0.0
+		submit_btn.disabled = true
 	submit_btn.pressed.connect(_on_submit_pressed)
 	GameState.live_tick_processed.connect(_on_live_tick_processed)
 	GameState.client_ping_resolved.connect(_on_client_ping_resolved)
@@ -549,7 +559,73 @@ func _ready() -> void:
 	GameState.day_ended.connect(_on_day_ended)
 	StoryData.language_changed.connect(func(_l: String) -> void: _refresh_localized_labels())
 	_refresh_localized_labels()
-	_update_status()
+	if not is_deployed:
+		_update_status()
+
+
+func _process(delta: float) -> void:
+	var can_blink := not is_completed and not is_deployed and not GameState.is_paused and GameState.tutorial_step >= 2
+	if not can_blink:
+		if _last_caret_rendered:
+			_caret_visible = false
+			_render_code_output()
+		return
+	_caret_blink_accum += delta
+	if _caret_blink_accum >= CARET_BLINK_INTERVAL:
+		_caret_blink_accum = fmod(_caret_blink_accum, CARET_BLINK_INTERVAL)
+		_caret_visible = not _caret_visible
+		_render_code_output()
+	elif not _last_caret_rendered and _caret_visible:
+		_render_code_output()
+
+
+func export_snapshot() -> Dictionary:
+	return {
+		"total_chars_typed": total_chars_typed,
+		"bug_count": bug_count,
+		"is_completed": is_completed,
+		"is_deployed": is_deployed,
+		"has_triggered_midgig_ping": has_triggered_midgig_ping,
+		"_last_scope_multiplier": _last_scope_multiplier,
+		"_normal_gig_counter": _normal_gig_counter,
+		"_dark_gig_counter": _dark_gig_counter,
+		"_active_template": _active_template.duplicate(true),
+		"_target_code": _target_code,
+		"_segments": _segments.duplicate(true),
+		"_post_deploy_note": _post_deploy_note,
+		"gig_progress_val": gig_progress.value,
+		"status_text": status_label.text
+	}
+
+
+func import_snapshot(snap: Dictionary) -> void:
+	total_chars_typed = int(snap.get("total_chars_typed", 0))
+	bug_count = int(snap.get("bug_count", 0))
+	is_completed = bool(snap.get("is_completed", false))
+	is_deployed = bool(snap.get("is_deployed", false))
+	_awaiting_deploy_result = false
+	_pending_submit_after_vn = false
+	has_triggered_midgig_ping = bool(snap.get("has_triggered_midgig_ping", false))
+	_last_scope_multiplier = float(snap.get("_last_scope_multiplier", 1.0))
+	_normal_gig_counter = int(snap.get("_normal_gig_counter", 0))
+	_dark_gig_counter = int(snap.get("_dark_gig_counter", 0))
+	var saved_tpl = snap.get("_active_template", {})
+	if saved_tpl is Dictionary and not saved_tpl.is_empty():
+		_active_template = saved_tpl.duplicate(true)
+	_apply_active_template_styles()
+	_target_code = str(snap.get("_target_code", ""))
+	if _target_code == "":
+		_rebuild_target_code(true)
+	_segments.clear()
+	for seg in snap.get("_segments", []):
+		if seg is Dictionary:
+			_segments.append(seg.duplicate(true))
+	_post_deploy_note = str(snap.get("_post_deploy_note", ""))
+	gig_progress.value = float(snap.get("gig_progress_val", 0.0))
+	submit_btn.disabled = is_deployed or not is_completed
+	_render_code_output()
+	if is_deployed and str(snap.get("status_text", "")) != "":
+		status_label.text = str(snap.get("status_text", ""))
 
 
 func _refresh_localized_labels() -> void:
@@ -585,25 +661,37 @@ func _apply_template_for_active_gig(preferred_types: Array = [], preferred_file:
 			chosen_dark = DARK_GIG_TEMPLATES[dark_idx]
 		_active_template = chosen_dark
 	else:
+		var learned_types: Array[String] = GameState.get_learned_gig_types()
+		var learned_pool: Array = []
+		for tpl in GIG_TEMPLATES:
+			if tpl.get("gig_type", "") in learned_types:
+				learned_pool.append(tpl)
+		if learned_pool.is_empty():
+			learned_pool = GIG_TEMPLATES
+
 		var chosen_normal: Dictionary = {}
 		if not preferred_types.is_empty():
 			var matches: Array = []
-			for tpl in GIG_TEMPLATES:
+			for tpl in learned_pool:
 				if tpl.get("gig_type", "") in preferred_types and tpl.get("filename", "") != _active_template.get("filename", ""):
 					matches.append(tpl)
 			if matches.is_empty():
-				for tpl in GIG_TEMPLATES:
+				for tpl in learned_pool:
 					if tpl.get("gig_type", "") in preferred_types:
 						matches.append(tpl)
 			if not matches.is_empty():
 				chosen_normal = matches[_normal_gig_counter % matches.size()]
 				_normal_gig_counter += 1
 		if chosen_normal.is_empty():
-			var idx := _normal_gig_counter % GIG_TEMPLATES.size()
+			var idx := _normal_gig_counter % learned_pool.size()
 			_normal_gig_counter += 1
-			chosen_normal = GIG_TEMPLATES[idx]
+			chosen_normal = learned_pool[idx]
 		_active_template = chosen_normal
 
+	_apply_active_template_styles()
+
+
+func _apply_active_template_styles() -> void:
 	var accent := Color(_active_template["accent"])
 	var editor_bg := Color(_active_template["editor_bg"])
 	var editor_border := Color(_active_template["editor_border"])
@@ -618,10 +706,10 @@ func _apply_template_for_active_gig(preferred_types: Array = [], preferred_file:
 	view_banner.add_theme_stylebox_override("panel", banner_sb)
 
 	var code_sb := AnimeUITheme.make_panel_style(Color(editor_bg, 0.97), editor_border, 12, 2, 0)
-	code_sb.content_margin_left = 14
-	code_sb.content_margin_right = 14
-	code_sb.content_margin_top = 12
-	code_sb.content_margin_bottom = 12
+	code_sb.content_margin_left = 18
+	code_sb.content_margin_right = 18
+	code_sb.content_margin_top = 14
+	code_sb.content_margin_bottom = 14
 	code_output.add_theme_stylebox_override("normal", code_sb)
 
 	GameState.set_active_gig_client(
@@ -629,6 +717,8 @@ func _apply_template_for_active_gig(preferred_types: Array = [], preferred_file:
 		_active_template.get("client_en", "Client"),
 		"darknet" if GameState.active_gig_is_dark else _active_template.get("gig_type", "backend")
 	)
+	if not GameState.active_gig_is_dark:
+		GameState.active_gig_language = GameState.get_language_for_gig_type(_active_template.get("gig_type", "database"))
 	file_tab_label.text = "%s | %s" % [_active_template["filename"], GameState.get_active_client_label()]
 	file_tab_label.add_theme_color_override("font_color", accent)
 	mode_badge_label.text = _active_template["mode_badge"]
@@ -673,6 +763,7 @@ func _input(event: InputEvent) -> void:
 		if focused != null:
 			focused.release_focus()
 
+		SoundManager.play_typing_sfx("backspace", -4.5)
 		if _delete_one_err_segment():
 			get_viewport().set_input_as_handled()
 		return
@@ -694,7 +785,8 @@ func _delete_one_err_segment() -> bool:
 			_segments[i] = {"text": clean_text, "err": false}
 			bug_count = maxi(0, bug_count - 1)
 			SoundManager.play_sfx("bug_fix", -5.0, randf_range(0.96, 1.08))
-			GameState.energy = clampf(GameState.energy - 0.5, 0.0, 100.0)
+			if not GameState.has_skill("rubber_duck_lint"):
+				GameState.energy = clampf(GameState.energy - 0.5, 0.0, 100.0)
 			GameState.stats_changed.emit()
 			if GameState.check_game_over():
 				return true
@@ -727,13 +819,17 @@ func _type_next_chunk(is_ai: bool = false) -> void:
 	_segments.append({"text": chunk, "err": is_err})
 
 	if not is_ai:
+		_caret_visible = true
+		_caret_blink_accum = 0.0
 		if is_err:
 			SoundManager.play_sfx("key_err", -5.0, randf_range(0.95, 1.05))
 		else:
-			SoundManager.play_sfx("key_click", -7.0, randf_range(0.90, 1.12))
+			var is_space_or_enter := chunk.ends_with("\n") or chunk.ends_with(" ") or chunk.strip_edges() == ""
+			SoundManager.play_typing_sfx("space" if is_space_or_enter else "alpha", -4.0)
 
 	if not is_ai:
-		GameState.energy = clampf(GameState.energy - 0.15, 0.0, 100.0)
+		var energy_step := 0.105 if GameState.has_skill("architect_zen") else 0.15
+		GameState.energy = clampf(GameState.energy - energy_step, 0.0, 100.0)
 		if GameState.check_game_over():
 			return
 		if GameState.energy < 25.0:
@@ -795,7 +891,13 @@ func _render_code_output() -> void:
 				code_output.append_text(txt)
 
 	if total_chars_typed >= _target_code.length():
+		_last_caret_rendered = false
 		code_output.append_text("\n[color=#8be9fd]// EOF — All required code written.[/color]")
+	else:
+		var show_caret := _caret_visible and not is_completed and not is_deployed and not GameState.is_paused and GameState.tutorial_step >= 2
+		_last_caret_rendered = show_caret
+		if show_caret:
+			code_output.append_text("[b][color=#ffe066]|[/color][/b]")
 
 	if _post_deploy_note != "":
 		code_output.append_text(_post_deploy_note)
@@ -824,17 +926,60 @@ func _on_submit_pressed() -> void:
 		status_label.text = StoryData.tr_ui("ide_deploying", "Deploying build...")
 	else:
 		status_label.text = StoryData.tr_ui("ide_deploying", "Deploying build...")
-		GameState.submit_gig_build(bug_count)
+		_dispatch_submit()
 
 
 func _on_vn_monologue_finished() -> void:
 	if _pending_submit_after_vn:
 		_pending_submit_after_vn = false
+		_dispatch_submit()
+
+
+func _dispatch_submit() -> void:
+	if GameState.should_trigger_boss_battle(bug_count):
+		boss_battle_requested.emit(bug_count)
+	else:
 		GameState.submit_gig_build(bug_count)
 
 
-func _reset_for_new_gig(payout: int = 450, scope_mult: float = 1.0, is_dark: bool = false, preferred_types: Array = [], preferred_file: String = "") -> void:
-	GameState.start_new_gig(payout, scope_mult, is_dark)
+func complete_after_boss_battle(outcome: Dictionary) -> void:
+	var won: bool = bool(outcome.get("victory", false))
+	var cancelled: bool = bool(outcome.get("project_cancelled", false))
+	if won:
+		for i in range(_segments.size()):
+			if _segments[i].get("err", false):
+				_segments[i]["err"] = false
+		bug_count = 0
+		_awaiting_deploy_result = true
+		submit_btn.disabled = true
+		_render_code_output()
+		GameState.submit_gig_build(0)
+	elif cancelled:
+		is_deployed = true
+		_awaiting_deploy_result = false
+		submit_btn.disabled = true
+		_post_deploy_note = (
+			"\n\n[color=#ff5555]// PROJECT CANCELLED: 3 failed boss deployments in a row ($0 payout).[/color]"
+			if StoryData.current_lang == "en"
+			else "\n\n[color=#ff5555]// PROYEK DIBATALKAN: 3x gagal deploy boss berturut-turut (Rp0).[/color]"
+		)
+		_render_code_output()
+		status_label.text = StoryData.tr_ui("ide_cancelled_status", "Project Cancelled (3 Boss Losses) — Find a new gig")
+		if GameState.tutorial_step >= 3 and not GameState.is_vn_active and GameState.pending_ending == "" and GameState.game_over_reason == "":
+			GameState.is_paused = false
+		GameState.stats_changed.emit()
+	else:
+		_awaiting_deploy_result = false
+		submit_btn.disabled = false
+		var losses := int(outcome.get("losses_after", GameState.active_gig_boss_losses))
+		status_label.text = StoryData.tr_ui("ide_boss_retry_status", "Build Ready! (Boss Defeats: %d/%d)") % [losses, GameState.MAX_BOSS_LOSS_STREAK]
+		if GameState.tutorial_step >= 3 and not GameState.is_vn_active and GameState.pending_ending == "" and GameState.game_over_reason == "":
+			GameState.is_paused = false
+		GameState.stats_changed.emit()
+
+
+func _reset_for_new_gig(payout: int = GameState.BASE_INITIAL_GIG_PAYOUT, scope_mult: float = 1.0, is_dark: bool = false, preferred_types: Array = [], preferred_file: String = "", lang_id: String = "", is_rush: bool = false) -> void:
+	GameState.start_new_gig(payout, scope_mult, is_dark, lang_id, is_rush)
 	total_chars_typed = 0
 	bug_count = 0
 	is_completed = false
@@ -853,38 +998,26 @@ func _reset_for_new_gig(payout: int = 450, scope_mult: float = 1.0, is_dark: boo
 
 
 func _on_client_ping_resolved(_accepted: bool, _event_data: Dictionary) -> void:
-	var dark_contracts := {
-		"start_dark_gig": {"payout": 750, "scope": 1.0, "label": "Auto-Bot", "file": "gacha_scalper_bot.py"},
-		"start_dark_fuzzer": {"payout": 820, "scope": 1.20, "label": "Firewall Probe", "file": "vault_fuzzer_sim.c"},
-		"start_dark_scraper": {"payout": 690, "scope": 1.0, "label": "Stealth Scraper", "file": "phantom_scraper.rb"}
-	}
+	var dark_contracts: Dictionary = GameState.DARK_GIG_CONTRACTS
 	for flag in dark_contracts.keys():
 		if GameState.story_flags.get(flag, false):
 			GameState.story_flags.erase(flag)
 			var cfg: Dictionary = dark_contracts[flag]
 			_reset_for_new_gig(cfg["payout"], cfg["scope"], true, [], cfg["file"])
-			GameState.send_ambient_message(GameState.get_active_client_label(), "Encrypted %s contract locked: %s ($%d)." % [cfg["label"], _active_template["filename"], cfg["payout"]])
+			GameState.send_ambient_message(GameState.get_active_client_label(), "Encrypted %s contract locked: %s ($%d)." % [cfg["label"], _active_template["filename"], GameState.get_scaled_gig_payout(cfg["payout"])])
 			GameState.trigger_action_monologue("search_gig_dark")
 			return
 
-	var normal_contracts := {
-		"start_standard_gig": {"payout": 320, "scope": 1.0, "mono": "search_gig_standard", "tag": "Standard", "types": []},
-		"start_rush_gig": {"payout": 480, "scope": 1.30, "mono": "search_gig_rush", "tag": "Rush (+30% scope)", "types": []},
-		"start_mvp_gig": {"payout": 420, "scope": 1.15, "mono": "search_gig_rush", "tag": "Startup App MVP (+15% scope)", "types": ["frontend", "mobile"]},
-		"start_legacy_gig": {"payout": 290, "scope": 1.0, "mono": "search_gig_standard", "tag": "DB / Pipeline Cleanup", "types": ["database", "data"]},
-		"start_agency_gig": {"payout": 360, "scope": 1.0, "mono": "search_gig_standard", "tag": "Agency Retainer", "types": ["frontend", "ios", "backend"]},
-		"start_emergency_gig": {"payout": 540, "scope": 1.35, "mono": "search_gig_rush", "tag": "Emergency Backend Patch (+35% scope)", "types": ["backend", "systems", "database"]},
-		"start_indie_gig": {"payout": 310, "scope": 1.0, "mono": "search_gig_standard", "tag": "Indie Project", "types": ["gamedev", "ios"]},
-		"start_flash_gig": {"payout": 460, "scope": 1.25, "mono": "search_gig_rush", "tag": "Flash Sale Backend/DB (+25% scope)", "types": ["backend", "database"]}
-	}
+	var normal_contracts: Dictionary = GameState.NORMAL_GIG_CONTRACTS
 	for flag in normal_contracts.keys():
 		if GameState.story_flags.get(flag, false):
 			GameState.story_flags.erase(flag)
 			var cfg: Dictionary = normal_contracts[flag]
-			_reset_for_new_gig(cfg["payout"], cfg["scope"], false, cfg["types"])
+			_reset_for_new_gig(cfg["payout"], cfg["scope"], false, cfg["types"], "", str(cfg.get("lang", "")), str(cfg.get("variant", "")) == "rush")
+			var tag_label: String = cfg.get("tag_id", cfg.get("tag", "Standard")) if StoryData.current_lang == "id" else cfg.get("tag_en", cfg.get("tag", "Standard"))
 			GameState.send_ambient_message(
 				GameState.get_active_client_label(),
-				"Gig #%02d (%s) — %s ($%d)" % [GameState.active_gig_number, _active_template["filename"], cfg["tag"], cfg["payout"]]
+				"Gig #%02d (%s) — %s ($%d)" % [GameState.active_gig_number, _active_template["filename"], tag_label, GameState.get_scaled_gig_payout(cfg["payout"])]
 			)
 			GameState.trigger_action_monologue(cfg["mono"])
 			return
@@ -938,7 +1071,7 @@ func _on_client_ping_resolved(_accepted: bool, _event_data: Dictionary) -> void:
 		status_label.text = StoryData.tr_ui("ide_coworker_status", "Shipped via Co-worker (0 Bugs)")
 		return
 
-	if _awaiting_deploy_result and not is_deployed:
+	if _awaiting_deploy_result and not is_deployed and str(_event_data.get("id", "")).begins_with("outcome_"):
 		_awaiting_deploy_result = false
 		is_deployed = true
 		if GameState.active_gig_is_dark:

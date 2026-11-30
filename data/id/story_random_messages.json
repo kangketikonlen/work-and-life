@@ -22,7 +22,7 @@
   {
     "id": "msg_landlord_ping",
     "sender": "Ibu Kos",
-    "message": "Halo mas, ngingetin halus ya: uang kosan $800 ditunggu paling lambat Minggu tengah malem. Semangat cari cuan!"
+    "message": "Halo mas, ngingetin halus ya: uang kosan {$rent} ditunggu paling lambat Minggu tengah malem. Semangat cari cuan!"
   },
   {
     "id": "msg_mom_check",

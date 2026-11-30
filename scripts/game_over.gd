@@ -43,10 +43,10 @@ func _ready() -> void:
 	subtitle_label.add_theme_color_override("font_color", AnimeUITheme.MUTED_TEXT)
 
 	story_text.text = data.get("story", "Your week came to an unexpected halt.")
-	tip_label.text = data.get("tip", "")
 	tip_label.add_theme_color_override("font_color", accent.lightened(0.15))
+	AnimeUITheme.set_label_icon_text(tip_label, data.get("tip", ""))
 
-	summary_label.text = "Cash: $%d | NRG: %d | HNG: %d | SAN: %d | Partner: %d | Client: %d | Mom: %d" % [
+	summary_label.text = StoryData.localize_currency_in_text("Cash: $%d | NRG: %d | HNG: %d | SAN: %d | Partner: %d | Client: %d | Mom: %d" % [
 		GameState.cash,
 		int(GameState.energy),
 		int(GameState.hunger),
@@ -54,7 +54,7 @@ func _ready() -> void:
 		GameState.partner_bond,
 		GameState.client_trust,
 		GameState.mom_bond
-	]
+	])
 	summary_label.add_theme_color_override("font_color", Color("#D2C0EC"))
 
 	AnimeUITheme.style_pastel_button(retry_btn, AnimeUITheme.SAKURA, AnimeUITheme.SAKURA_DEEP)

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "spaghetti_hydra",
+    "name": "Legacy Spaghetti Hydra",
+    "subtitle": "Tangled callbacks & circular imports from 2016",
+    "pools": ["buggy", "rush"],
+    "visual": "hydra",
+    "color": "#FF7940",
+    "base_hp": 80,
+    "base_atk": 10,
+    "shield": 1,
+    "bounty": 120,
+    "intents": [
+      {"type": "attack", "mult": 1.0, "label": "Callback Whip"},
+      {"type": "drain", "mult": 0.8, "mp_dmg": 10, "label": "Infinite Loop Drain"},
+      {"type": "heavy", "mult": 1.25, "label": "Stack Overflow Slam"},
+      {"type": "shield", "heal_pct": 0.08, "shield_gain": 2, "label": "Spaghetti Hotpatch"}
+    ]
+  },
+  {
+    "id": "scope_phantom",
+    "name": "Scope Creep Phantom",
+    "subtitle": "\"Just one tiny feature before launch!\"",
+    "pools": ["rush"],
+    "visual": "phantom",
+    "color": "#C59BFF",
+    "base_hp": 90,
+    "base_atk": 11,
+    "shield": 2,
+    "bounty": 145,
+    "intents": [
+      {"type": "attack", "mult": 1.0, "label": "Last-Minute Ticket"},
+      {"type": "drain", "mult": 0.85, "mp_dmg": 12, "label": "Meeting That Could Be an Email"},
+      {"type": "heavy", "mult": 1.25, "label": "Redesign Everything"},
+      {"type": "shield", "heal_pct": 0.08, "shield_gain": 2, "label": "Moving Goalpost"}
+    ]
+  },
+  {
+    "id": "memory_leviathan",
+    "name": "Memory Leak Leviathan",
+    "subtitle": "Consumes 64 GB RAM just to render a button",
+    "pools": ["buggy", "rush"],
+    "visual": "leviathan",
+    "color": "#7CD8FF",
+    "base_hp": 100,
+    "base_atk": 12,
+    "shield": 2,
+    "bounty": 170,
+    "intents": [
+      {"type": "attack", "mult": 1.0, "label": "Heap Spike"},
+      {"type": "drain", "mult": 0.8, "mp_dmg": 10, "label": "Garbage Collector Freeze"},
+      {"type": "heavy", "mult": 1.25, "label": "OOM Killer Crash"},
+      {"type": "shield", "heal_pct": 0.08, "shield_gain": 2, "label": "Dangling Pointer Armor"}
+    ]
+  },
+  {
+    "id": "firewall_sentinel",
+    "name": "Zero-Day Firewall Sentinel",
+    "subtitle": "Corporate intrusion defense scanning every packet",
+    "pools": ["darknet"],
+    "visual": "sentinel",
+    "color": "#FF4D6D",
+    "base_hp": 115,
+    "base_atk": 13,
+    "shield": 2,
+    "bounty": 210,
+    "intents": [
+      {"type": "attack", "mult": 1.0, "label": "Packet Counter-Trace"},
+      {"type": "drain", "mult": 0.85, "mp_dmg": 12, "label": "Honey-Pot Ambush"},
+      {"type": "heavy", "mult": 1.25, "label": "Black-ICE Lockdown"},
+      {"type": "shield", "heal_pct": 0.08, "shield_gain": 2, "label": "Firewall Re-Encrypt"}
+    ]
+  },
+  {
+    "id": "outage_dragon",
+    "name": "Production Outage Dragon",
+    "subtitle": "Friday 17:59 deploy straight to main",
+    "pools": ["darknet", "rush"],
+    "visual": "dragon",
+    "color": "#FFE066",
+    "base_hp": 130,
+    "base_atk": 15,
+    "shield": 3,
+    "bounty": 250,
+    "intents": [
+      {"type": "attack", "mult": 1.0, "label": "502 Bad Gateway Breath"},
+      {"type": "drain", "mult": 0.85, "mp_dmg": 12, "label": "PagerDuty Siren"},
+      {"type": "heavy", "mult": 1.3, "label": "DROP TABLE Catastrophe"},
+      {"type": "shield", "heal_pct": 0.09, "shield_gain": 2, "label": "DNS Propagation Wall"}
+    ]
+  }
+]
