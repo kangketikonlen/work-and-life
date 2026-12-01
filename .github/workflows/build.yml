@@ -119,6 +119,11 @@ jobs:
           name: work-and-life-web
           path: web-build
 
+      - name: Extract web build
+        run: |
+          cd web-build
+          unzip -o work-and-life-web.zip
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
